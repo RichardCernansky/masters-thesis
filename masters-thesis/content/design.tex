@@ -284,7 +284,8 @@ they are inherited from ViP3D unchanged.
 Every track keeps its last $L$ stored embeddings in $\mathbf{B}_i$. Once a track has at least one stored
 entry, its current output embedding $\mathbf{h}_i$ attends to them with multi-head attention, followed by a
 residual connection, layer normalisation and an \ac{ffn}, so that the embedding of a track is refined by its
-own history. A projection of the refined embedding is then pushed into the bank and the oldest entry dropped.
+own history. A projection of the refined embedding is then appended to the bank as \acs{fifo} queue over the most 
+recent history of the track.
 During training every frame is stored, while at inference a track stores an entry only every fourth frame,
 so at test time the bank spans a longer stretch of the past than it does in training.
 
@@ -905,7 +906,7 @@ formed. Algorithm~\ref{alg:design-train} summarises the processing of one traini
         \For{$t = 1, \dots, T$}
             \State extract $\mathbf{F}$, and the camera features in stage 2
             \State $\hat{\mathbf{Y}} \gets \Call{HeatmapHead}{\mathbf{F}}$, \quad add $\lambda_{\mathrm{hm}} \mathcal{L}^{t}_{\mathrm{hm}}$ \Comment{Eq.~\eqref{eq:design-hmloss}}
-            \State \Call{InitQueries}{$\hat{\mathbf{Y}}, \mathbf{F}, \mathcal{S}$}
+            \State \Call{InitQueries}{$\hat{\mathbf{Y}}, \mathbf{F}, \mathcal{S}$} \Comment{Algorithm~\ref{alg:design-init}}
             \State decode with layer 0, and with layer 1 in stage 2 or a copy of layer 0 in stage 1
             \For{$l = 0, 1$}
                 \State assign targets to the predictions of layer $l$ \Comment{Algorithm~\ref{alg:design-assign}}
@@ -937,6 +938,6 @@ Our model is based on the ViP3D architecture, which is a multi-sensor 3D object 
 It retains the agent queries, tracking modules, and trajectory predictor of ViP3D, but modifies the query initialization and refinement process.
 Our model uses the strongest peaks of a class-wise heatmap predicted from the \ac{lidar} \ac{bev} map to fill empty slots not relying on universal learned embeddings. 
 This approach ensures that the initialization is based on the current frame's data, possibly allowing for more efficient detection, tracking, and prediction of trajectories.
-The design ensures that only new objects are initialized, with suppression around active tracks. The six camera layers of ViP3D are replaced by two layers:
-one that reads the \ac{bev} map at the reference point and another that attends to the cameras through spatially modulated attention. 
+The design ensures that only new objects are initialized, with suppression around active tracks. The six camera layers of ViP3D are replaced by two types of layers:
+one that reads the \ac{bev} map at the reference point and attends the queries to those features and another that attends the queries to the cameras through spatially modulated attention. 
 The model is trained in multiple stages, starting with the \ac{lidar} model and then training the camera layer on top of the frozen \ac{lidar} feature extractor.

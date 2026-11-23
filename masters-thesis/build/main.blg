@@ -1,15 +1,19 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'build/main.blg'
-[44] biber-darwin:342> INFO - === Mon Nov 16, 2026, 17:00:39
-[56] Biber.pm:421> INFO - Reading 'build/main.bcf'
-[124] Biber.pm:1002> INFO - Found 62 citekeys in bib section 0
-[133] Biber.pm:4487> INFO - Processing section 0
-[140] Biber.pm:4678> INFO - Looking for bibtex file 'bib/references.bib' for section 0
-[141] bibtex.pm:1713> INFO - LaTeX decoding ...
-[172] bibtex.pm:1519> INFO - Found BibTeX data source 'bib/references.bib'
-[467] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[467] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[467] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[467] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[493] bbl.pm:676> INFO - Writing 'build/main.bbl' with encoding 'UTF-8'
-[514] bbl.pm:779> INFO - Output to build/main.bbl
+[44] biber-darwin:342> INFO - === Mon Nov 23, 2026, 14:56:55
+[54] Biber.pm:421> INFO - Reading 'build/main.bcf'
+[112] Biber.pm:1002> INFO - Found 65 citekeys in bib section 0
+[120] Biber.pm:4487> INFO - Processing section 0
+[126] Biber.pm:4678> INFO - Looking for bibtex file 'bib/references.bib' for section 0
+[128] bibtex.pm:1713> INFO - LaTeX decoding ...
+[158] bibtex.pm:1519> INFO - Found BibTeX data source 'bib/references.bib'
+[434] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[434] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[434] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[434] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[465] bbl.pm:676> INFO - Writing 'build/main.bbl' with encoding 'UTF-8'
+[487] bbl.pm:779> INFO - Output to build/main.bbl
+[487] Biber.pm:132> WARN - I didn't find a database entry for 'Krizhevsky2014OneWeirdTrick' (section 0)
+[487] Biber.pm:132> WARN - I didn't find a database entry for 'Hoffer2017TrainLonger' (section 0)
+[487] Biber.pm:132> WARN - I didn't find a database entry for 'Malladi2022SDEScaling' (section 0)
+[487] Biber.pm:134> INFO - WARNINGS: 3

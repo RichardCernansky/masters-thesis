@@ -9,9 +9,19 @@
 \contentsline {table}{\numberline {5.2}{\ignorespaces The decoder of ViP3D compared with the decoder of our model\xspace .}}{41}{table.5.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Hardware, software and versioning used for realization}}{47}{table.7.1}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Hardware and software used for training and evaluation. Perun: resources allocated per job. MMDetection3D 0.17.1 and mmcv patched for PyTorch 2.x compatibility (build and API fixes only; no functional changes).}}{47}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Preliminary results on Beast: tracking and prediction metrics of the five checkpoints. mADE, mFDE, MR and EPA (End-to-end Prediction Accuracy) follow ViP3D's protocol. Shaded columns: per-class EPA.}}{48}{table.7.2}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Raw nuScenes tracking counts underlying the AMOTA column of Table~\ref {table:exp01-prediction}: matched true positives (TP), false positives (FP) and false negatives (FN), summed over the validation split. Shaded columns: per-class AMOTA.}}{48}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Inference efficiency of the five checkpoints on a single NVIDIA RTX 4090 (batch size 1, 200-frame average after 30 warm-up frames).}}{48}{table.7.4}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Batch-size sweep of the LiDAR-only stage (S1, PointPillars, 300 queries) on Perun. Ep.: checkpoint with the highest EPA among the evaluated epochs.}}{49}{table.7.5}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Number of BEV sampling points per query in the LiDAR cross-attention of the first decoder layer (S1, PointPillars, batch 8). 1: single bilinear read at the reference point; 3 and 5: one fixed centre point and 2 or 4 learned offset points per head (8 heads, offsets within $\pm $1.5 BEV cells, i.e.\ $\pm $0.6\,m). Attn.\ params: parameters of the LiDAR cross-attention layer. Ep.: checkpoint with the highest EPA among the evaluated epochs.}}{49}{table.7.6}%
+\contentsline {table}{\numberline {7.7}{\ignorespaces Detection metrics of the runs in Table~\ref {table:exp03-points}. mAP is the nuScenes mean over its 10 classes; mAP$_7$ the mean over the 7 trained classes. Per-class AP is averaged over the 0.5, 1, 2 and 4\,m matching thresholds. Shaded columns: per-class AP.}}{49}{table.7.7}%
+\contentsline {table}{\numberline {7.8}{\ignorespaces Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8). Both settings cover the same 0.5\,s of history; the strided setting keeps every second sweep and so half of the points. Ep.: checkpoint with the highest EPA among the evaluated epochs.}}{50}{table.7.8}%
+\contentsline {table}{\numberline {7.9}{\ignorespaces Detection metrics of the runs in Table~\ref {table:exp04-sweeps}. mAP is the nuScenes mean over its 10 classes; mAP$_7$ the mean over the 7 trained classes. Per-class AP is averaged over the 0.5, 1, 2 and 4\,m matching thresholds. Shaded columns: per-class AP.}}{50}{table.7.9}%
+\contentsline {table}{\numberline {7.10}{\ignorespaces Batch-8 runs on Perun: tracking and prediction metrics, sorted by EPA. Ep.: checkpoint with the highest EPA among the evaluated epochs.}}{50}{table.7.10}%
+\contentsline {table}{\numberline {7.11}{\ignorespaces Detection metrics of the runs in Table~\ref {table:exp05-tracking}. mAP is the nuScenes mean over its 10 classes; mAP$_7$ the mean over the 7 classes the model is trained on. Per-class AP is averaged over the 0.5, 1, 2 and 4\,m matching thresholds. Shaded columns: per-class AP.}}{50}{table.7.11}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {8.1}{\ignorespaces Resumé}}{51}{table.8.1}%
+\contentsline {table}{\numberline {8.1}{\ignorespaces Resumé}}{55}{table.8.1}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -123,6 +123,8 @@
     % various 
     \usepackage{booktabs}       % nicer tables
     \usepackage{multirow}
+    \usepackage{colortbl}       % \columncolor (xcolor itself is already loaded by newpxtext)
+    \newcolumntype{g}{>{\columncolor{gray!15}}c}   % shaded column, used in the evaluation tables
     \usepackage{todonotes}      % todo poznamky
     
     \usepackage{pmboxdraw}      % tree drawing

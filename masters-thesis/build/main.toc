@@ -16,9 +16,9 @@
 \contentsline {subsubsection}{\numberline {2.1.2.2}Reinforcement Learning Methods}{6}{subsubsection.2.1.2.2}%
 \contentsline {subsubsection}{\numberline {2.1.2.3}Deep Learning Methods}{7}{subsubsection.2.1.2.3}%
 \contentsline {section}{\numberline {2.2}Prediction Paradigms}{8}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Modular (Detect-Track-Predict)}{8}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.1}Modular (Detect-Track-Predict)}{9}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Joint Learning (End-to-End Perception \& Prediction)}{9}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Datasets}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.3}Datasets}{10}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Evaluation Metrics}{11}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Detection Metrics}{11}{subsection.2.4.1}%
 \contentsline {subsection}{\numberline {2.4.2}Tracking Metrics}{12}{subsection.2.4.2}%
@@ -68,18 +68,20 @@
 \contentsline {chapter}{\numberline {6}Implementation}{45}{chapter.6}%
 \contentsline {chapter}{\numberline {7}Experiments and Evaluation}{47}{chapter.7}%
 \contentsline {section}{\numberline {7.1}Setup}{47}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Case Study - Experiment 01}{48}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Case Study - Experiment 02}{48}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Case Study - Experiment 03}{48}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Summary}{48}{section.7.5}%
-\contentsline {chapter}{\numberline {8}Conclusion}{49}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Summary}{49}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Future Work}{49}{section.8.2}%
-\contentsline {chapter}{Resumé}{49}{section.8.2}%
-\contentsline {chapter}{List of Abbreviations}{51}{table.8.1}%
-\contentsline {chapter}{List of Figures}{54}{chapter*.23}%
-\contentsline {chapter}{List of Tables}{55}{chapter*.24}%
-\contentsline {chapter}{References}{59}{chapter*.26}%
+\contentsline {section}{\numberline {7.2}Experiment 01 -- Preliminary Results on Beast}{48}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Experiment 02 -- Batch-Size Sweep on Perun}{48}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Experiment 03 -- Number of LiDAR Sampling Points}{49}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Experiment 04 -- Number of LiDAR Sweeps}{50}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Experiment 05 -- Design Choices and SMCA Fusion at Batch 8}{50}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Summary}{51}{section.7.7}%
+\contentsline {chapter}{\numberline {8}Conclusion}{53}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{53}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Future Work}{53}{section.8.2}%
+\contentsline {chapter}{Resumé}{53}{section.8.2}%
+\contentsline {chapter}{List of Abbreviations}{55}{table.8.1}%
+\contentsline {chapter}{List of Figures}{58}{chapter*.23}%
+\contentsline {chapter}{List of Tables}{59}{chapter*.24}%
+\contentsline {chapter}{References}{63}{chapter*.26}%
 \contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
 \contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%

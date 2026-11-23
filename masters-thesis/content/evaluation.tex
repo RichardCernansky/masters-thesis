@@ -1,43 +1,339 @@
+% Packages used by the tables (preamble):
+%   \usepackage{booktabs}
+%   \usepackage{graphicx}        % \resizebox
+%   \usepackage{array}
+%   \usepackage[table]{xcolor}   % column shading
+%   \usepackage{float}           % [H] placement
+%   \newcolumntype{g}{>{\columncolor{gray!15}}c}   % shaded column
+
 \chapter{Experiments and Evaluation}
 \label{chapter:experiments-and-evaluation}
 
 \section{Setup}
 \label{sec:exp-setup}
+% About: the two compute platforms (Table~\ref{table:experiments_environment}); the software stack
+% and conda environment; the Slurm workflow on Perun; the dataset (nuScenes v1.0-trainval:
+% 700 training / 150 validation scenes, 28,130 / 6,019 keyframes, 10 LiDAR sweeps per keyframe;
+% non-commercial licence); the evaluation protocol (nuScenes detection and tracking benchmarks,
+% ViP3D prediction metrics minADE / minFDE / MR / EPA); the common training schedule (stages,
+% learning rate, warm-up, epochs) and checkpoint selection (epoch with the highest EPA).
 
-hardware, \\
-software, libraries, versioning, \\
-virtual environment description and setting, \\
-datasets, NDA, \\
-etc.
-
-
-\begin{table}[h!]
+\begin{table}[H]
     \centering
-    \begin{tabular}{lccccc}
+    \small
+    \begin{tabular}{lcc}
     \toprule
-Machine & Remote    & Google Colab  & Kaggle    & FIIT Cloud    & Local    \\ 
+                     & Perun (HPC cluster, TUKE)            & Beast (ail-beast2 lab workstation) \\
     \midrule
-Python      & 3.9.19        & 3.10.12        & - & -    & 3.10.12        \\
-PyTorch     & -             & -              & - & -    & -              \\
-TensorFlow  & 2.10          & 2.15           & - & -    & 2.14           \\
-GPU (NVIDIA) & RTX xx & Tesla T4 15 GB & Tesla P100 16GB & - & -      \\
-CUDA        & 12.2          & 12.2           & - & -    & -              \\
-cuDNN       & 8.1.0         & N/A            & - & -    & -              \\
-CUDA Toolkit & 11.2.2       & N/A            & - & -    & -              \\ 
-RAM    & 32/64 GB        & 51 GB & 30 GB     & 32 GB    & 16 GB         \\
-CPU  & 8x cores Intel i7   & -  & Xeon 4x cores & 4x cores & -              \\
-Storage    & SSD  & Google Driver  & 73 GB & 128 GB & HDD            \\
+    Used for         & Experiments 02--05                   & Experiment 01, latency \\
+    OS               & Rocky Linux 9.7                      & Ubuntu 22.04.5 LTS \\
+    GPU (NVIDIA)     & H200 141 GB                          & GeForce RTX 4090 24 GB \\
+    GPUs per job     & 8 (training), 1--8 (evaluation)      & 2 (training), 1 (evaluation) \\
+    GPU driver       & 580.159                              & 595.99.02 \\
+    CPU per job      & 64 cores                             & AMD EPYC 9124 (16 cores, 32 threads) \\
+    RAM per job      & 256 GB                               & 128 GB \\
+    Storage          & NFS project space                    & NVMe SSD \\
+    Job scheduler    & Slurm                                & -- \\
+    \midrule
+    Python           & 3.8.20                               & 3.8.20 \\
+    PyTorch          & 2.1.2                                & 2.0.1 \\
+    CUDA Toolkit     & 11.8                                 & 11.8 \\
+    cuDNN            & 8.7.0                                & 8.7.0 \\
+    mmcv-full        & 1.7.2                                & 1.7.0 \\
+    MMDetection      & 2.28.2                               & 2.28.2 \\
+    MMSegmentation   & 0.30.0                               & 0.29.1 \\
+    MMDetection3D    & 0.17.1 (patched)                     & 0.17.1 (patched) \\
+    nuScenes devkit  & 1.1.11                               & 1.1.10 \\
     \bottomrule
     \end{tabular}
-    \caption{Hardware, software and versioning used for realization}
+    \caption{Hardware and software used for training and evaluation. Perun: resources allocated
+             per job. MMDetection3D 0.17.1 and mmcv patched for PyTorch 2.x compatibility (build
+             and API fixes only; no functional changes).}
     \label{table:experiments_environment}
 \end{table}
 
 
-\section{Case Study - Experiment 01}
-\section{Case Study - Experiment 02}
-\section{Case Study - Experiment 03}
+\section{Experiment 01 -- Preliminary Results on Beast}
+\label{sec:exp-01}
+% About: the first full pipeline run on Beast -- the camera-only ViP3D baseline against the
+% three LiViP3D stages (S1 LiDAR-only, S2 + image-guided query initialisation, S3 + SMCA fusion):
+% tracking and prediction accuracy with per-class EPA (Table~\ref{table:exp01-prediction}),
+% raw tracking counts with per-class AMOTA (Table~\ref{table:exp01-tracking}), and the inference
+% cost of each checkpoint (Table~\ref{table:exp01-efficiency}).
 
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccccc||ggggggg}
+    \toprule
+    & & & & & & & & \multicolumn{7}{c}{Per-class EPA $\uparrow$} \\
+    \cmidrule{9-15}
+    Experiment & Ep. & AMOTA $\uparrow$ & Rec. $\uparrow$ & mADE $\downarrow$ & mFDE $\downarrow$ & MR $\downarrow$ & EPA $\uparrow$
+               & Car & Truck & Bus & Trail. & Moto. & Bike & Ped. \\
+    \midrule
+    ViP3D (baseline)   & 16 & 0.209 & 0.350 & 1.644 & 2.635 & 0.267 & 0.136 & 0.129 & 0.035 & 0.056 & 0.000 & 0.152 & 0.168 & 0.130 \\
+    S1 (LiDAR only)    & 12 & 0.108 & 0.145 & 1.362 & 2.378 & 0.292 & 0.137 & 0.180 & 0.069 & 0.000 & 0.000 & 0.000 & 0.000 & 0.068 \\
+    S2 (+ img-guided)  & 10 & 0.083 & 0.110 & 1.067 & 1.987 & 0.199 & 0.223 & 0.263 & 0.042 & 0.000 & 0.000 & 0.000 & 0.000 & 0.181 \\
+    S3 (+ SMCA, 3 ep)  &  3 & 0.121 & 0.165 & 1.153 & 2.256 & 0.220 & 0.228 & 0.268 & 0.078 & 0.000 & 0.000 & 0.004 & 0.017 & 0.199 \\
+    S3 (+ SMCA, 6 ep)  &  5 & 0.109 & 0.148 & 1.040 & 1.886 & 0.208 & 0.248 & 0.303 & 0.076 & 0.000 & 0.000 & 0.000 & 0.000 & 0.219 \\
+    \bottomrule
+    \end{tabular}}
+    \caption{Preliminary results on Beast: tracking and prediction metrics of the five checkpoints.
+             mADE, mFDE, MR and EPA (End-to-end Prediction Accuracy) follow ViP3D's protocol.
+             Shaded columns: per-class EPA.}
+    \label{table:exp01-prediction}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccc||ggggggg}
+    \toprule
+    & & & & & & \multicolumn{7}{c}{Per-class AMOTA $\uparrow$} \\
+    \cmidrule{7-13}
+    Experiment & Ep. & AMOTA $\uparrow$ & TP $\uparrow$ & FP $\downarrow$ & FN $\downarrow$
+               & Car & Truck & Bus & Trail. & Moto. & Bike & Ped. \\
+    \midrule
+    ViP3D (baseline)   & 16 & 0.209 & 45497 & 15364 & 55159 & 0.410 & 0.129 & 0.179 & 0.005 & 0.200 & 0.219 & 0.321 \\
+    S1 (LiDAR only)    & 12 & 0.108 & 37549 &  8992 & 63885 & 0.352 & 0.029 & 0.000 & 0.000 & 0.000 & 0.000 & 0.377 \\
+    S2 (+ img-guided)  & 10 & 0.083 & 33208 &  6325 & 68085 & 0.328 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.254 \\
+    S3 (+ SMCA, 3 ep)  &  3 & 0.121 & 42385 &  9845 & 58796 & 0.375 & 0.034 & 0.000 & 0.000 & 0.000 & 0.000 & 0.435 \\
+    S3 (+ SMCA, 6 ep)  &  5 & 0.109 & 38332 &  6732 & 62929 & 0.389 & 0.091 & 0.000 & 0.000 & 0.000 & 0.000 & 0.282 \\
+    \bottomrule
+    \end{tabular}}
+    \caption{Raw nuScenes tracking counts underlying the AMOTA column of
+             Table~\ref{table:exp01-prediction}: matched true positives (TP), false positives (FP)
+             and false negatives (FN), summed over the validation split. Shaded columns: per-class AMOTA.}
+    \label{table:exp01-tracking}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcccc}
+    \toprule
+    Experiment & AMOTA $\uparrow$ & Params (M) $\downarrow$ & Latency (ms) $\downarrow$ & FPS $\uparrow$ \\
+    \midrule
+    ViP3D (baseline)   & 0.209 & 41.77 & 425.2 & 2.35 \\
+    S1 (LiDAR only)    & 0.108 & 41.60 & 230.3 & 4.34 \\
+    S2 (+ img-guided)  & 0.083 & 43.85 & 520.3 & 1.92 \\
+    S3 (+ SMCA, 3 ep)  & 0.121 & 43.85 & 579.0 & 1.73 \\
+    S3 (+ SMCA, 6 ep)  & 0.109 & 43.85 & 607.5 & 1.65 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Inference efficiency of the five checkpoints on a single NVIDIA RTX 4090
+             (batch size 1, 200-frame average after 30 warm-up frames).}
+    \label{table:exp01-efficiency}
+\end{table}
+
+
+\section{Experiment 02 -- Batch-Size Sweep on Perun}
+\label{sec:exp-02}
+% About: the LiDAR-only stage (S1, PointPillars, 300 queries) trained on Perun with batch sizes
+% 8, 16, 32 and 64 (batch = GPUs x clips per GPU, learning rate scaled with the square root of
+% the batch size); tracking and prediction metrics (Table~\ref{table:exp02-batch}).
+The learning rate follows the square-root scaling rule~\cite{Krizhevsky2014OneWeirdTrick,
+Hoffer2017TrainLonger,Malladi2022SDEScaling}, starting from the Beast configuration
+($\eta_0 = 2\cdot10^{-4}$ at $B_0 = 2$, inherited unchanged from ViP3D):
+\begin{equation}
+    \eta(B) = \eta_0\sqrt{B/B_0},
+\end{equation}
+which gives $1.13\cdot10^{-3}$ at $B = 64$. This value was rounded down to $10^{-3}$ and the
+smaller batches were scaled from it by the same rule, $\eta(B) = 10^{-3}\sqrt{B/64}$, i.e.\
+$3.5$, $5.0$ and $7.0\cdot10^{-4}$ for $B = 8$, $16$ and $32$.
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{cc|ccccc|cccc}
+    \toprule
+    & & \multicolumn{5}{c|}{Tracking} & \multicolumn{4}{c}{Prediction} \\
+    Batch & Ep. & AMOTA $\uparrow$ & AMOTP $\downarrow$ & Rec. $\uparrow$ & MOTA $\uparrow$ & IDS $\downarrow$
+                & mADE $\downarrow$ & mFDE $\downarrow$ & MR $\downarrow$ & EPA $\uparrow$ \\
+    \midrule
+    8  & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.956 & 1.776 & 0.183 & 0.293 \\  % s1_lidar_only_b8
+    16 & 13 & 0.138 & 1.697 & 0.214 & 0.137 & 381 & 0.997 & 1.810 & 0.177 & 0.277 \\  % s1_lidar_only_b16
+    32 & 14 & 0.116 & 1.766 & 0.154 & 0.116 & 295 & 1.114 & 2.222 & 0.246 & 0.236 \\  % s1_lidar_only_b32
+    64 & 19 & 0.125 & 1.736 & 0.164 & 0.121 & 352 & 1.061 & 1.959 & 0.213 & 0.256 \\  % s1_lidar_only_b64
+    \bottomrule
+    \end{tabular}}
+    \caption{Batch-size sweep of the LiDAR-only stage (S1, PointPillars, 300 queries) on Perun.
+             Ep.: checkpoint with the highest EPA among the evaluated epochs.}
+    \label{table:exp02-batch}
+\end{table}
+
+
+\section{Experiment 03 -- Number of LiDAR Sampling Points}
+\label{sec:exp-03}
+% About: how many points of the LiDAR BEV map each query reads in the first decoder layer --
+% the single bilinear read at the reference point against the multi-point cross-attention with
+% learned offsets (1 fixed centre point + learned points per head, 8 heads), all on the S1
+% LiDAR-only stage (PointPillars, batch 8, 20 epochs from scratch): tracking and prediction
+% (Table~\ref{table:exp03-points}), detection (Table~\ref{table:exp03-points-det}).
+
+How many points of centre plus the additional.
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccc|ccccc|cccc}
+    \toprule
+    & & & \multicolumn{5}{c|}{Tracking} & \multicolumn{4}{c}{Prediction} \\
+    Points & Attn. params (M) & Ep. & AMOTA $\uparrow$ & AMOTP $\downarrow$ & Rec. $\uparrow$ & MOTA $\uparrow$ & IDS $\downarrow$
+                                    & mADE $\downarrow$ & mFDE $\downarrow$ & MR $\downarrow$ & EPA $\uparrow$ \\
+    \midrule
+    1 & 0.167 & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.956 & 1.776 & 0.183 & 0.293 \\  % s1_lidar_only_b8
+    3 & 0.307 & -- & --    & --    & --    & --    & --  & --    & --    & --    & --    \\  % s1_pp_multipoint3_b8 (to be trained)
+    5 & 0.315 & 15 & 0.138 & 1.716 & 0.184 & 0.137 & 320 & 1.103 & 2.234 & 0.236 & 0.267 \\  % s1_pp_multipoint_b8
+    \bottomrule
+    \end{tabular}}
+    \caption{Number of BEV sampling points per query in the LiDAR cross-attention of the first
+             decoder layer (S1, PointPillars, batch 8). 1: single bilinear read at the reference
+             point; 3 and 5: one fixed centre point and 2 or 4 learned offset points per head
+             (8 heads, offsets within $\pm$1.5 BEV cells, i.e.\ $\pm$0.6\,m). Attn.\ params:
+             parameters of the LiDAR cross-attention layer. Ep.: checkpoint with the highest EPA
+             among the evaluated epochs.}
+    \label{table:exp03-points}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccccccc||ggggggg}
+    \toprule
+    & & & & & & & \multicolumn{7}{c}{Per-class AP $\uparrow$} \\
+    \cmidrule{8-14}
+    Points & Ep. & mAP $\uparrow$ & mAP$_7$ $\uparrow$ & NDS $\uparrow$ & mATE $\downarrow$ & mAVE $\downarrow$
+           & Car & Truck & Bus & Trail. & Moto. & Bike & Ped. \\
+    \midrule
+    1 & 14 & 0.091 & 0.130 & 0.172 & 0.777 & 0.718 & 0.433 & 0.095 & 0.000 & 0.000 & 0.000 & 0.000 & 0.381 \\  % s1_lidar_only_b8
+    3 & -- & --    & --    & --    & --    & --    & --    & --    & --    & --    & --    & --    & --    \\  % s1_pp_multipoint3_b8
+    5 & 15 & 0.092 & 0.132 & 0.169 & 0.783 & 0.729 & 0.401 & 0.076 & 0.000 & 0.000 & 0.000 & 0.000 & 0.444 \\  % s1_pp_multipoint_b8
+    \bottomrule
+    \end{tabular}}
+    \caption{Detection metrics of the runs in Table~\ref{table:exp03-points}. mAP is the nuScenes
+             mean over its 10 classes; mAP$_7$ the mean over the 7 trained classes. Per-class AP is
+             averaged over the 0.5, 1, 2 and 4\,m matching thresholds. Shaded columns: per-class AP.}
+    \label{table:exp03-points-det}
+\end{table}
+
+
+\section{Experiment 04 -- Number of LiDAR Sweeps}
+\label{sec:exp-04}
+% About: how many LiDAR sweeps are aggregated into each keyframe's point cloud -- all 10 sweeps
+% of the 0.5 s window against 5 strided sweeps (every second one: the same 0.5 s of history with
+% half the points), on the S1 LiDAR-only stage (PointPillars, batch 8): tracking and prediction
+% (Table~\ref{table:exp04-sweeps}), detection (Table~\ref{table:exp04-sweeps-det}).
+% Not shown: s1_lidar_only_b8_nsweep5 (5 sweeps with the stock loader, which samples them at
+% random during training and takes the nearest 5 at test time).
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccc|ccccc|cccc}
+    \toprule
+    & & & \multicolumn{5}{c|}{Tracking} & \multicolumn{4}{c}{Prediction} \\
+    Sweeps & Selection & Ep. & AMOTA $\uparrow$ & AMOTP $\downarrow$ & Rec. $\uparrow$ & MOTA $\uparrow$ & IDS $\downarrow$
+                             & mADE $\downarrow$ & mFDE $\downarrow$ & MR $\downarrow$ & EPA $\uparrow$ \\
+    \midrule
+    10 & all            & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.956 & 1.776 & 0.183 & 0.293 \\  % s1_lidar_only_b8
+    5  & every second   & 13 & 0.120 & 1.740 & 0.167 & 0.121 & 329 & 1.001 & 1.947 & 0.204 & 0.263 \\  % s1_lidar_only_b8_nsweep5_strided
+    \bottomrule
+    \end{tabular}}
+    \caption{Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8). Both
+             settings cover the same 0.5\,s of history; the strided setting keeps every second
+             sweep and so half of the points. Ep.: checkpoint with the highest EPA among the
+             evaluated epochs.}
+    \label{table:exp04-sweeps}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{ccccccc||ggggggg}
+    \toprule
+    & & & & & & & \multicolumn{7}{c}{Per-class AP $\uparrow$} \\
+    \cmidrule{8-14}
+    Sweeps & Ep. & mAP $\uparrow$ & mAP$_7$ $\uparrow$ & NDS $\uparrow$ & mATE $\downarrow$ & mAVE $\downarrow$
+           & Car & Truck & Bus & Trail. & Moto. & Bike & Ped. \\
+    \midrule
+    10 & 14 & 0.091 & 0.130 & 0.172 & 0.777 & 0.718 & 0.433 & 0.095 & 0.000 & 0.000 & 0.000 & 0.000 & 0.381 \\  % s1_lidar_only_b8
+    5  & 13 & 0.084 & 0.121 & 0.164 & 0.782 & 0.750 & 0.409 & 0.063 & 0.000 & 0.000 & 0.000 & 0.000 & 0.372 \\  % s1_lidar_only_b8_nsweep5_strided
+    \bottomrule
+    \end{tabular}}
+    \caption{Detection metrics of the runs in Table~\ref{table:exp04-sweeps}. mAP is the nuScenes
+             mean over its 10 classes; mAP$_7$ the mean over the 7 trained classes. Per-class AP is
+             averaged over the 0.5, 1, 2 and 4\,m matching thresholds. Shaded columns: per-class AP.}
+    \label{table:exp04-sweeps-det}
+\end{table}
+
+
+\section{Experiment 05 -- Design Choices and SMCA Fusion at Batch 8}
+\label{sec:exp-05}
+% About: all batch-8 runs on Perun side by side -- the LiDAR-only baseline (S1), its variants
+% (100 instead of 300 queries; 5 strided sweeps, Experiment 04; multi-point BEV cross-attention,
+% Experiment 03), and SMCA camera fusion on top of S1 (no image guidance):
+% tracking and prediction (Table~\ref{table:exp05-tracking}), detection
+% (Table~\ref{table:exp05-detection}).
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lc|ccccc|cccc}
+    \toprule
+    & & \multicolumn{5}{c|}{Tracking} & \multicolumn{4}{c}{Prediction} \\
+    Experiment & Ep. & AMOTA $\uparrow$ & AMOTP $\downarrow$ & Rec. $\uparrow$ & MOTA $\uparrow$ & IDS $\downarrow$
+                     & mADE $\downarrow$ & mFDE $\downarrow$ & MR $\downarrow$ & EPA $\uparrow$ \\
+    \midrule
+    S1, 100 queries             & 13 & 0.112 & 1.775 & 0.153 & 0.119 & 427 & 1.022 & 1.937 & 0.239 & 0.256 \\  % s1_lidar_only_b8_q100
+    S1, 5 sweeps (strided)      & 13 & 0.120 & 1.740 & 0.167 & 0.121 & 329 & 1.001 & 1.947 & 0.204 & 0.263 \\  % s1_lidar_only_b8_nsweep5_strided
+    S1, multi-point BEV attn.   & 15 & 0.138 & 1.716 & 0.184 & 0.137 & 320 & 1.103 & 2.234 & 0.236 & 0.267 \\  % s1_pp_multipoint_b8
+    S1 (LiDAR only)             & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.956 & 1.776 & 0.183 & 0.293 \\  % s1_lidar_only_b8
+    S1 + SMCA (no guide)        &  5 & 0.161 & 1.677 & 0.215 & 0.169 & 328 & 0.882 & 1.590 & 0.176 & 0.318 \\  % s2_smca_noguide_b8
+    \bottomrule
+    \end{tabular}}
+    \caption{Batch-8 runs on Perun: tracking and prediction metrics, sorted by EPA.
+             Ep.: checkpoint with the highest EPA among the evaluated epochs.}
+    \label{table:exp05-tracking}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccccc||ggggggg}
+    \toprule
+    & & & & & & & & \multicolumn{7}{c}{Per-class AP $\uparrow$} \\
+    \cmidrule{9-15}
+    Experiment & Ep. & mAP $\uparrow$ & mAP$_7$ $\uparrow$ & NDS $\uparrow$ & mATE $\downarrow$ & mAVE $\downarrow$ &
+               & Car & Truck & Bus & Trail. & Moto. & Bike & Ped. \\
+    \midrule
+    S1, 100 queries             & 13 & 0.074 & 0.106 & 0.162 & 0.780 & 0.737 & & 0.371 & 0.035 & 0.000 & 0.000 & 0.000 & 0.000 & 0.335 \\
+    S1, 5 sweeps (strided)      & 13 & 0.084 & 0.121 & 0.164 & 0.782 & 0.750 & & 0.409 & 0.063 & 0.000 & 0.000 & 0.000 & 0.000 & 0.372 \\
+    S1, multi-point BEV attn.   & 15 & 0.092 & 0.132 & 0.169 & 0.783 & 0.729 & & 0.401 & 0.076 & 0.000 & 0.000 & 0.000 & 0.000 & 0.444 \\
+    S1 (LiDAR only)             & 14 & 0.091 & 0.130 & 0.172 & 0.777 & 0.718 & & 0.433 & 0.095 & 0.000 & 0.000 & 0.000 & 0.000 & 0.381 \\
+    S1 + SMCA (no guide)        &  5 & 0.104 & 0.148 & 0.211 & 0.708 & 0.629 & & 0.460 & 0.122 & 0.000 & 0.000 & 0.019 & 0.000 & 0.438 \\
+    \bottomrule
+    \end{tabular}}
+    \caption{Detection metrics of the runs in Table~\ref{table:exp05-tracking}. mAP is the nuScenes
+             mean over its 10 classes; mAP$_7$ the mean over the 7 classes the model is trained on.
+             Per-class AP is averaged over the 0.5, 1, 2 and 4\,m matching thresholds.
+             Shaded columns: per-class AP.}
+    \label{table:exp05-detection}
+\end{table}
+
+
+% --- Planned sections (uncomment when the results are written up) ------------------------------
+% \section{Experiment 06 -- VoxelNeXt Backbone and Detection Pre-training}
+% About: replacing PointPillars with the sparse VoxelNeXt backbone (from scratch; 0.075 vs 0.05 m
+% voxels), the detection-only stage 0 pre-training, and SMCA on top of the VoxelNeXt stage 1.
+%
+% \section{Experiment 07 -- Inference-Time Post-Processing}
+% About: same-class track de-duplication (dedup radius) and the output score threshold -- their
+% effect on false positives, recall and EPA without retraining.
+%
+% \section{Experiment 08 -- Contribution of the Camera Branch}
+% About: blank-image ablation (camera content removed at inference), the SMCA/LiDAR residual
+% ratios, and unfreezing the image backbone (ResNet layer4).
+% ------------------------------------------------------------------------------------------------
 
 
 % Summary of the Experiments and Evaluation chapter
