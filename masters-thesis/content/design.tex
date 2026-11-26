@@ -47,33 +47,34 @@ decoder. The stages 4 and 5 follow ViP3D implementation.
 % Mark the parts added by this thesis (heatmap head, query initialisation, two-layer decoder) in a distinct colour.
 % The figure presentation/figures/initvip_architecture.png can serve as a starting point.
 
-The symbols used throughout the chapter are listed in Table~\ref{tab:design-notation}, together with the
-values they take in the configuration used for the experiments.
+The symbols used throughout the chapter are listed in Table~\ref{tab:design-notation}. The values they take
+in the experiments are given in Tables~\ref{table:base-config-model} and~\ref{table:base-config-train}.
 
-% TODO - maybe remove the concrete values and move them to the implementation chapter
 \begin{table}[htbp]
     \centering
-    \caption{Symbols used in this chapter and their values in the configuration used.}
+    \caption{Symbols used in this chapter.}
     \label{tab:design-notation}
-    \begin{tabular}{llr}
+    \begin{tabular}{ll}
         \toprule
-        Symbol & Meaning & Value \\
+        Symbol & Meaning \\
         \midrule
-        $N_q$ & empty query slots appended in every frame & 300 \\
-        $N_a$ & track queries carried over from the previous frame & varies \\
-        $N_Q = N_q + N_a$ & queries processed by the decoder in one frame & varies \\
-        $D$ & embedding width & 256 \\
-        $N_{\mathrm{cls}}$ & object classes & 7 \\
-        $H \times W$ & \ac{bev} grid & $256 \times 256$ \\
-        $s$ & \ac{bev} cell size & 0.4\,m \\
-        $C_{\mathrm{BEV}}$ & channels of the \ac{bev} feature map & 384 (for pillar-based) \\
-        $N_{\mathrm{sw}}$ & accumulated \ac{lidar} sweeps, the current one included & 5--10 \\
-        $N_{\mathrm{cam}}$ & cameras & 6 \\
-        $h \times w$ & camera feature map read by the fusion layer & $68 \times 120$ \\
-        $T_h$ & frames in a training clip & 3 \\
-        $L$ & length of the memory bank & 4 \\
-        $M$ & predicted trajectories per agent & 6 \\
-        $T_f$ & predicted future positions, 6\,s at 2\,Hz & 12 \\
+        $N_q$ & empty query slots appended in every frame \\
+        $N_a$ & track queries carried over from the previous frame \\
+        $N_Q = N_q + N_a$ & queries processed by the decoder in one frame \\
+        $D$ & embedding width \\
+        $H_{\mathrm{h}}$ & attention heads \\
+        $N_{\mathrm{cls}}$ & object classes \\
+        $H \times W$ & \ac{bev} grid \\
+        $s$ & \ac{bev} cell size \\
+        $C_{\mathrm{BEV}}$ & channels of the \ac{bev} feature map \\
+        $N_{\mathrm{sw}}$ & accumulated \ac{lidar} sweeps, the current one included \\
+        $P$ & sampling points per head in decoder layer 0 \\
+        $N_{\mathrm{cam}}$ & cameras \\
+        $h \times w$ & camera feature map read by the fusion layer \\
+        $T_h$ & frames in a training clip \\
+        $L$ & length of the memory bank \\
+        $M$ & predicted trajectories per agent \\
+        $T_f$ & predicted future positions \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -170,7 +171,7 @@ The predictions of layer $l$ in frame $t$ are supervised by the detection loss
     \label{eq:design-detloss}
 \end{equation}
 
-with the weights $\lambda_{\mathrm{cls}} = 2$ and $\lambda_{\mathrm{box}} = 0.25$. Which object a slot has to
+with the weights $\lambda_{\mathrm{cls}}$ and $\lambda_{\mathrm{box}}$. Which object a slot has to
 predict, if any, is decided by the identity assignment of Algorithm~\ref{alg:design-assign}. With
 $\mathcal{S}$ the set of all slots of the frame, the tracks and the empty slots, $\mathcal{A} \subseteq \mathcal{S}$
 the slots that receive a target in this assignment and $\mathcal{P} \subseteq \mathcal{A}$
@@ -189,8 +190,8 @@ those whose target $g_i$ is an annotated object ($\mathcal{P}$ is a subset becau
 where the classification term covers all slots of $\mathcal{S}$ but is normalised by the assigned ones,
 $y_{i,k} = 1$ if slot $i$ is assigned to an object of
 class $k$ and $0$ otherwise, and $b_{g_i,j}$ is the $j$-th component of the box code of the assigned object.
-The first eight components are weighted by $\omega_j = 1$ and the two velocity components by
-$\omega_j = 0.2$. A slot whose object has left the scene belongs to $\mathcal{A}$ but not to $\mathcal{P}$, so it
+The two velocity components receive a lower weight $\omega_j$ than the first eight
+components. A slot whose object has left the scene belongs to $\mathcal{A}$ but not to $\mathcal{P}$, so it
 is trained as background and receives no box target. The classification term uses the sigmoid focal loss
 \cite{Lin2017Focal},
 
@@ -203,7 +204,7 @@ is trained as background and receives no box target. The classification term use
     \label{eq:design-focal}
 \end{equation}
 
-with $\gamma = 2$ and $\alpha_{\mathrm{f}} = 0.25$. The factor $(1 - p)^{\gamma}$, or $p^{\gamma}$ for a
+with the focusing parameter $\gamma$ and the balancing factor $\alpha_{\mathrm{f}}$. The factor $(1 - p)^{\gamma}$, or $p^{\gamma}$ for a
 negative, lowers the loss of slots that are already classified correctly, so that the many empty slots that are
 easy background do not outweigh the few slots that hold an object.
 
@@ -247,9 +248,9 @@ only the assignment made on the last layer is kept as the identity of the slot.
 
 \paragraph{Track birth and death at inference}
 At inference no annotation is available, and identities are governed by the score of each slot, as given in
-Algorithm~\ref{alg:design-lifecycle}. An empty slot whose score reaches $\tau_{\mathrm{new}} = 0.4$ becomes a
-new track. A track whose score falls below $\tau_{\mathrm{keep}} = 0.35$ accumulates a miss, and after
-$m_{\max} = 5$ consecutive misses it is ended. Between the two thresholds a track neither resets nor
+Algorithm~\ref{alg:design-lifecycle}. An empty slot whose score reaches $\tau_{\mathrm{new}}$ becomes a
+new track. A track whose score falls below the lower threshold $\tau_{\mathrm{keep}} < \tau_{\mathrm{new}}$
+accumulates a miss, and after $m_{\max}$ consecutive misses it is ended. Between the two thresholds a track neither resets nor
 accumulates misses. Only tracks with a score of at least $\tau_{\mathrm{keep}}$
 are reported in the output. These thresholds sit behind hard comparisons, so no gradient reaches them, and
 they are inherited from ViP3D unchanged.
@@ -286,7 +287,7 @@ entry, its current output embedding $\mathbf{h}_i$ attends to them with multi-he
 residual connection, layer normalisation and an \ac{ffn}, so that the embedding of a track is refined by its
 own history. A projection of the refined embedding is then appended to the bank as \acs{fifo} queue over the most 
 recent history of the track.
-During training every frame is stored, while at inference a track stores an entry only every fourth frame,
+During training every frame is stored, while at inference a track stores an entry only every few frames,
 so at test time the bank spans a longer stretch of the past than it does in training.
 
 \paragraph{Query interaction module}
@@ -295,8 +296,8 @@ each other through self-attention, with the sum of their positional half and out
 and keys and their output embedding as values, followed by an \ac{ffn}. Two further \acp{ffn} map the result
 to updates of the positional half and of the content half of the query, each added with a residual
 connection and normalised. The query of a track thus carries what the decoder saw of it in this frame into
-the next one. During training the module also drops each active track with probability 0.1 and adds, for
-each active track with probability 0.3, one of the empty slots with the highest score, so that the model
+the next one. During training the module also drops each active track with a fixed probability and adds,
+for each active track with another fixed probability, one of the empty slots with the highest score, so that the model
 learns to recover a lost track and to reject a false one.
 
 \paragraph{Propagation into the next frame}
@@ -319,8 +320,8 @@ $[0, 1]$\,s, as happens at the start of a new scene, only the ego transformation
 \label{subsec:design-prediction}
 
 Trajectory prediction follows VectorNet \cite{VectorNet2020} with the agent and lane interaction of LaneGCN
-\cite{Liang2020LaneGCN}. The lanes and lane connectors of the \ac{hdmap} within 70\,m of the ego vehicle are
-discretised at 1\,m, each becomes a polyline of vectors, and a polyline subgraph of self-attention layers and
+\cite{Liang2020LaneGCN}. The lanes and lane connectors of the \ac{hdmap} within a fixed radius of the ego vehicle are
+discretised at a fixed step, each becomes a polyline of vectors, and a polyline subgraph of self-attention layers and
 max-pooling encodes each polyline into one vector.
 
 The representation of agents is the output embedding of
@@ -414,17 +415,18 @@ These non-functional requirements constrain how the model has to be implemented.
 % ============================================================================
 
 The point cloud of the current frame is accumulated with the $N_{\mathrm{sw}} - 1$ preceding sweeps, so that
-$N_{\mathrm{sw}}$ sweeps enter the branch, with $N_{\mathrm{sw}}$ between 5 and 10, and every point carries
-five features, its three coordinates, its intensity and its time offset from the current sweep. The space
-within $\pm 51.2$\,m around the vehicle is covered. Every \ac{lidar} branch turns this input into a \ac{bev}
+$N_{\mathrm{sw}}$ sweeps enter the branch, and every point carries five features, its three coordinates,
+its intensity and its time offset from the current sweep. Only the points within a fixed range around the
+vehicle are kept. Every \ac{lidar} branch turns this input into a \ac{bev}
 feature map
 
 \begin{equation}
-    \mathbf{F} \in \mathbb{R}^{C_{\mathrm{BEV}} \times H \times W}, \qquad H = W = 256,\quad s = 0.4\,\mathrm{m},
+    \mathbf{F} \in \mathbb{R}^{C_{\mathrm{BEV}} \times H \times W},
     \label{eq:design-bev}
 \end{equation}
 
-whose channel count $C_{\mathrm{BEV}}$ depends on the branch. The map serves twice. The heatmap head predicts
+whose grid of $H \times W$ cells of size $s$ covers this range and whose channel count
+$C_{\mathrm{BEV}}$ depends on the branch. The map serves twice. The heatmap head predicts
 object centres from it, and the first decoder layer reads features from it at the reference points of the
 queries. Because the rest of the model sees only $\mathbf{F}$, the branches described below are
 interchangeable.
@@ -433,12 +435,12 @@ interchangeable.
 
 The branch follows PointPillars \cite{Lang2019PointPillars} and the convolutional backbone of SECOND
 \cite{Yan2018SECOND}, as introduced in Section~\ref{sec:rw-lidar}. Space is divided into pillars of
-$0.2 \times 0.2$\,m that span the whole vertical range, and a pillar holds at most 20 points. A PointNet-style
-encoder \cite{Qi2017PointNet} turns the points of each non-empty pillar into a vector of 64 features, and the
-vectors are scattered back to the positions of their pillars, which gives a pseudo-image of $512 \times 512$
-cells. A two-dimensional \ac{cnn} with two strided stages reduces it to $256 \times 256$ cells with 128
-channels and to $128 \times 128$ cells with 256 channels, and a neck upsamples both to $256 \times 256$ and
-concatenates them, which gives $C_{\mathrm{BEV}} = 384$.
+$s/2 \times s/2$ that span the whole vertical range, and a pillar holds a limited number of points. A
+PointNet-style encoder \cite{Qi2017PointNet} turns the points of each non-empty pillar into a feature vector,
+and the vectors are scattered back to the positions of their pillars, which gives a pseudo-image of
+$2H \times 2W$ cells. A two-dimensional \ac{cnn} with two strided stages reduces it to $H \times W$ cells
+with 128 channels and to $H/2 \times W/2$ cells with 256 channels, and a neck upsamples both to $H \times W$
+and concatenates them into the $C_{\mathrm{BEV}}$ channels of $\mathbf{F}$.
 
 % TODO: further LiDAR branches as \paragraph{...}, each ending in the same 256 x 256 grid with its own C_BEV
 
@@ -500,7 +502,7 @@ Gaussian focal loss of CornerNet \cite{Law2018CornerNet},
 \end{equation}
 
 where $\hat{\mathbf{P}} = \sigma(\hat{\mathbf{Y}})$, $N_{\mathrm{pos}}$ is the number of cells with
-$Y_{k,i,j} = 1$, and $\alpha = 2$ and $\beta = 4$. The factor $(1 - Y)^{\beta}$ lowers the penalty on cells
+$Y_{k,i,j} = 1$, and $\alpha$ and $\beta$ are focusing exponents. The factor $(1 - Y)^{\beta}$ lowers the penalty on cells
 close to a centre, so the head is not punished for a peak that lands off near the center cell. Normalising by
 $N_{\mathrm{pos}}$ makes the loss an average over objects for scenes with different numbers of objects.
 
@@ -513,9 +515,9 @@ $N_{\mathrm{pos}}$ makes the loss an average over objects for scenes with differ
 
 The empty slots of a frame are filled by Algorithm~\ref{alg:design-init}. The heatmap probabilities are
 first detached from the computation graph, since the selection of a cell is a discrete choice through which
-no gradient shall pass. Cells around every active track are then set to zero within a window of $5 \times 5$
-cells, which is $2 \times 2$\,m, so that a new query cannot be born on an object that a track already
-follows. A $3 \times 3$ max-pooling keeps only the local maxima of every class, which acts as a cheap
+no gradient shall pass. Cells around every active track are then set to zero within a window of
+$(2r_{\mathrm{s}} + 1) \times (2r_{\mathrm{s}} + 1)$ cells, so that a new query cannot be born on an object
+that a track already follows. A max-pooling with a small window keeps only the local maxima of every class, which acts as a cheap
 non-maximum suppression. It is skipped for bicycles and pedestrians, whose footprints are smaller than the
 pooling window and which often stand closer to each other than one window, so that suppression would potentially remove
 real objects. The strongest cells are finally selected jointly over all classes and all positions, so that all
@@ -557,9 +559,9 @@ its own update path.
             \State $\mathbf{P} \gets \operatorname{stopgrad}\big( \sigma(\hat{\mathbf{Y}}) \big)$
             \For{every slot $a \in \mathcal{S}$ with $\mathrm{id}_a \geq 0$}
                 \State $(i_a, j_a) \gets$ \ac{bev} cell of the reference point $\mathbf{r}_a$
-                \State $\mathbf{P}_{:,\, i_a-2 : i_a+2,\; j_a-2 : j_a+2} \gets 0$ \Comment{no birth on a tracked object}
+                \State $\mathbf{P}_{:,\, i_a-r_{\mathrm{s}} : i_a+r_{\mathrm{s}},\; j_a-r_{\mathrm{s}} : j_a+r_{\mathrm{s}}} \gets 0$ \Comment{no birth on a tracked object}
             \EndFor
-            \State $\mathbf{P}^{\max} \gets \operatorname{maxpool}_{3 \times 3}(\mathbf{P})$
+            \State $\mathbf{P}^{\max} \gets \operatorname{maxpool}(\mathbf{P})$
             \For{every class $k$ except bicycle and pedestrian}
                 \State $\mathbf{P}_k \gets \mathbf{P}_k \odot \mathbf{1}\!\left[ \mathbf{P}_k = \mathbf{P}^{\max}_k \right]$
                 \Comment{keep local maxima only for large objects}
@@ -655,18 +657,18 @@ the embedding width and normalised,
 
 where $\mathbf{W}_{\mathrm{in}} \in \mathbb{R}^{D \times C}$ projects the \ac{bev} channels to the embedding
 width and $\mathrm{GN}$ denotes group normalisation. The channels of $\mathbf{V}$ and of the query
-$\mathbf{q}_i$ are split into $H$ heads, and each head $h$ samples its own channels at its own $P$ points.
+$\mathbf{q}_i$ are split into $H_{\mathrm{h}}$ heads, and each head $h$ samples its own channels at its own $P$ points.
 The first point stays on the reference point, and the other $P-1$ are moved by offsets predicted from the
 query,
 
 \begin{equation}
     \Delta\mathbf{p}_{ih1} = \mathbf{0}, \qquad
-    \Delta\mathbf{p}_{ihp} = s \tanh\!\left( \mathbf{W}_{\Delta,hp}\, \mathbf{q}_i \right),
+    \Delta\mathbf{p}_{ihp} = \delta_{\max}\, s \tanh\!\left( \mathbf{W}_{\Delta,hp}\, \mathbf{q}_i \right),
     \quad p = 2, \dots, P,
     \label{eq:design-layer0-offsets}
 \end{equation}
 
-where $s$ bounds the displacement. The feature read by head $h$ at point $p$ is
+where $\delta_{\max}$ bounds the displacement along each axis in cells. The feature read by head $h$ at point $p$ is
 
 \begin{equation}
     \mathbf{v}_{ihp} = \mathbf{V}_h\!\left( \tilde{\mathbf{r}}_i + \Delta\mathbf{p}_{ihp} \right),
@@ -685,8 +687,8 @@ position. The moving points are weighted by their content and combined into a co
 \end{equation}
 
 where $\mathbf{q}_{ih}$ are the query channels of head $h$ and $\tau$ is a temperature. Concatenating the
-heads gives the centre feature $\mathbf{v}_i = [\mathbf{v}_{i11}, \dots, \mathbf{v}_{iH1}]$ and the context
-feature $\mathbf{c}_i = [\mathbf{c}_{i1}, \dots, \mathbf{c}_{iH}]$, which a learned gate mixes,
+heads gives the centre feature $\mathbf{v}_i = [\mathbf{v}_{i11}, \dots, \mathbf{v}_{iH_{\mathrm{h}}1}]$ and the context
+feature $\mathbf{c}_i = [\mathbf{c}_{i1}, \dots, \mathbf{c}_{iH_{\mathrm{h}}}]$, which a learned gate mixes,
 
 \begin{equation}
     \mathbf{o}_i = \mathbf{W}_o \left( g_i^{\mathrm{c}}\, \mathbf{v}_i + g_i^{\mathrm{x}}\, \mathbf{c}_i \right),
@@ -720,7 +722,7 @@ evidence in a sparse map. Both the \emph{single-point read} and the \emph{multi-
 \label{subsec:design-layer1}
 
 The second layer reintroduces the camera through \ac{smca} \cite{Gao2021SMCA}, as proposed in Starting
-point~2. It is a multi-head attention with 8 heads, each attending with its own $D/8$ channels. Unlike the
+point~2. It is a multi-head attention with $H_{\mathrm{h}}$ heads, each attending with its own $D/H_{\mathrm{h}}$ channels. Unlike the
 projective cross-attention of ViP3D, which reads one point per camera, it attends to every position of a camera
 feature map. Gaussian centred on the projection of the reference point decides
 how much each position may contribute. It reads the pyramid level of the highest resolution (stride 8) whose map has
@@ -735,13 +737,14 @@ cover on the feature map is measured, and
 
 \begin{equation}
     \varsigma_m = \operatorname{clip}\!\left( \tfrac{1}{2} \sqrt{\Delta u_m^2 + \Delta v_m^2},\;
-    1,\; 50 \right), \qquad
+    \varsigma_{\min},\; \varsigma_{\max} \right), \qquad
     G_m(u, v) = \exp\!\left( -\frac{(u - u_m)^2 + (v - v_m)^2}{\varsigma_m^2} \right),
     \label{eq:design-sigma}
 \end{equation}
 
 where $\Delta u_m$ and $\Delta v_m$ are the horizontal and vertical extent in feature-map positions,
-and only points in front of the camera are used to measure the extent. A nearby car
+measured only with the points in front of the camera, and $\varsigma_{\min}$ and $\varsigma_{\max}$ bound
+the width. A nearby car
 covers many positions and receives a wide Gaussian, a distant one a narrow Gaussian. The attention of each
 head adds the logarithm of the Gaussian to the logits before the softmax,
 
@@ -753,7 +756,7 @@ head adds the logarithm of the Gaussian to the logits before the softmax,
 \end{equation}
 
 where $\mathbf{Q}$ is projected from the queries, $\mathbf{K}_m$ and $\mathbf{V}_m$ from the features of
-camera $m$, and $d_h = D / 8$. The outputs are averaged
+camera $m$, and $d_h = D / H_{\mathrm{h}}$. The outputs are averaged
 over the cameras that see the query projected, and added to the query together with an encoding of the three-dimensional reference point
 produced by a small \ac{mlp}. 
 
@@ -770,7 +773,7 @@ Algorithm~\ref{alg:design-smca}.
         \Ensure updated queries and the set of queries seen by no camera
         \Function{SMCA}{$\mathbf{X}, \mathbf{r}, \mathbf{z}, \{\mathbf{F}^m\}$}
             \State $\mathbf{o} \gets \mathbf{0}$, \quad $\mathbf{n} \gets \mathbf{0}$  \Comment{counters for averaging over cameras}
-            \State $\mathbf{Q} \gets \mathbf{W}_Q \mathbf{X}$ split into 8 heads
+            \State $\mathbf{Q} \gets \mathbf{W}_Q \mathbf{X}$ split into $H_{\mathrm{h}}$ heads
             \For{$m = 1, \dots, N_{\mathrm{cam}}$}
                 \State $(u_m, v_m, \chi_m) \gets$ projection of the reference points into camera $m$
                 \State $\varsigma_m \gets$ width from the projected box extent \Comment{Eq.~\eqref{eq:design-sigma}}
@@ -868,7 +871,7 @@ The loss of a clip is
 
 where $\mathcal{L}_{\mathrm{det}}^{t,l}$ is the detection loss of Eq.~\eqref{eq:design-detloss} on the
 predictions of layer $l$ in frame $t$, $\mathcal{L}_{\mathrm{hm}}^{t}$ is the heatmap loss of
-Eq.~\eqref{eq:design-hmloss} with $\lambda_{\mathrm{hm}} = 1$, and $\mathcal{L}_{\mathrm{pred}}$ is the
+Eq.~\eqref{eq:design-hmloss} weighted by $\lambda_{\mathrm{hm}}$, and $\mathcal{L}_{\mathrm{pred}}$ is the
 prediction loss of Eq.~\eqref{eq:design-predloss}. Each detection and heatmap term is \emph{normalised} within its own
 frame, the detection terms by the number of assigned slots and the heatmap term by the number of peaks, so that
 a crowded frame does not outweigh a sparse frame.
@@ -883,13 +886,14 @@ the staging of the training process can be adapted to be more suitable for our m
 \begin{itemize}
     \item \textbf{Stage 0, detection-only pretraining.} The \ac{lidar} feature backbone, the heatmap head, layer 0 and all the other components except the predictor are jointly pretrained on the detection 
     task with the same loss of Eq.~\eqref{eq:design-loss} but omitting the prediction term as the trajectory predictions are not executed. This stage is optional, but it is found to improve the convergence of the model (see Chapter~\ref{chapter:experiments-and-evaluation}).
-    \item \textbf{Stage 1, \ac{lidar} only.} The camera input is absent. Layer 1 is bypassed and exerything else is trained on the detection and prediction tasks. If the stage 0 pretraining is performed, the \ac{lidar} backbone is trained on lower learning rate than the other components.
+    \item \textbf{Stage 1, \ac{lidar} only.} The camera input is absent. Layer 1 is bypassed and everything else is trained on the detection and prediction tasks. If the stage 0 pretraining is performed, the \ac{lidar} backbone is trained on lower learning rate than the other components.
     \item \textbf{Stage 2, camera fusion.} Starting from the end of stage 1, the \ac{lidar} feature extractor
     is frozen and the camera layer is trained from its initialisation. The image backbone, pretrained for
-    detection, is frozen as well, and the image neck is fine-tuned at a tenth of the learning rate. The
+    detection, is frozen as well, and the image neck is fine-tuned at a 1/10th of the learning rate. The
     heatmap head is fine-tuned at a tenth of the learning rate, while layer 0, the prediction branches, the
     tracking modules and the predictor continue to train at the full rate.
 \end{itemize}
+%TODO: add stage 2 image guidance
 
 Freezing the \ac{lidar} feature extractor means that the camera cannot degrade the geometric representation
 that the queries are built from. Fusion becomes a refinement of hypotheses that the point cloud has already
@@ -923,6 +927,7 @@ formed. Algorithm~\ref{alg:design-train} summarises the processing of one traini
         \State \Return $\mathcal{L}$
     \end{algorithmic}
 \end{algorithm}
+% TODO: add caption
 
 %figure: Diagram of the two training stages. Stage 1: LiDAR branch, heatmap head, layer 0, branches, tracking and
 % predictor all trainable (one colour), camera path absent, layer 1 bypassed. Stage 2: LiDAR feature extractor and

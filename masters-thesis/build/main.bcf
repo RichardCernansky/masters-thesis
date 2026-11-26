@@ -2489,9 +2489,13 @@
     <bcf:citekey order="107" intorder="1">Gao2021SMCA</bcf:citekey>
     <bcf:citekey order="108" intorder="1">Zhu2021DeformableDETR</bcf:citekey>
     <bcf:citekey order="109" intorder="1">Bai2022TransFusion</bcf:citekey>
-    <bcf:citekey order="110" intorder="1">Krizhevsky2014OneWeirdTrick</bcf:citekey>
-    <bcf:citekey order="110" intorder="2">Hoffer2017TrainLonger</bcf:citekey>
-    <bcf:citekey order="110" intorder="3">Malladi2022SDEScaling</bcf:citekey>
+    <bcf:citekey order="110" intorder="1">Caesar2020nuScenes</bcf:citekey>
+    <bcf:citekey order="111" intorder="1">Bai2022TransFusion</bcf:citekey>
+    <bcf:citekey order="112" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="113" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="114" intorder="1">Malladi2022SDEScaling</bcf:citekey>
+    <bcf:citekey order="115" intorder="1">Lang2019PointPillars</bcf:citekey>
+    <bcf:citekey order="116" intorder="1">Wang2023MultiModalSurvey</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

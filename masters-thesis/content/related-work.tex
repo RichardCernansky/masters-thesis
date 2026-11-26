@@ -8,7 +8,7 @@
 % Chapter~\ref{chapter:sota} surveys the field, this chapter covers only the components used here
 % and the systems this work is compared against.
 
-Chapter~\ref{chapter:sota} described the field as a whole. This chapter is narrower and covers only the
+Chapter~\ref{chapter:sota} described the field as a whole. This chapter covers only the
 works from which the model studied in this thesis is assembled. It begins with the query-based formulation
 that the model inherits, continues with the components introduced by the \ac{lidar} branch, and closes with
 the two works that preceded this thesis in taking ViP3D as the base model and extending it with the
@@ -39,7 +39,7 @@ depth estimate \cite{Wang2021DETR3D}.
 
 The step from detection to tracking was taken by MOTR, which keeps a query alive across frames instead
 of detecting the same object independently in each one. The identity of an object is then carried by the
-query itself rather than recovered afterwards by an association heuristic \cite{Zeng2022MOTR}. How reliably
+query\cite{Zeng2022MOTR}. How reliably
 that identity survives across frames is what the tracking metrics of
 Section~\ref{subsec:sota-metrics-track} measure. ViP3D
 combines the two ideas and extends them to forecasting. Agent queries are initialised in the DETR3D

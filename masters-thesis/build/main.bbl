@@ -1538,6 +1538,7 @@
       \strng{authornamehash}{5e98f127dac08c7d135b96f89a0a0ce3}
       \strng{authorfullhash}{9aafb5673c83d8efa9c7e96ca4538d30}
       \strng{authorfullhashraw}{9aafb5673c83d8efa9c7e96ca4538d30}
+      \field{extraname}{1}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -2929,10 +2930,113 @@
       \field{pages}{734\bibrangedash 750}
       \range{pages}{17}
     \endentry
+    \entry{Malladi2022SDEScaling}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=83997ef133cee9d7489f458ddb3c01fd}{%
+           family={Malladi},
+           familyi={M\bibinitperiod},
+           given={Sadhika},
+           giveni={S\bibinitperiod}}}%
+        {{hash=4842e97a9933135ceb9c94e51b7d1a3e}{%
+           family={Lyu},
+           familyi={L\bibinitperiod},
+           given={Kaifeng},
+           giveni={K\bibinitperiod}}}%
+        {{hash=79a9ee28d3426b9d98ae20abd2040185}{%
+           family={Panigrahi},
+           familyi={P\bibinitperiod},
+           given={Abhishek},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8e08b59145b9531815169c7ed0a0b055}{%
+           family={Arora},
+           familyi={A\bibinitperiod},
+           given={Sanjeev},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{3e133d38a9313f1b4e81dee3484d9fdd}
+      \strng{fullhash}{642251c6d232f1527bebf08ce37ffd56}
+      \strng{fullhashraw}{642251c6d232f1527bebf08ce37ffd56}
+      \strng{bibnamehash}{3e133d38a9313f1b4e81dee3484d9fdd}
+      \strng{authorbibnamehash}{3e133d38a9313f1b4e81dee3484d9fdd}
+      \strng{authornamehash}{3e133d38a9313f1b4e81dee3484d9fdd}
+      \strng{authorfullhash}{642251c6d232f1527bebf08ce37ffd56}
+      \strng{authorfullhashraw}{642251c6d232f1527bebf08ce37ffd56}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{On the {SDE}s and Scaling Rules for Adaptive Gradient Algorithms}
+      \field{volume}{35}
+      \field{year}{2022}
+    \endentry
+    \entry{Wang2023MultiModalSurvey}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=66b60f9bafb01a88931be1140c97dab3}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yingjie},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=736727fa905025dec21db6ef21dc18e9}{%
+           family={Mao},
+           familyi={M\bibinitperiod},
+           given={Qiuyu},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=6c1f97f552b4ee9eb42f2f9e11842578}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Hanqi},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c340e8a62b8ec99851d672696cc99226}{%
+           family={Deng},
+           familyi={D\bibinitperiod},
+           given={Jiajun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9a4f4a1ff661cd600eb26523a5ba8bb4}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=001d6f589d0f47b19dfaaa869ad9cbb1}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Jianmin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a307506ce468d37b147a16a6d304758c}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Houqiang},
+           giveni={H\bibinitperiod}}}%
+        {{hash=46c510ad40f7e910c8aa373d131c992e}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yanyong},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{a7418ffef25f8cd2239faa0c8a0f91a2}
+      \strng{fullhash}{9abb1f44fd48597812dcc37e20bb8a03}
+      \strng{fullhashraw}{9abb1f44fd48597812dcc37e20bb8a03}
+      \strng{bibnamehash}{a7418ffef25f8cd2239faa0c8a0f91a2}
+      \strng{authorbibnamehash}{a7418ffef25f8cd2239faa0c8a0f91a2}
+      \strng{authornamehash}{a7418ffef25f8cd2239faa0c8a0f91a2}
+      \strng{authorfullhash}{9abb1f44fd48597812dcc37e20bb8a03}
+      \strng{authorfullhashraw}{9abb1f44fd48597812dcc37e20bb8a03}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Computer Vision}
+      \field{title}{Multi-Modal {3D} Object Detection in Autonomous Driving: A Survey}
+      \field{volume}{131}
+      \field{year}{2023}
+      \field{pages}{2122\bibrangedash 2152}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1007/s11263-023-01784-z
+      \endverb
+    \endentry
   \enddatalist
-  \missing{Hoffer2017TrainLonger}
-  \missing{Krizhevsky2014OneWeirdTrick}
-  \missing{Malladi2022SDEScaling}
 \endrefsection
 \endinput
 

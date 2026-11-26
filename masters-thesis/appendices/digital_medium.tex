@@ -76,3 +76,95 @@ Users in our work are considered to work directly with the code as described in 
 \label{sec:Developer-Manual}
 
 if needed then add ...
+
+
+\section{Configuration of the Experiments}
+\label{sec:configuration}
+
+This section lists the complete base configuration of the runs on Perun, whose main values are
+summarised in Section~\ref{sec:base-config}. The symbols follow Chapter~\ref{chapter:design}, and the
+last column names the experiment that varies a value.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{llll}
+    \toprule
+    Symbol & Parameter & Value & Varied in \\
+    \midrule
+    \multicolumn{4}{l}{\textit{\ac{lidar} input and \ac{bev} map}} \\
+    --                     & point cloud range, $x$ and $y$ / $z$ & $\pm 51.2$\,m / $-5$ to $3$\,m  &         \\
+    $N_{\mathrm{sw}}$      & sweeps per keyframe                  & 10                             & Exp.~03 \\
+    --                     & pillar size                          & $0.2 \times 0.2$\,m            &         \\
+    --                     & maximum points per pillar            & 20                             &         \\
+    --                     & pillar features                      & 64                             &         \\
+    $H \times W$           & \ac{bev} grid                        & $256 \times 256$               &         \\
+    $s$                    & \ac{bev} cell size                   & 0.4\,m                         &         \\
+    $C_{\mathrm{BEV}}$     & \ac{bev} channels                    & 384                            &         \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Camera}} \\
+    $N_{\mathrm{cam}}$     & cameras                              & 6                              &         \\
+    --                     & image backbone                       & ResNet-50 and \ac{fpn} from DETR3D &     \\
+    $h \times w$           & feature map of the fusion layer      & $68 \times 120$                &         \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Queries and decoder}} \\
+    $N_q$                  & empty query slots per frame          & 300                            & Exp.~05 \\
+    $N_{\mathrm{cls}}$     & object classes                       & 7                              &         \\
+    $D$                    & embedding width                      & 256                            &         \\
+    $H_{\mathrm{h}}$       & attention heads                      & 8                              &         \\
+    --                     & \ac{ffn} width                       & 512                            &         \\
+    $r_{\mathrm{s}}$       & suppression radius around tracks     & 2 cells                        &         \\
+    --                     & max-pooling window of peak selection & $3 \times 3$                   &         \\
+    $P$                    & sampling points of layer 0           & 1                              & Exp.~04 \\
+    $\delta_{\max}$        & offset bound of layer 0              & 1.5 cells                      &         \\
+    $\varsigma_{\min}$, $\varsigma_{\max}$ & bounds of the Gaussian width of layer 1 & 1, 50       &         \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Tracking and prediction}} \\
+    $\tau_{\mathrm{new}}$  & score to start a track               & 0.4                            &         \\
+    $\tau_{\mathrm{keep}}$ & score to keep a track                & 0.35                           &         \\
+    $m_{\max}$             & misses before a track ends           & 5                              &         \\
+    $L$                    & length of the memory bank            & 4                              &         \\
+    --                     & memory bank interval at inference    & 4 frames                       &         \\
+    --                     & track drop probability in training   & 0.1                            &         \\
+    --                     & false track probability in training  & 0.3                            &         \\
+    $M$                    & trajectories per agent               & 6                              &         \\
+    $T_f$                  & future positions, 6\,s at 2\,Hz      & 12                             &         \\
+    --                     & \ac{hdmap} radius and lane step      & 70\,m and 1\,m                 &         \\
+    \bottomrule
+    \end{tabular}
+    \caption{Base configuration of the model. A value varied by an experiment is given for the base run.}
+    \label{table:base-config-model}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{llll}
+    \toprule
+    Symbol & Parameter & Value & Varied in \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Loss}} \\
+    $\lambda_{\mathrm{cls}}$        & classification weight                & 2                                    &         \\
+    $\lambda_{\mathrm{box}}$        & box weight                           & 0.25                                 &         \\
+    $\omega_j$                      & box code weights                     & 1, velocity 0.2                      &         \\
+    $\gamma$, $\alpha_{\mathrm{f}}$ & focal loss                           & 2, 0.25                              &         \\
+    $\alpha$, $\beta$               & heatmap focal loss                   & 2, 4                                 &         \\
+    $\lambda_{\mathrm{hm}}$         & heatmap weight                       & 1                                    &         \\
+    \midrule
+    \multicolumn{4}{l}{\textit{Optimisation}} \\
+    $T_h$                           & frames in a training clip            & 3                                    &         \\
+    $B$                             & batch size                           & 8                                    & Exp.~02 \\
+    --                              & optimiser                            & AdamW                                &         \\
+    $\eta$                          & learning rate                        & $3.5\cdot10^{-4}$                    & Exp.~02 \\
+    --                              & weight decay                         & 0.01                                 &         \\
+    --                              & gradient norm clip                   & 35                                   &         \\
+    --                              & warm-up                              & linear                               &         \\
+    --                              & schedule                             & cosine to $10^{-3}\eta$              &         \\
+    --                              & epochs of stage 1 / stage 2          & 20 / 6                               &         \\
+    --                              & image backbone in stage 2            & frozen                               &         \\
+    --                              & learning rate factor in stage 2, image neck and heatmap head & 0.1          &         \\
+    \bottomrule
+    \end{tabular}
+    \caption{Base configuration of the training. A value varied by an experiment is given for the base run.}
+    \label{table:base-config-train}
+\end{table}
