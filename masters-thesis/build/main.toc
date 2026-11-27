@@ -77,16 +77,16 @@
 \contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{52}{section.7.6}%
 \contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{53}{section.7.7}%
 \contentsline {section}{\numberline {7.8}Latency measurements}{55}{section.7.8}%
-\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{55}{section.7.9}%
-\contentsline {section}{\numberline {7.10}Summary}{55}{section.7.10}%
-\contentsline {chapter}{\numberline {8}Conclusion}{57}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Summary}{57}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Future Work}{57}{section.8.2}%
-\contentsline {chapter}{Resumé}{57}{section.8.2}%
-\contentsline {chapter}{List of Abbreviations}{59}{table.8.1}%
-\contentsline {chapter}{List of Figures}{62}{chapter*.23}%
-\contentsline {chapter}{List of Tables}{63}{chapter*.24}%
-\contentsline {chapter}{References}{67}{chapter*.26}%
+\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{56}{section.7.9}%
+\contentsline {section}{\numberline {7.10}Summary}{56}{section.7.10}%
+\contentsline {chapter}{\numberline {8}Conclusion}{59}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{59}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Future Work}{59}{section.8.2}%
+\contentsline {chapter}{Resumé}{59}{section.8.2}%
+\contentsline {chapter}{List of Abbreviations}{61}{table.8.1}%
+\contentsline {chapter}{List of Figures}{64}{chapter*.23}%
+\contentsline {chapter}{List of Tables}{65}{chapter*.24}%
+\contentsline {chapter}{References}{69}{chapter*.26}%
 \contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
 \contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%

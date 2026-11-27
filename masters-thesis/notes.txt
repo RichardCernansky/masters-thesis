@@ -1,3 +1,4 @@
+- add qualitative eval
 - small and distant object hard for lidar - put statement somewhere in the beginning 
 - chcel by som si nasketchovat nejake obrazky v com to mam robit?
 - detection only on 7 classes
