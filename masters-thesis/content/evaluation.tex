@@ -3,13 +3,13 @@
 Chapter~\ref{chapter:design} proposed the model and its training methodology, and
 Chapter~\ref{chapter:implementation} described their implementation. This chapter presents
 the experiments conducted with the model and the reasoning behind them. The model can be varied
-along several axes, hyperparameters, namely the batch size, the number of aggregated \ac{lidar} sweeps, the
-number of sampling points read from the \ac{bev} map, the number of queries, and the
-architecture itself, in particular the number of decoder refinement layers or backbones used for extracting features from the modalities.
+along several axes: its hyperparameters, namely the batch size, the number of aggregated \ac{lidar} sweeps, the
+number of sampling points read from the \ac{bev} map and the number of queries, and its
+architecture, in particular the number of decoder refinement layers and the backbones used to extract features from the modalities.
 All experiments are based on the training
 methodology introduced in Section~\ref{sec:design-training}, and each of them shows how the
 model reacts to a change in its configuration. The evaluation is done using detection, tracking and trajectory prediction 
-metrics explained in \ref{sec:sota-metrics}. First, Section~\ref{sec:exp-setup} describes
+metrics explained in Section~\ref{sec:sota-metrics}. First, Section~\ref{sec:exp-setup} describes
 the computational resources and the software used to conduct the experiments.
 
 \section{Setup}
@@ -20,7 +20,7 @@ Experiments 02 to 05 are trained as Slurm jobs on one node of the Perun cluster 
 GPUs. Both platforms run MMDetection3D 0.17.1, patched for PyTorch 2.x. The models are trained on the 700
 training scenes of nuScenes v1.0-trainval~\cite{Caesar2020nuScenes} (28,130 keyframes) and evaluated on
 its 150 validation scenes (6,019 keyframes), with 10 \ac{lidar} sweeps per keyframe unless stated
-otherwise. The optimization is run with AdamW and a cosine learning rate schedule with linear warm-up. For each run, the evaluated epoch with the highest
+otherwise. Optimisation uses AdamW with a cosine learning rate schedule and a linear warm-up. For each run, the evaluated epoch with the highest
 \ac{epa} is reported. 
 
 
@@ -92,12 +92,12 @@ names the experiment that varies a value.
 
 \section{Experiment 01 -- Preliminary Results on Beast}
 \label{sec:exp-01}
-First round of experiments was conducted on the Beast workstation on 2 GPUs with limited memory of 24GB each which
-was enough only for effective batch size of 2 for the most memory intensive model and therefore chosen for 
-all the models in this round for comparison. The purpose of these experiments was to see if our model 
-is able to transfer the improvements it reached in detection literature \cite{Bai2022TransFusion} into 
+The first round of experiments was conducted on the Beast workstation with two 24\,GB GPUs. This memory
+allowed an effective batch size of only 2 for the most memory-intensive model, so the same batch size was used for
+all models to keep them comparable. The purpose of these experiments was to see whether our model
+can transfer the improvements reported in the detection literature~\cite{Bai2022TransFusion} to the
 trajectory prediction task. For comparison, we first trained the ViP3D baseline model and then performed the ablation 
-study on our model as specified in \ref{sec:design-training}. 
+study on our model as specified in Section~\ref{sec:design-training}. 
 In these experiments we used the standard PointPillars LiDAR backbone (0.2\,m pillars) with
 10 aggregated LiDAR sweeps per keyframe, the ResNet-50 image backbone initialised from DETR3D
 (kept frozen in the LiViP3D models), 300 object queries, and the single-point read of the BEV
@@ -117,7 +117,7 @@ models, while the \ac{lidar}-only S1 slightly outperforms ViP3D with 0.137. The 
 classes of the non-augmented dataset. The car \ac{epa} grows in our models steadily from 0.180 to 0.303, and the final
 model also improves pedestrians (0.130 to 0.219) and trucks (0.035 to 0.076). This suggested that
 initializing the tracks from \ac{lidar} features has the potential to outperform ViP3D if 
-more accurate gradients provided.
+trained with more accurate gradients, i.e.\ a larger batch size.
 
 \begin{table}[H]
     \centering
@@ -144,17 +144,17 @@ more accurate gradients provided.
     \label{table:exp01-prediction}
 \end{table}
 
-The performance on tracking can further explain the reasons behind substantial increase in \ac{epa}. 
+The tracking performance further explains the substantial increase in \ac{epa}. 
 
 \subsection{Tracking performance}
-From the tracking metrics in Table~\ref{table:exp01-tracking}, we are able to see other reasons for the
-\ac{epa} improvement from 0.136 to 0.248. First, the ratio of \acp{fp}, the hallucinated objects, to
+From the tracking metrics in Table~\ref{table:exp01-tracking}, we can see other reasons for the
+\ac{epa} improvement from 0.136 to 0.248. The ratio of \acp{fp}, the hallucinated objects, to
 \acp{tp} was reduced from 0.34 for ViP3D to 0.24, 0.19 and 0.18 for our three models. This showed up as
 a precision-recall tradeoff, as the tracking recall dropped from 35.0\% to between 11.0\% and 14.8\% in
 our models. The drop in recall can be also attributed to the low quality of the \ac{lidar} backbone features,
-which are trained from scratch on small batch size 2. What needs to be emphasized is also that \emph{our model inherently
-prefers the more represented classes}, especially when unable to detect smaller objects like motorcycles and
-bicycles. These classes get therefore less of the gradient updates and are not tracked at all by our models,
+which are trained from scratch with the small batch size of 2. It should also be emphasised that \emph{our model inherently
+prefers the more represented classes}, especially as it cannot detect smaller objects like motorcycles and
+bicycles. These classes therefore receive fewer gradient updates and are not tracked at all by our models,
 with an \ac{amota} of 0.0 against 0.200 and 0.219 for ViP3D.
 
 \begin{table}[H]
@@ -173,29 +173,27 @@ with an \ac{amota} of 0.0 against 0.200 and 0.219 for ViP3D.
     S2 (image guided + SMCA) &  15 & 0.109 & 0.148 & 38332 &  6732 & 62929 & 0.389 & 0.091 & 0.000 & 0.000 & 0.000 & 0.000 & 0.282 \\
     \bottomrule
     \end{tabular}}
-    \caption{Preliminary results on Beast: tracking metrics of the four trained models}
+    \caption{Preliminary results on Beast: tracking metrics of the four trained models.}
     \label{table:exp01-tracking}
 \end{table}
 
 %TODO add latency
-After reaching these results, our next hypothesis was whether the model can reach the published results of ViP3D by 
-further increasing the batch size. That is why we decided to train and evaluate our model on Perun cluster with larger number of GPUs with more memory
-to see the effect of larger effective batch size.
+After reaching these results, our next hypothesis was that the model could reach the published results of ViP3D with a larger batch size. That is why we decided to train and evaluate our model on the Perun cluster, which offers more GPUs with
+more memory, to see the effect of a larger effective batch size.
 
 \section{Experiment 02 -- Batch-Size Sweep}
 \label{sec:exp-02}
-To get the best possible baseline \ac{lidar} only model, upon which we train the other ablations,
-the most suitable effective batch size for the model from Section~\ref{sec:exp-01} needed to be found. The training
-on the cluster enabled much faster training and so we decided to sweep through 4 additional batch sizes
-8, 16, 32, 64.
+To obtain the best possible \ac{lidar}-only baseline, on which the other ablations are built,
+we first had to find the most suitable effective batch size for the model from Section~\ref{sec:exp-01}. Since training on the cluster is much faster, we swept
+four additional batch sizes: 8, 16, 32 and 64.
 
 The learning rate follows the square-root scaling rule for adaptive optimisers such as
 AdamW~\cite{Malladi2022SDEScaling}, starting from the Beast configuration
 ($\eta_0 = 2\cdot10^{-4}$ at $B_0 = 2$):
 \begin{equation}
-    \eta(B) = \eta_0\sqrt{B/B_0},
+    \eta(B) = \eta_0\sqrt{B/B_0}.
 \end{equation}
-which gave the following results
+The results are listed in Table~\ref{table:exp02-batch}.
 
 \begin{table}[H]
     \centering
@@ -219,11 +217,11 @@ which gave the following results
 \end{table}
 
 
-From the table we can see that our hypothesis was confirmed and the best model (bath 8) trained only
+From the table we can see that our hypothesis was confirmed and the best model (batch size 8) trained only
 on \ac{lidar} data was able to surpass the published ViP3D EPA by 0.048, reaching 0.293 against 0.245.
 
 The model trained with effective batch size 8 won in the displacement metrics and
-EPA and fell slightly behind on the miss rate making us select this batch size for all the subsequent 
+EPA and fell only slightly behind in the miss rate, so we selected this batch size for all the subsequent 
 trainings of models with PointPillars \cite{Lang2019PointPillars} backbone.
 
 \section{Experiment 03 -- Number of LiDAR Sweeps}
@@ -236,9 +234,8 @@ trainings of models with PointPillars \cite{Lang2019PointPillars} backbone.
 % Not shown: s1_lidar_only_b8_nsweep5 (5 sweeps with the stock loader, which samples them at
 % random during training and takes the nearest 5 at test time).
 
-In this experiment, different number of \ac{lidar} sweeps were fed to the \ac{lidar} only model. 
-One experiment run with the full 10 sweeps of last 0.5 s history, while the other 
-chose the subset of 5 sweeps picked as every second sweep from the full series. 
+In this experiment, different numbers of \ac{lidar} sweeps were fed to the \ac{lidar}-only model. 
+One run used all 10 sweeps of the last 0.5\,s, the other every second sweep (5 sweeps). 
 
 \begin{table}[H]
     \centering
@@ -258,7 +255,7 @@ chose the subset of 5 sweeps picked as every second sweep from the full series.
     \label{table:exp04-sweeps}
 \end{table}
 
-The table shows the tradeoff clearly as all of the prediction and tracking metrics worsened but 
+The table shows the trade-off clearly as all of the prediction and tracking metrics worsened but 
 with substantial overall latency improvement. As this model is \ac{lidar} only, the deterioration in 
 performance is directly caused by providing the model with less data. 
 
@@ -271,7 +268,7 @@ performance is directly caused by providing the model with less data.
 % (Table~\ref{table:exp03-points}), detection (Table~\ref{table:exp03-points-det}).
 As described in Section~\ref{sec:design-decoder} the number of points, predicted as offsets from the center, which are used to 
 sample from the \ac{lidar} features can be varied. 
-We have evaluated 3 models, trained gradually with 1, 3 and 5 point offsets. 
+We have evaluated 3 models, trained separately with 1, 3 and 5 point offsets. 
 
 \begin{table}[H]
     \centering
@@ -292,9 +289,9 @@ We have evaluated 3 models, trained gradually with 1, 3 and 5 point offsets.
     \label{table:exp03-points}
 \end{table}
 
-Table~\ref{table:exp03-points} shows that the model with just 1 points, the centre is the best perfroming on the trajectory prediction task.
+Table~\ref{table:exp03-points} shows that the model with a single point, the centre, performs best on the trajectory prediction task.
 However, looking at the tracking metrics, we can see that the 3-point model shows larger recall and Table~\ref{table:exp03-points-det} shows
-that it is even better at detecing all classes of objects. So why is the seemingly better detector and tracker worse at the trajectory prediction?
+that it detects every class at least as well as the 1-point model. So why is the seemingly better detector and tracker worse at the trajectory prediction?
 
 \begin{table}[H]
     \centering
@@ -315,8 +312,8 @@ that it is even better at detecing all classes of objects. So why is the seeming
     \label{table:exp03-points-det}
 \end{table}
 
-The answer lies in understanding the detections quality. On one hand, the larger neighbourhood gives more evidence that 
-an object is there, which fits the higher recall and AP. On the other hand, as listed, in the Table~\ref{table:exp03-points-errors}
+The answer lies in the quality of the detections. On the one hand, the larger neighbourhood gives more evidence that 
+an object is there, which fits the higher recall and AP. On the other hand, as Table~\ref{table:exp03-points-errors} shows,
 the errors of detections of the 3 most represented classes are systematically higher with the larger neighbourhood size models, which 
 blur the already good localization of the object which was obtained via the query initialisation.
 
@@ -336,7 +333,7 @@ blur the already good localization of the object which was obtained via the quer
     \label{table:exp03-points-errors}
 \end{table}
 
-Therefore the EPA is the largest for the single point model as it provides detections which are more realible and 
+Therefore the EPA is the largest for the single point model as it provides detections which are more reliable and 
 can help to produce overall better trajectories.
 
 \begin{table}[H]
@@ -374,11 +371,11 @@ can help to produce overall better trajectories.
 \section{Experiment 05 -- Number of layers}
 The experiments so far trained only the \ac{lidar}-only models of Stage 1. 
 From them we chose the settings for the camera ablation study, which are an effective batch size of 8, 10 \ac{lidar} 
-sweeps, 300 queries and a single sampling point in decoder layer 0. The motivation behind adding layer 1 with \ac{smca} \ref{subsec:design-layer1}
-is in investigation of the benefits of the camera modality once the queries originate in the spatially meaningful \ac{lidar} 
+sweeps, 300 queries and a single sampling point in decoder layer 0. The motivation behind adding layer 1 with \ac{smca} (Section~\ref{subsec:design-layer1})
+is to investigate the benefits of the camera modality once the queries originate in the spatially meaningful \ac{lidar} 
 features and at what cost in terms of latency. A well-known limitation of 
 \ac{lidar}-only models is that small or distant objects are difficult to detect, since they are covered 
-by only a few points~\cite{Wang2023MultiModalSurvey}. That is why adding camera modality should increase
+by only a few points~\cite{Wang2023MultiModalSurvey}. That is why adding the camera modality should increase
 the model's ability to capture distant objects.
 
 
@@ -401,7 +398,7 @@ the model's ability to capture distant objects.
 
 First, adding the camera images improved all the tracking and trajectory prediction metrics. Most notably,
 \ac{epa} rose by 0.025, from 0.293 to 0.318, while mADE and mFDE dropped by 7.7\% and 10.5\% so the benefit 
-showed mainly as improving the preciseness of the trajectories.
+showed mainly as more precise trajectories.
 
 \begin{table}[H]
     \centering
@@ -421,8 +418,8 @@ showed mainly as improving the preciseness of the trajectories.
     \label{table:exp05-detection}
 \end{table}
 
-Improvement of trajectories showed to be correlated with the improvement of detection abilities as state in 
-Table~\ref{table:exp05-detection}. Pedestrian recorded the largest boost of 0.057 \ac{ap} points which corresponds 
+As Table~\ref{table:exp05-detection} shows, the better trajectories go together with better detection.
+Pedestrians recorded the largest boost of 0.057 \ac{ap} points which corresponds 
 with the literature claiming that smaller objects benefit from adding camera to the \ac{lidar} modality. 
 
 
@@ -448,13 +445,13 @@ with the literature claiming that smaller objects benefit from adding camera to 
 
 Further explaining the rise in detection abilities, Table~\ref{table:exp05-distance} shows the bucket analysis of detection \ac{ap} across the classes. 
 Again we can see substantial improvements in the smaller object classes with the S2 SMCA camera model. Additionally,
-the most represented classes benefited in the more distant cases in similar manner as Transfusion~\cite{Bai2022TransFusion}.
+the most represented classes benefited in the more distant cases in similar manner as TransFusion~\cite{Bai2022TransFusion}.
 
 \section{Latency measurements}
 
 All timings were taken on a single NVIDIA GeForce RTX~4090 under PyTorch~2.0.1
 with CUDA~11.8, at batch size~1 and in fp32. Each measurement covers the full
-forward pass. LiDAR backbone, camera branch where used, query
+forward pass: the LiDAR backbone, the camera branch where used, query
 initialisation, tracking and trajectory prediction. A single frame is replayed throughout: the model is
 run 50 times to warm up, which settles cuDNN and brings the tracker to a steady
 state, and the next 1000 passes are timed individually, each bracketed by
@@ -501,7 +498,7 @@ Stage 2, $+$ SMCA camera & 133.50 & 132.85 & 139.03 & 0.38 \\
 \end{tabular}
 \end{table}
 
-Measuring latency of our models against ViP3D has shown us that with the full inputs
+Measuring the latency of our models against ViP3D has shown that with the full inputs
 our models are computationally more expensive for two reasons. First, the running time
 of the LiDAR branch depends on how many points it receives: the 5-sweep and the 10-sweep
 models use the same network, yet the 10-sweep model, which receives approximately twice as many
@@ -527,7 +524,7 @@ backbone it replaces.
 
 \section{Comparison between the experiments and other existing methods}
 Laying out the results of our models next to other existing query-based trajectory prediction methods highlights some of
-the advantages of our approaches but also discloses limits that our models suffer from.
+the advantages of our approaches but also reveals the limitations of our models.
 
 \begin{table}[H]
     \centering
@@ -556,8 +553,8 @@ the advantages of our approaches but also discloses limits that our models suffe
 
 Most importantly, our model is able to produce the best trajectories among all the methods listed in Table~\ref{table:comparison}. We 
 attribute this ability to the initialization of the queries, as the \ac{bev} heatmap already contains relatively precise information
-about the location of the agents in the scene. Therefore the true agent captured in the query early on contains 
-features of more accurate imformation. 
+about the location of the agents in the scene. A query therefore captures the true agent early on, and its
+features carry more accurate information. 
 
 \begin{table}[H]
     \centering
@@ -583,13 +580,13 @@ features of more accurate imformation.
     \label{table:per-class-comparison}
 \end{table}
 
-The biggest drawback of our models is currently their low detection performance. From the Table~\ref{table:per-class-comparison}
-it is obvious that they fall short of all other methods in AP for every class except pedestrians. We attribute this to the low 
-quality of the \ac{lidar} features coming from PointPillars backbone \ref{par:point-pillars} which struggle with
-the less represented classes in dataset, especially if span few points in the cloud. The quality of these features 
+The biggest drawback of our models is currently their low detection performance. Table~\ref{table:per-class-comparison}
+shows that they fall short of all other methods in AP for every class except pedestrians. We attribute this to the low 
+quality of the \ac{lidar} features coming from PointPillars backbone (Section~\ref{par:point-pillars}) which struggle with
+the less represented classes of the dataset, especially when these objects are covered by only a few points. The quality of these features 
 influences all the downstream tasks, because the \ac{lidar} features are the input of the heatmap head, from whose peaks
 the reference points of the new queries are selected. An object that does not produce a peak in the heatmap 
-receives no query, so it can be neither tracked nor its trajectory predicted and therefore \emph{receives no gradient update}
+receives no query, so it can neither be tracked nor have its trajectory predicted and therefore \emph{receives no gradient update}
 for improvement.
 
 % Summary of the Experiments and Evaluation chapter

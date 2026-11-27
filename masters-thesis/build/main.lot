@@ -12,7 +12,7 @@
 \contentsline {table}{\numberline {7.1}{\ignorespaces Hardware and software used for training and evaluation. Perun: resources allocated per job. MMDetection3D 0.17.1 and mmcv patched for PyTorch 2.x compatibility (build and API fixes only, no functional changes).}}{48}{table.7.1}%
 \contentsline {table}{\numberline {7.2}{\ignorespaces Main values of the base configuration. The complete configuration is listed in Appendix~\ref {sec:configuration}.}}{49}{table.7.2}%
 \contentsline {table}{\numberline {7.3}{\ignorespaces Preliminary results on Beast: prediction metrics of the four models, followed by the published results of ViP3D~\blx@tocontentsinit {0}\cite {Gu2023ViP3D}. mADE, mFDE, MR and EPA (End-to-end Prediction Accuracy) follow ViP3D's protocol. Shaded columns: per-class EPA.}}{50}{table.7.3}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Preliminary results on Beast: tracking metrics of the four trained models.}}{50}{table.7.4}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Preliminary results on Beast: tracking metrics of the four trained models}}{50}{table.7.4}%
 \contentsline {table}{\numberline {7.5}{\ignorespaces Batch-size sweep of the LiDAR-only stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf {bold} show the best trajectory prediction metric result across the models.}}{51}{table.7.5}%
 \contentsline {table}{\numberline {7.6}{\ignorespaces Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8).}}{52}{table.7.6}%
 \contentsline {table}{\numberline {7.7}{\ignorespaces Tracking and prediction metrics for 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show important metrics for further evaluation.}}{52}{table.7.7}%
