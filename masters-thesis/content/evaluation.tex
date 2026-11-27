@@ -72,10 +72,8 @@ names the experiment that varies a value.
     \textbf{Symbol} & \textbf{Parameter} & \textbf{Value} & \textbf{Varied in} \\
     \midrule
     $N_{\mathrm{sw}}$                             & \ac{lidar} sweeps per keyframe   & 10                       & Exp.~03 \\
-    --                                            & lidar sampling frequency           & 20\,Hz      & Exp.~03 \\
-    --                                            & time window of the sweeps        & 0.5\,s                   &         \\
     $H \times W$, $s$                            & \ac{bev} grid and cell size      & $256 \times 256$, 0.4\,m &         \\
-    --                                            & input image resolution           & $960 \times 544$ (from $1600 \times 900$) & \\
+    --                                            & input image resolution           & $960 \times 544$ (reduced from $1600 \times 900$) & \\
     $D$                                           & embedding width                  & 256                      &         \\
     $N_q$                                         & empty query slots per frame      & 300                      & Exp.~05 \\
     $P$                                           & sampling points of layer 0       & 1                        & Exp.~04 \\
@@ -90,6 +88,7 @@ names the experiment that varies a value.
              Appendix~\ref{sec:configuration}.}
     \label{table:base-config}
 \end{table}
+
 
 \section{Experiment 01 -- Preliminary Results on Beast}
 \label{sec:exp-01}
@@ -544,7 +543,7 @@ the advantages of our approaches but also discloses limits that our models suffe
     Li-ViP3D++~\cite{Halinkovic2026LiViP3DPP}  & camera (reduced res.) + LiDAR + map     & 1.14  & 1.84  & 0.204 & \textbf{0.477} & \textbf{0.107} & \textbf{0.631} \\
     \midrule
     \multicolumn{8}{l}{\textbf{Our models}} \\
-    Stage 1, LiDAR only, 5 sweeps              & LiDAR + map                             & 1.001 & 1.947 & 0.204 & 0.263 & --    & 0.121 \\  % TODO FP ratio
+    Stage 1, LiDAR only, 5 sweeps              & LiDAR + map                             & 1.001 & 1.947 & 0.204 & 0.263 & 0.175 & 0.121 \\
     Stage 1, LiDAR only, 10 sweeps             & LiDAR + map                             & \underline{0.956} & \underline{1.776} & \underline{0.183} & 0.293 & 0.150 & 0.130 \\
     \midrule
     Stage 2, + SMCA camera                     & camera (reduced res.) + LiDAR + map     & \textbf{0.882} & \textbf{1.590} & \textbf{0.176} & \underline{0.318} & \underline{0.145} & 0.148 \\
@@ -557,12 +556,41 @@ the advantages of our approaches but also discloses limits that our models suffe
 
 Most importantly, our model is able to produce the best trajectories among all the methods listed in Table~\ref{table:comparison}. We 
 attribute this ability to the initialization of the queries, as the \ac{bev} heatmap already contains relatively precise information
-about the location of the agents in the scene. Therefore the queries are able to capture the true agent early on with
-features containing accurate enough imformation.  
+about the location of the agents in the scene. Therefore the true agent captured in the query early on contains 
+features of more accurate imformation. 
 
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{l|ccc|ccc}
+    \toprule
+     & \multicolumn{6}{c}{\textbf{Per-class AP} $\uparrow$} \\
+    \cmidrule(lr){2-7}
+     & \multicolumn{3}{c|}{\textbf{Existing methods}} & \multicolumn{3}{c}{\textbf{Our models}} \\
+    \textbf{Class} & \textbf{ViP3D} & \textbf{Li-ViP3D} & \textbf{Li-ViP3D++}
+                   & \textbf{Stage 1, 5 sweeps} & \textbf{Stage 1, 10 sweeps} & \textbf{Stage 2, + SMCA} \\
+    \midrule
+    Car        & 0.590 & 0.590 & \textbf{0.717} & 0.409 & 0.433 & 0.460 \\
+    Truck      & 0.324 & 0.354 & \textbf{0.515} & 0.063 & 0.095 & 0.122 \\
+    Bus        & 0.342 & 0.335 & \textbf{0.619} & 0.000 & 0.000 & 0.000 \\
+    Trailer    & 0.104 & 0.114 & \textbf{0.227} & 0.000 & 0.000 & 0.000 \\
+    Motorcycle & 0.268 & 0.278 & \textbf{0.355} & 0.000 & 0.000 & 0.019 \\
+    Bicycle    & 0.296 & 0.315 & \textbf{0.325} & 0.000 & 0.000 & 0.000 \\
+    Pedestrian & 0.311 & 0.305 & 0.433          & 0.372 & 0.381 & \textbf{0.438} \\
+    \bottomrule
+    \end{tabular}}
+    \caption{Per-class comparison of \textbf{AP}, with the existing methods under the original input setting. The best result is shown in \textbf{bold}.}
+    \label{table:per-class-comparison}
+\end{table}
 
-
-
+The biggest drawback of our models is currently their low detection performance. From the Table~\ref{table:per-class-comparison}
+it is obvious that they fall short of all other methods in AP for every class except pedestrians. We attribute this to the low 
+quality of the \ac{lidar} features coming from PointPillars backbone \ref{par:point-pillars} which struggle with
+the less represented classes in dataset, especially if span few points in the cloud. The quality of these features 
+influences all the downstream tasks, because the \ac{lidar} features are the input of the heatmap head, from whose peaks
+the reference points of the new queries are selected. An object that does not produce a peak in the heatmap 
+receives no query, so it can be neither tracked nor its trajectory predicted and therefore \emph{receives no gradient update}
+for improvement.
 
 % Summary of the Experiments and Evaluation chapter
 \section{Summary}
