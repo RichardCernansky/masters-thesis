@@ -21,7 +21,12 @@ GPUs. Both platforms run MMDetection3D 0.17.1, patched for PyTorch 2.x. The mode
 training scenes of nuScenes v1.0-trainval~\cite{Caesar2020nuScenes} (28,130 keyframes) and evaluated on
 its 150 validation scenes (6,019 keyframes), with 10 \ac{lidar} sweeps per keyframe unless stated
 otherwise. Optimisation uses AdamW with a cosine learning rate schedule and a linear warm-up. For each run, the evaluated epoch with the highest
-\ac{epa} is reported. 
+\ac{epa} is reported.
+
+In this chapter, the models of Stage~0 and Stage~1 (S1) of the training schedule in
+Section~\ref{subsec:design-schedule} are called \ac{lidar} models. They detect and track the agents from the
+point cloud, and their predictor also uses the \ac{hdmap}. The models marked with SMCA are trained in
+Stage~2 and additionally read the camera images through the \ac{smca} layer. 
 
 
 \begin{table}[H]
@@ -48,13 +53,11 @@ otherwise. Optimisation uses AdamW with a cosine learning rate schedule and a li
     mmcv-full        & 1.7.2                                & 1.7.0 \\
     MMDetection      & 2.28.2                               & 2.28.2 \\
     MMSegmentation   & 0.30.0                               & 0.29.1 \\
-    MMDetection3D    & 0.17.1 (patched)                     & 0.17.1 (patched) \\
+    MMDetection3D    & 0.17.1                               & 0.17.1  \\
     nuScenes devkit  & 1.1.11                               & 1.1.10 \\
     \bottomrule
     \end{tabular}
-    \caption{Hardware and software used for training and evaluation. Perun: resources allocated
-             per job. MMDetection3D 0.17.1 and mmcv patched for PyTorch 2.x compatibility (build
-             and API fixes only, no functional changes).}
+    \caption{Hardware and software used for training and evaluation.}
     \label{table:experiments_environment}
 \end{table}
 
@@ -62,7 +65,7 @@ otherwise. Optimisation uses AdamW with a cosine learning rate schedule and a li
 \label{sec:base-config}
 Unless stated otherwise, the experiments use the base configuration summarised in
 Table~\ref{table:base-config}. The symbols follow Chapter~\ref{chapter:design}, and the last column
-names the experiment that varies a value.
+names the particular experiment that varies a value.
 
 \begin{table}[H]
     \centering
@@ -113,7 +116,7 @@ Despite the effective batch size of 2 and fewer decoder layers, our model alread
 (Table~\ref{table:exp01-prediction}). Compared with ViP3D, mADE drops by 17\%, 35\% and 37\% and mFDE
 by 10\%, 25\% and 28\% for S1 and the two S2 models. Because of the 
 improvement in displacement metrics, \ac{epa} rises from 0.136 to 0.223 and 0.248 for the two S2
-models, while the \ac{lidar}-only S1 slightly outperforms ViP3D with 0.137. The gains come from the more represented
+models, while the \ac{lidar} S1 slightly outperforms ViP3D with 0.137. The gains come from the more represented
 classes of the non-augmented dataset. The car \ac{epa} grows in our models steadily from 0.180 to 0.303, and the final
 model also improves pedestrians (0.130 to 0.219) and trucks (0.035 to 0.076). This suggested that
 initializing the tracks from \ac{lidar} features has the potential to outperform ViP3D if 
@@ -129,18 +132,15 @@ trained with more accurate gradients, i.e.\ a larger batch size.
     \textbf{Experiment} & \textbf{Ep.} & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$
                & \textbf{Car} & \textbf{Truck} & \textbf{Bus} & \textbf{Trail.} & \textbf{Moto.} & \textbf{Bike} & \textbf{Ped.} \\
     \midrule
-    ViP3D (baseline, our)   & 16 & 1.644 & 2.635 & 0.267 & 0.136 & 0.129 & 0.035 & 0.056 & 0.000 & 0.152 & 0.168 & 0.130 \\
-    S1 (LiDAR only)    & 12 & 1.362 & 2.378 & 0.292 & 0.137 & 0.180 & 0.069 & 0.000 & 0.000 & 0.000 & 0.000 & 0.068 \\
-    S2 (+ img-guided)  & 10 & 1.067 & 1.987 & 0.199 & 0.223 & 0.263 & 0.042 & 0.000 & 0.000 & 0.000 & 0.000 & 0.181 \\
-    S2 (img-guided + SMCA) & 15 & 1.040 & 1.886 & 0.208 & 0.248 & 0.303 & 0.076 & 0.000 & 0.000 & 0.000 & 0.000 & 0.219 \\
+    ViP3D (baseline, our)   & 16 & 1.64 & 2.64 & 0.267 & 0.136 & 0.129 & 0.035 & 0.056 & 0.000 & 0.152 & 0.168 & 0.130 \\
+    S1 (LiDAR)    & 12 & 1.36 & 2.38 & 0.292 & 0.137 & 0.180 & 0.069 & 0.000 & 0.000 & 0.000 & 0.000 & 0.068 \\
+    S2 (+ img-guided)  & 10 & 1.07 & 1.99 & \textbf{0.199} & 0.223 & 0.263 & 0.042 & 0.000 & 0.000 & 0.000 & 0.000 & 0.181 \\
+    S2 (img-guided + SMCA) & 15 & \textbf{1.04} & \textbf{1.89} & 0.208 & \textbf{0.248} & 0.303 & 0.076 & 0.000 & 0.000 & 0.000 & 0.000 & 0.219 \\
     \midrule
     \textbf{ViP3D (published)}  & 24 & 1.47  & 2.21  & 0.237 & 0.245 & 0.277 & 0.104 & 0.079 & 0.000 & 0.135 & 0.083 & 0.220 \\
     \bottomrule
     \end{tabular}}
-    \caption{Preliminary results on Beast: prediction metrics of the four models, followed by the
-             published results of ViP3D~\cite{Gu2023ViP3D}. mADE, mFDE,
-             MR and EPA (End-to-end Prediction Accuracy) follow ViP3D's protocol.
-             Shaded columns: per-class EPA.}
+    \caption{Preliminary results of prediction metrics on Beast workstation. The values in \textbf{bold} show the best trajectory prediction metrics.}
     \label{table:exp01-prediction}
 \end{table}
 
@@ -153,7 +153,7 @@ From the tracking metrics in Table~\ref{table:exp01-tracking}, we can see other 
 a precision-recall tradeoff, as the tracking recall dropped from 35.0\% to between 11.0\% and 14.8\% in
 our models. The drop in recall can be also attributed to the low quality of the \ac{lidar} backbone features,
 which are trained from scratch with the small batch size of 2. It should also be emphasised that \emph{our model inherently
-prefers the more represented classes}, especially as it cannot detect smaller objects like motorcycles and
+prefers the more represented classes}, especiallys if it cannot detect smaller objects like motorcycles and
 bicycles. These classes therefore receive fewer gradient updates and are not tracked at all by our models,
 with an \ac{amota} of 0.0 against 0.200 and 0.219 for ViP3D.
 
@@ -168,7 +168,7 @@ with an \ac{amota} of 0.0 against 0.200 and 0.219 for ViP3D.
                & \textbf{Car} & \textbf{Truck} & \textbf{Bus} & \textbf{Trail.} & \textbf{Moto.} & \textbf{Bike} & \textbf{Ped.} \\
     \midrule
     ViP3D (baseline, our)   & 16 & 0.209 & 0.350 & 45497 & 15364 & 55159 & 0.410 & 0.129 & 0.179 & 0.005 & 0.200 & 0.219 & 0.321 \\
-    S1 (LiDAR only)    & 12 & 0.108 & 0.145 & 37549 &  8992 & 63885 & 0.352 & 0.029 & 0.000 & 0.000 & 0.000 & 0.000 & 0.377 \\
+    S1 (LiDAR)    & 12 & 0.108 & 0.145 & 37549 &  8992 & 63885 & 0.352 & 0.029 & 0.000 & 0.000 & 0.000 & 0.000 & 0.377 \\
     S2 (+ img-guided)  & 10 & 0.083 & 0.110 & 33208 &  6325 & 68085 & 0.328 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.254 \\
     S2 (image guided + SMCA) &  15 & 0.109 & 0.148 & 38332 &  6732 & 62929 & 0.389 & 0.091 & 0.000 & 0.000 & 0.000 & 0.000 & 0.282 \\
     \bottomrule
@@ -178,12 +178,12 @@ with an \ac{amota} of 0.0 against 0.200 and 0.219 for ViP3D.
 \end{table}
 
 %TODO add latency
-After reaching these results, our next hypothesis was that the model could reach the published results of ViP3D with a larger batch size. That is why we decided to train and evaluate our model on the Perun cluster, which offers more GPUs with
+After reaching these results, naturally, our next step was to train the model with a larger batch size to find out the full potential of the method. That is why we decided to train and evaluate our model on the Perun cluster, which offers more GPUs with
 more memory, to see the effect of a larger effective batch size.
 
 \section{Experiment 02 -- Batch-Size Sweep}
 \label{sec:exp-02}
-To obtain the best possible \ac{lidar}-only baseline, on which the other ablations are built,
+To obtain the best possible \ac{lidar} baseline, on which the other ablations are built,
 we first had to find the most suitable effective batch size for the model from Section~\ref{sec:exp-01}. Since training on the cluster is much faster, we swept
 four additional batch sizes: 8, 16, 32 and 64.
 
@@ -204,25 +204,26 @@ The results are listed in Table~\ref{table:exp02-batch}.
     \textbf{Batch} & \textbf{LR} & \textbf{Ep.} & \textbf{AMOTA} $\uparrow$ & \textbf{AMOTP} $\downarrow$ & \textbf{Rec.} $\uparrow$ & \textbf{MOTA} $\uparrow$ & \textbf{IDS} $\downarrow$
                      & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$ \\
     \midrule
-    2 (experiment 01)  & 2e-4  & 12 & 0.108 & 1.783 & 0.145 & 0.105 & 463 & 1.362 & 2.378 & 0.292 & 0.137 \\  % beast/non-augmented/s1-livip3d_lidar_only (ep12-max)
-    \textbf{8}  & 4e-4  & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & \textbf{0.956} & \textbf{1.776} & 0.183 & \textbf{0.293} \\  % s1_lidar_only_b8
-    16 & 5e-4  & 13 & 0.138 & 1.697 & 0.214 & 0.137 & 381 & 0.997 & 1.810 & \textbf{0.177} & 0.277 \\  % s1_lidar_only_b16
-    32 & 7e-4  & 14 & 0.116 & 1.766 & 0.154 & 0.116 & 295 & 1.114 & 2.222 & 0.246 & 0.236 \\  % s1_lidar_only_b32
-    64 & 1e-3 & 19 & 0.125 & 1.736 & 0.164 & 0.121 & 352 & 1.061 & 1.959 & 0.213 & 0.256 \\  % s1_lidar_only_b64
+    2 (experiment 01)  & 2e-4  & 12 & 0.108 & 1.783 & 0.145 & 0.105 & 463 & 1.36 & 2.38 & 0.292 & 0.137 \\  % beast/non-augmented/s1-livip3d_lidar_only (ep12-max)
+    \textbf{8}  & 4e-4  & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & \textbf{0.96} & \textbf{1.78} & 0.183 & \textbf{0.293} \\  % s1_lidar_only_b8
+    16 & 5e-4  & 13 & 0.138 & 1.697 & 0.214 & 0.137 & 381 & 1.00 & 1.81 & \textbf{0.177} & 0.277 \\  % s1_lidar_only_b16
+    32 & 7e-4  & 14 & 0.116 & 1.766 & 0.154 & 0.116 & 295 & 1.11 & 2.22 & 0.246 & 0.236 \\  % s1_lidar_only_b32
+    64 & 1e-3 & 19 & 0.125 & 1.736 & 0.164 & 0.121 & 352 & 1.06 & 1.96 & 0.213 & 0.256 \\  % s1_lidar_only_b64
     \bottomrule
     \end{tabular}}
-    \caption{Batch-size sweep of the LiDAR-only stage (Stage 1, PointPillars backbone, 300 queries). The values in 
+    \caption{Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in 
     \textbf{bold} show the best trajectory prediction metric result across the models.}
     \label{table:exp02-batch}
 \end{table}
 
-
-From the table we can see that our hypothesis was confirmed and the best model (batch size 8) trained only
-on \ac{lidar} data was able to surpass the published ViP3D EPA by 0.048, reaching 0.293 against 0.245.
-
+Table~\ref{table:exp02-batch} shows that the larger batch size proved beneficial: with batch size 8, the
+\ac{epa} of the \ac{lidar}-only model more than doubled, from 0.137 to 0.293, surpassing the
+published ViP3D by 0.048 (0.293 against 0.245). Increasing the batch size further did not help,
+as the \ac{epa} fell to 0.277, 0.236 and 0.256 for batch sizes 16, 32 and 64.
 The model trained with effective batch size 8 won in the displacement metrics and
 EPA and fell only slightly behind in the miss rate, so we selected this batch size for all the subsequent 
 trainings of models with PointPillars \cite{Lang2019PointPillars} backbone.
+
 
 \section{Experiment 03 -- Number of LiDAR Sweeps}
 \label{sec:exp-04}
@@ -234,7 +235,7 @@ trainings of models with PointPillars \cite{Lang2019PointPillars} backbone.
 % Not shown: s1_lidar_only_b8_nsweep5 (5 sweeps with the stock loader, which samples them at
 % random during training and takes the nearest 5 at test time).
 
-In this experiment, different numbers of \ac{lidar} sweeps were fed to the \ac{lidar}-only model. 
+In this experiment, different numbers of \ac{lidar} sweeps were fed to the \ac{lidar} model. 
 One run used all 10 sweeps of the last 0.5\,s, the other every second sweep (5 sweeps). 
 
 \begin{table}[H]
@@ -247,16 +248,16 @@ One run used all 10 sweeps of the last 0.5\,s, the other every second sweep (5 s
     \textbf{Sweeps} & \textbf{Selection} & \textbf{Ep.} & \textbf{AMOTA} $\uparrow$ & \textbf{AMOTP} $\downarrow$ & \textbf{Rec.} $\uparrow$ & \textbf{MOTA} $\uparrow$ & \textbf{IDS} $\downarrow$
                              & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$ \\
     \midrule
-    10 & all            & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.956 & 1.776 & 0.183 & \textbf{0.293} \\  % s1_lidar_only_b8
-    5  & every second   & 13 & 0.120 & 1.740 & 0.167 & 0.121 & 329 & 1.001 & 1.947 & 0.204 & 0.263 \\  % s1_lidar_only_b8_nsweep5_strided
+    10 & all            & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.96 & 1.78 & 0.183 & \textbf{0.293} \\  % s1_lidar_only_b8
+    5  & every second   & 13 & 0.120 & 1.740 & 0.167 & 0.121 & 329 & 1.00 & 1.95 & 0.204 & 0.263 \\  % s1_lidar_only_b8_nsweep5_strided
     \bottomrule
     \end{tabular}}
     \caption{Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8).}
     \label{table:exp04-sweeps}
 \end{table}
 
-The table shows the trade-off clearly as all of the prediction and tracking metrics worsened but 
-with substantial overall latency improvement. As this model is \ac{lidar} only, the deterioration in 
+The table shows the trade-off clearly as almost all of the prediction and tracking metrics worsened but 
+with substantial overall latency improvement. As this is a \ac{lidar} model, the deterioration in 
 performance is directly caused by providing the model with less data. 
 
 \section{Experiment 04 -- Number of LiDAR Sampling Points}
@@ -279,9 +280,9 @@ We have evaluated 3 models, trained separately with 1, 3 and 5 point offsets.
     \textbf{Points} & \textbf{Attn. params (M)} & \textbf{Ep.} & \textbf{AMOTA} $\uparrow$ & \textbf{AMOTP} $\downarrow$ & \textbf{Rec.} $\uparrow$ & \textbf{Prec.} $\uparrow$ & \textbf{MOTA} $\uparrow$ & \textbf{IDS} $\downarrow$
                                     & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$ \\
     \midrule
-    1 & 0.167 & 14 & 0.132 & 1.719 & 0.168 & \textbf{0.834} & 0.128 & 455 & 0.956 & 1.776 & 0.183 & \textbf{0.293} \\  % s1_lidar_only_b8
-    3 & 0.307 & 14 & \textbf{0.147} & 1.686 & \textbf{0.217} & 0.830 & 0.146 & 286 & 1.297 & 2.473 & 0.269 & 0.253 \\  % s1_pp_multipoint3_b8
-    5 & 0.315 & 15 & 0.138 & 1.716 & 0.184 & 0.831 & 0.137 & 320 & 1.103 & 2.234 & 0.236 & 0.267 \\  % s1_pp_multipoint_b8
+    1 & 0.167 & 14 & 0.132 & 1.719 & 0.168 & \textbf{0.834} & 0.128 & 455 & 0.96 & 1.78 & 0.183 & \textbf{0.293} \\  % s1_lidar_only_b8
+    3 & 0.307 & 14 & \textbf{0.147} & 1.686 & \textbf{0.217} & 0.830 & 0.146 & 286 & 1.30 & 2.47 & 0.269 & 0.253 \\  % s1_pp_multipoint3_b8
+    5 & 0.315 & 15 & 0.138 & 1.716 & 0.184 & 0.831 & 0.137 & 320 & 1.10 & 2.23 & 0.236 & 0.267 \\  % s1_pp_multipoint_b8
     \bottomrule
     \end{tabular}}
     \caption{Tracking and prediction metrics for 1, 3 and 5 LiDAR sampling points. The values in \textbf{bold} show important
@@ -291,7 +292,7 @@ We have evaluated 3 models, trained separately with 1, 3 and 5 point offsets.
 
 Table~\ref{table:exp03-points} shows that the model with a single point, the centre, performs best on the trajectory prediction task.
 However, looking at the tracking metrics, we can see that the 3-point model shows larger recall and Table~\ref{table:exp03-points-det} shows
-that it detects every class at least as well as the 1-point model. So why is the seemingly better detector and tracker worse at the trajectory prediction?
+that it detects every class at least as well as the 1-point model. So why is the seemingly better detector and tracker model worse at the trajectory prediction?
 
 \begin{table}[H]
     \centering
@@ -314,8 +315,10 @@ that it detects every class at least as well as the 1-point model. So why is the
 
 The answer lies in the quality of the detections. On the one hand, the larger neighbourhood gives more evidence that 
 an object is there, which fits the higher recall and AP. On the other hand, as Table~\ref{table:exp03-points-errors} shows,
-the errors of detections of the 3 most represented classes are systematically higher with the larger neighbourhood size models, which 
-blur the already good localization of the object which was obtained via the query initialisation.
+the errors of detections of the 3 most represented classes are systematically higher with the 3-point neighbourhood models, which 
+blur the already good localization of the object which was obtained via the query initialisation
+and pollutes the query with superfluous features. The 5-point model
+is overall worse detector as measured with \ac{nds} and \ac{ap} on cars which also suggests the pollution of the query.
 
 \begin{table}[H]
     \centering
@@ -333,8 +336,8 @@ blur the already good localization of the object which was obtained via the quer
     \label{table:exp03-points-errors}
 \end{table}
 
-Therefore the EPA is the largest for the single point model as it provides detections which are more reliable and 
-can help to produce overall better trajectories.
+Therefore the EPA is the largest for the single point model as it produces queries with purer object features providing more reliable detections and 
+therefore can help to produce overall better trajectories.
 
 \begin{table}[H]
     \centering
@@ -369,14 +372,14 @@ can help to produce overall better trajectories.
 
 
 \section{Experiment 05 -- Number of layers}
-The experiments so far trained only the \ac{lidar}-only models of Stage 1. 
+The experiments so far trained only the \ac{lidar} models of Stage 1. 
 From them we chose the settings for the camera ablation study, which are an effective batch size of 8, 10 \ac{lidar} 
 sweeps, 300 queries and a single sampling point in decoder layer 0. The motivation behind adding layer 1 with \ac{smca} (Section~\ref{subsec:design-layer1})
 is to investigate the benefits of the camera modality once the queries originate in the spatially meaningful \ac{lidar} 
 features and at what cost in terms of latency. A well-known limitation of 
 \ac{lidar}-only models is that small or distant objects are difficult to detect, since they are covered 
-by only a few points~\cite{Wang2023MultiModalSurvey}. That is why adding the camera modality should increase
-the model's ability to capture distant objects.
+by only a few points~\cite{Wang2023MultiModalSurvey}. Camera provides additional information about these ojects 
+that may not be captured in the point cloud and as a result improve model's ability to capture distant and small objects.
 
 
 \begin{table}[H]
@@ -388,8 +391,8 @@ the model's ability to capture distant objects.
     \textbf{Experiment} & \textbf{Ep.} & \textbf{AMOTA} $\uparrow$ & \textbf{AMOTP} $\downarrow$ & \textbf{Rec.} $\uparrow$ & \textbf{MOTA} $\uparrow$ & \textbf{IDS} $\downarrow$
                      & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$ \\
     \midrule
-    S1 (LiDAR only)             & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.956 & 1.776 & 0.183 & 0.293 \\  % s1_lidar_only_b8
-    \textbf{S1 + SMCA}       &  14 + 5 & \textbf{0.161} & \textbf{1.677} & \textbf{0.215} & \textbf{0.169} & \textbf{328} & \textbf{0.882} & \textbf{1.590} & \textbf{0.176} & \textbf{0.318} \\  % s2_smca_noguide_b8
+    S1 (LiDAR)             & 14 & 0.132 & 1.719 & 0.168 & 0.128 & 455 & 0.96 & 1.78 & 0.183 & 0.293 \\  % s1_lidar_only_b8
+    \textbf{S1 + SMCA}       &  14 + 5 & \textbf{0.161} & \textbf{1.677} & \textbf{0.215} & \textbf{0.169} & \textbf{328} & \textbf{0.88} & \textbf{1.59} & \textbf{0.176} & \textbf{0.318} \\  % s2_smca_noguide_b8
     \bottomrule
     \end{tabular}}
     \caption{Camera ablation study experiments. The values in \textbf{bold} are the best results.}
@@ -410,7 +413,7 @@ showed mainly as more precise trajectories.
     \textbf{Experiment} & \textbf{Ep.} & \textbf{mAP} $\uparrow$ & \textbf{NDS} $\uparrow$ & \textbf{mATE} $\downarrow$ & \textbf{mAVE} $\downarrow$ & \textbf{mAOE} $\downarrow$
                & \textbf{Car} & \textbf{Truck} & \textbf{Bus} & \textbf{Trail.} & \textbf{Moto.} & \textbf{Bike} & \textbf{Ped.} \\
     \midrule
-    S1 (LiDAR only)             & 14 & 0.130 & 0.226 & 0.681 & 0.678 & 0.687 & 0.433 & 0.095 & 0.000 & 0.000 & 0.000 & 0.000 & 0.381 \\  % s1_lidar_only_b8
+    S1 (LiDAR)             & 14 & 0.130 & 0.226 & 0.681 & 0.678 & 0.687 & 0.433 & 0.095 & 0.000 & 0.000 & 0.000 & 0.000 & 0.381 \\  % s1_lidar_only_b8
     S1 + SMCA      &  5 & 0.148 & 0.276 & 0.583 & 0.576 & 0.643 & 0.460 & 0.122 & 0.000 & 0.000 & 0.019 & 0.000 & 0.438 \\  % s2_smca_noguide_b8
     \bottomrule
     \end{tabular}}
@@ -455,9 +458,9 @@ forward pass: the LiDAR backbone, the camera branch where used, query
 initialisation, tracking and trajectory prediction. A single frame is replayed throughout: the model is
 run 50 times to warm up, which settles cuDNN and brings the tracker to a steady
 state, and the next 1000 passes are timed individually, each bracketed by
-\texttt{torch.cuda.synchronize()}. We report the mean and variance over those
+\texttt{torch.cuda.synchronize()}. We report the mean and standard deviation over those
 1000 passes. Holding the input fixed keeps the measurement comparable to
-published results obtained the same way.
+published results obtained the same way \cite{Halinkovic2026LiViP3DPP}.
 
 
 \begin{table}[H]
@@ -468,17 +471,18 @@ published results obtained the same way.
 \toprule
 Model & Queries & Params (M) & Trainable (M) \\
 \midrule
-ViP3D \emph{as published}~[3] (baseline) & 300 & 39.46 & 39.18 \\
+ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 300 & 39.46 & 39.18 \\
 \midrule
-Stage 1, LiDAR only, 5 sweeps  & 300 & \textbf{7.24} & \textbf{7.24} \\
-Stage 1, LiDAR only, 10 sweeps & 300 & \textbf{7.24} & \textbf{7.24} \\
+Stage 1, LiDAR, 5 sweeps  & 300 & \textbf{7.24} & \textbf{7.24} \\
+Stage 1, LiDAR, 10 sweeps & 300 & \textbf{7.24} & \textbf{7.24} \\
 \midrule
 Stage 2, $+$ SMCA camera & 300 & 39.70 & 11.40 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In the camera model, the number of trainable parameters differs from all parameters because the ResNet50 camera backbone is frozen.
+In the camera model, the number of trainable parameters differs from all parameters because the ResNet50 camera backbone is frozen
+as well as the \ac{lidar}.
 
 \begin{table}[H]
 \centering
@@ -488,10 +492,10 @@ In the camera model, the number of trainable parameters differs from all paramet
 \toprule
 Model & Latency (ms) & Min (ms) & Max (ms) & $\sigma$ (ms) \\
 \midrule
-ViP3D \emph{as published}~[3] (baseline) & 63.58 & 62.97 & 64.66 & 0.23 \\
+ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 63.58 & 62.97 & 64.66 & 0.23 \\
 \midrule
-Stage 1, LiDAR only, 5 sweeps  & \textbf{58.73} & 57.54 & 65.61 & 0.43 \\
-Stage 1, LiDAR only, 10 sweeps & 90.49 & 89.86 & 98.78 & 0.42 \\
+Stage 1, LiDAR, 5 sweeps  & \textbf{58.73} & 57.54 & 65.61 & 0.43 \\
+Stage 1, LiDAR, 10 sweeps & 90.49 & 89.86 & 98.78 & 0.42 \\
 \midrule
 Stage 2, $+$ SMCA camera & 133.50 & 132.85 & 139.03 & 0.38 \\
 \bottomrule
@@ -506,8 +510,8 @@ points, is 31.8\,ms slower (Table~\ref{tab:latency}). Second, the Stage~2 model 
 LiDAR branch and adds the camera branch on top of it: the same ResNet-50 and FPN backbone
 that forms the feature extractor of ViP3D, and the SMCA attention that projects every
 query into the six camera views. The two branches are computed in sequence, so their
-costs add up: 43.0\,ms more than the 10-sweep LiDAR-only model, 133.50\,ms in total,
-$2.1\times$ the latency of ViP3D. With 5 sweeps, however, the LiDAR-only model is
+costs add up: 43.0\,ms more than the 10-sweep LiDAR model, 133.50\,ms in total,
+$2.1\times$ the latency of ViP3D. With 5 sweeps, however, the LiDAR model is
 4.85\,ms faster than ViP3D, so the LiDAR network itself is not heavier than the camera
 backbone it replaces.
 
@@ -524,7 +528,9 @@ backbone it replaces.
 
 \section{Comparison between the experiments and other existing methods}
 Laying out the results of our models next to other existing query-based trajectory prediction methods highlights some of
-the advantages of our approaches but also reveals the limitations of our models.
+the advantages of our approaches but also reveals the limitations of our models. The results of some of the methods 
+that use the camera are reported at a reduced image resolution close to ours, as measured in~\cite{Halinkovic2026LiViP3DPP}.
+
 
 \begin{table}[H]
     \centering
@@ -540,10 +546,10 @@ the advantages of our approaches but also reveals the limitations of our models.
     Li-ViP3D++~\cite{Halinkovic2026LiViP3DPP}  & camera (reduced res.) + LiDAR + map     & 1.14  & 1.84  & 0.204 & \textbf{0.477} & \textbf{0.107} & \textbf{0.631} \\
     \midrule
     \multicolumn{8}{l}{\textbf{Our models}} \\
-    Stage 1, LiDAR only, 5 sweeps              & LiDAR + map                             & 1.001 & 1.947 & 0.204 & 0.263 & 0.175 & 0.121 \\
-    Stage 1, LiDAR only, 10 sweeps             & LiDAR + map                             & \underline{0.956} & \underline{1.776} & \underline{0.183} & 0.293 & 0.150 & 0.130 \\
+    Stage 1, LiDAR, 5 sweeps              & LiDAR + map                             & 1.00 & 1.95 & 0.204 & 0.263 & 0.175 & 0.121 \\
+    Stage 1, LiDAR, 10 sweeps             & LiDAR + map                             & \underline{0.96} & \underline{1.78} & \underline{0.183} & 0.293 & 0.150 & 0.130 \\
     \midrule
-    Stage 2, + SMCA camera                     & camera (reduced res.) + LiDAR + map     & \textbf{0.882} & \textbf{1.590} & \textbf{0.176} & \underline{0.318} & \underline{0.145} & 0.148 \\
+    Stage 2, + SMCA camera                     & camera (reduced res.) + LiDAR + map     & \textbf{0.88} & \textbf{1.59} & \textbf{0.176} & \underline{0.318} & \underline{0.145} & 0.148 \\
     \bottomrule
     \end{tabular}}
     \caption{Comparison with the existing query-based trajectory prediction methods. The values in \textbf{bold} are the best results. 
@@ -551,12 +557,11 @@ the advantages of our approaches but also reveals the limitations of our models.
     \label{table:comparison}
 \end{table}
 
-Most importantly, our model is able to produce the best trajectories among all the methods listed in Table~\ref{table:comparison}. We 
-attribute this ability to the initialization of the queries, as the \ac{bev} heatmap already contains relatively precise information
-about the location of the agents in the scene. A query therefore captures the true agent early on, and its
-features carry more accurate information. 
+Most importantly, for the agents they detect, our models predict the most accurate trajectories among all the methods listed in Table~\ref{table:comparison}. 
+However, given that our best \ac{epa} score is by 0.159 points lower than the best of all methods, the displacement metrics
+could get worse by introducing more lower quality hits for \ac{epa} increase in the future.
 
-\begin{table}[H]
+\begin{table}
     \centering
     \resizebox{\textwidth}{!}{%
     \begin{tabular}{l|ccc|ccc}
@@ -586,8 +591,63 @@ quality of the \ac{lidar} features coming from PointPillars backbone (Section~\r
 the less represented classes of the dataset, especially when these objects are covered by only a few points. The quality of these features 
 influences all the downstream tasks, because the \ac{lidar} features are the input of the heatmap head, from whose peaks
 the reference points of the new queries are selected. An object that does not produce a peak in the heatmap 
-receives no query, so it can neither be tracked nor have its trajectory predicted and therefore \emph{receives no gradient update}
-for improvement.
+receives no query, so it can neither be tracked nor have its trajectory predicted and therefore the decoder,
+the tracker and the predictor \emph{receive no gradient update}.
+
+\section{Qualitative analysis and Interpretability}
+
+\subsection{\ac{lidar} \ac{bev} Heatmap}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figure/evaluation/example1/heatmap-gt.png}
+    \par\smallskip
+    \includegraphics[width=\linewidth]{figure/evaluation/example1/heatmap.png}
+    \caption{LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower
+             image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}
+    \label{fig:heatmap-example1}
+\end{figure}
+
+\subsection{\ac{smca} attention maps}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figure/evaluation/example1/smca-gt.png}
+    \par\smallskip
+    \includegraphics[width=\linewidth]{figure/evaluation/example1/smca.png}
+    \caption{SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The
+             lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}
+    \label{fig:smca-example1}
+\end{figure}
+
+\subsection{Qualitative analysis of the model performace}
+
+
+% Preamble: \usepackage{graphicx} and \usepackage{array}
+\begin{figure}[H]
+    \centering
+    \setlength{\tabcolsep}{1.5pt}
+    \begin{tabular}{@{}m{1.1em}m{0.31\linewidth}m{0.31\linewidth}m{0.31\linewidth}@{}}
+        & \multicolumn{1}{c}{\small\textbf{Ground truth}}
+        & \multicolumn{1}{c}{\small\textbf{Stage 1, LiDAR}}
+        & \multicolumn{1}{c}{\small\textbf{Stage 2, + SMCA camera}} \\
+        \rotatebox{90}{\footnotesize Sample 1}
+        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0563-f24_gt.pdf}
+        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0563-f24_s1.pdf}
+        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0563-f24_s2.pdf} \\
+        \rotatebox{90}{\footnotesize Sample 2}
+        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0782-f29_gt.pdf}
+        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0782-f29_s1.pdf}
+        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0782-f29_s2.pdf} \\
+    \end{tabular}
+
+    \par\smallskip
+    \includegraphics[width=0.95\linewidth]{figure/evaluation/legend.pdf}
+    \caption{Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR
+             and the Stage~2 + SMCA models.}
+    \label{fig:interpretability}
+\end{figure}
+
 
 % Summary of the Experiments and Evaluation chapter
 \section{Summary}
@@ -600,7 +660,7 @@ Main \emph{key findings} of the work based on the Experiment results
 3 Camera fusion does not bring great benefit with increased latency. Camera fusion
 brings +40.3ms latency for only +0.025 EPA
 5 Reduction in number of sweeps still beats ViP3D in every metric.
-6 PointPillar LiDAR backbone is weak on detections. Next step is to try Voxel Net (higher cost)
+6 PointPillar LiDAR backbone is weak on detections. Next step is to try Voxel Next (higher cost)
 
 \begin{itemize}
     \item add ...

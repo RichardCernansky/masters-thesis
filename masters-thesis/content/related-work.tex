@@ -9,7 +9,7 @@
 % and the systems this work is compared against.
 
 Chapter~\ref{chapter:sota} described the field as a whole. This chapter covers only the
-works from which the model studied in this thesis is assembled. It begins with the query-based formulation
+works which directly correspond to the model studied in this thesis. It begins with the query-based formulation
 that the model inherits, continues with the components introduced by the \ac{lidar} branch, and closes with
 the two works that preceded this thesis in taking ViP3D as the base model and extending it with the
 \ac{lidar} modality.
@@ -172,5 +172,5 @@ To fill in the gaps, the following starting points are proposed.
 \begin{itemize}
     \item \textbf{Starting point 1:} replace the learned query embedding of ViP3D with features extracted from \ac{lidar} \ac{bev} using a class-wise heatmap
     predicted from the \ac{bev} feature map, taking the position of the cell as an initial position of the query. 
-    \item \textbf{Starting point 2:} introduce a shallower decoder to exploit the fact that the queries already begin near their objects. Compare a decoder given only \ac{lidar} with one that reintroduces the camera, and measure the performance differences.
+    \item \textbf{Starting point 2:} introduce a shallower decoder to exploit the fact that the queries already begin near their objects. Compare a \ac{lidar} decoder with one that reintroduces the camera, and measure the performance differences.
 \end{itemize}

@@ -359,9 +359,9 @@ their mean. Only tracks matched to an annotated agent with a valid future are su
 \label{sec:design-proposed}
 % ============================================================================
 
-This section describes the parts of \modelname that this thesis replaces or adds. It first states the
-requirements on these parts and then describes the \ac{lidar} branch, the query initialisation, the decoder,
-the camera visibility masks and the training.
+This section describes how the concept of ViP3D was changed in this thesis and delineates the methods employed
+in the replaced and added parts. It first states the requirements on these parts and then describes the \ac{lidar} branch,
+the query initialisation, the decoder, the camera visibility masks and the training.
 
 \subsection{Requirements}
 \label{sec:design-requirements}
@@ -887,7 +887,7 @@ the staging of the training process can be adapted to be more suitable for our m
 \begin{itemize}
     \item \textbf{Stage 0, detection-only pretraining.} The \ac{lidar} feature backbone, the heatmap head, layer 0 and all the other components except the predictor are jointly pretrained on the detection 
     task with the same loss of Eq.~\eqref{eq:design-loss} but omitting the prediction term as the trajectory predictions are not executed. This stage is optional, but it is found to improve the convergence of the model (see Chapter~\ref{chapter:experiments-and-evaluation}).
-    \item \textbf{Stage 1, \ac{lidar} only.} The camera input is absent. Layer 1 is bypassed and everything else is trained on the detection and prediction tasks. If the stage 0 pretraining is performed, the \ac{lidar} backbone is trained on lower learning rate than the other components.
+    \item \textbf{Stage 1, \ac{lidar}.} The camera input is absent. Layer 1 is bypassed and everything else is trained on the detection and prediction tasks. If the stage 0 pretraining is performed, the \ac{lidar} backbone is trained on lower learning rate than the other components.
     \item \textbf{Stage 2, camera fusion.} Starting from the end of stage 1, the \ac{lidar} feature extractor
     is frozen and the camera layer is trained from its initialisation. The image backbone, pretrained for
     detection, is frozen as well, and the image neck is fine-tuned at a 1/10th of the learning rate. The
