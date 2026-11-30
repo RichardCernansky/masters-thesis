@@ -7,9 +7,9 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}}{58}{figure.7.1}%
-\contentsline {figure}{\numberline {7.2}{\ignorespaces SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}}{59}{figure.7.2}%
-\contentsline {figure}{\numberline {7.3}{\ignorespaces Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR and the Stage~2 + SMCA models.}}{60}{figure.7.3}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}}{56}{figure.7.1}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}}{57}{figure.7.2}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR and the Stage~2 + SMCA models.}}{58}{figure.7.3}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {A.1}{\ignorespaces The structure of the ZIP file }}{B-2}{figure.A.1}%

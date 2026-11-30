@@ -1,8 +1,8 @@
 \chapter{Related Work}
 \label{chapter:related}
 
-%TODO: add equations to important parts
 %TODO: add vip3d repo and code mention this work is build upon it 
+%TODO add pictures of methods
 
 % The specific works this thesis builds on, ordered the way the architecture composes them.
 % Chapter~\ref{chapter:sota} surveys the field, this chapter covers only the components used here
@@ -49,7 +49,6 @@ camera images to the predicted trajectories and that contains no thresholded int
 \cite{Gu2023ViP3D}. ViP3D is the model this thesis builds upon.
 
 
-
 \section{LiDAR Backbones and Heatmap Query Initialisation}
 \label{sec:rw-lidar}
 
@@ -71,7 +70,7 @@ the \ac{bev} grid, where every peak marks the centre of an object \cite{Yin2021C
 turned this into the initialisation of a transformer decoder. \emph{The highest scoring heatmap peaks become
 object queries whose content is sampled from the \ac{bev} feature} at the peak and whose reference point is
 the position of that cell, so that the decoder begins from a hypothesis that depends on the input
-rather than from a constant embedding. \emph{This is the mechanism that replaces the
+and not from merely a constant embedding. \emph{This is the mechanism that replaces the
 learned query embedding of ViP3D in the present work.}
 
 
@@ -117,8 +116,7 @@ the visual evidence that a bounding box would have discarded \cite{Gu2023ViP3D}.
 
 % Li-ViP3D, Li-ViP3D++, and the gap this thesis addresses
 
-The idea of giving ViP3D a \ac{lidar} branch has been pursued before in the group in which this thesis was
-written. Li-ViP3D \cite{Halinkovic2025LiViP3D} addresses limited capability of exploitation of the complementarity
+The idea of giving ViP3D a \ac{lidar} branch has been pursued before. Li-ViP3D \cite{Halinkovic2025LiViP3D} addresses limited capability of exploitation of the complementarity
 between camera and \ac{lidar} data in the current \ac{pnp}
 solutions by extending ViP3D query-based camera-only pipeline with camera-\ac{lidar} fusion and reports improved
 end-to-end perception and prediction on nuScenes. Li-ViP3D++ \cite{Halinkovic2026LiViP3DPP} develops the
@@ -127,7 +125,7 @@ in deformable manner. Both of these works treat the addition of \ac{lidar} as a 
 modalities are combined for queries that are still generated the way ViP3D generates them from a learned embedding 
 that never depends on any particular scene. 
 
-The present work asks where the queries should come from and tackles the problem of their initialisation. 
+The present work proposes a alternative initialisation method of the queries, both their location and feature descriptions. 
 As mentioned in \ref{sec:rw-queries}, Deformable DETR \cite{Zhu2021DeformableDETR} indroduced a two-stage variant 
 initialises the reference points from the centres of the highest scoring region proposals generated
 on top of the encoder output, so that the decoder starts from positions determined by
@@ -137,10 +135,10 @@ are prefereable.
 In this thesis, the grounding principle is applied in the \ac{bev} plane. The proposal generator is a class-wise heatmap
 predicted from the \ac{lidar} feature map, and its highest scoring peaks supply the query with both the 
 reference point from the position of the peak and the content from the feature sampled at that cell.
+
 % TODO: state explicitly what this thesis adds beyond the two works above, for example the
 % heatmap-based query initialisation, the two-stage schedule, the camera visibility handling for
 % reduced camera counts, and the study of the non-differentiable tracking interface.
-
 
 
 \section{Summary and Starting Points}
@@ -156,19 +154,17 @@ following gaps are identified.
     \item \textbf{Gap 1:} query-based \ac{pnp} models create their queries from a learned embedding that is
           identical in every frame, although the detection literature has shown that reference points
           derived from the input outperform reference points learned as constants. Input-dependent
-          query initialisation has therefore not been applied in end-to-end perception and
+          query initialisation has not been applied in end-to-end perception and
           prediction, where a query must not only localise an object but also carry its identity
           across frames.
       \item \textbf{Gap 2:} a query that already begins at a position read from the point cloud has little left to correct,
-      with consequences for decoder depth, for inference latency and for how much the camera still contributes. 
-      These effects have not been investigated in the tracking and prediction tasks.
+      with consequences for decoder depth, for inference latency and for how much information does the camera still contribute. 
+      Therefore, the effects of these changes must be investigated for detection, tracking and trajectory prediction tasks.
 \end{itemize}
 
-The goal of this thesis is therefore to develop and evaluate a deep learning architecture for end-to-end perception and
-prediction in which the agent queries originate in the point cloud, extending ViP3D with a \ac{lidar}
-branch in place of its learned query embedding.
+The goal of this thesis is to develop and evaluate a deep learning architecture for end-to-end perception and
+prediction in which the agent queries originate in the point cloud. To fill in the gaps, the following starting points are proposed.
 
-To fill in the gaps, the following starting points are proposed.
 \begin{itemize}
     \item \textbf{Starting point 1:} replace the learned query embedding of ViP3D with features extracted from \ac{lidar} \ac{bev} using a class-wise heatmap
     predicted from the \ac{bev} feature map, taking the position of the cell as an initial position of the query. 

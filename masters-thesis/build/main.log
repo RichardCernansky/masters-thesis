@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.9)  28 NOV 2026 17:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.9)  1 DEC 2026 00:42
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1194,25 +1194,27 @@ Loading module `upgrade' ...
 \c@g@acro@smca@int=\count523
 \c@g@acro@qim@int=\count524
 \c@g@acro@fifo@int=\count525
+\c@g@acro@gpu@int=\count526
+\c@g@acro@cpu@int=\count527
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
 Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating environment
 \@float@every@algorithm=\toks43
-\c@algorithm=\count526
+\c@algorithm=\count528
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
 Package: algpseudocode 
  (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
 
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
-\c@ALG@line=\count527
-\c@ALG@rem=\count528
-\c@ALG@nested=\count529
+\c@ALG@line=\count529
+\c@ALG@rem=\count530
+\c@ALG@nested=\count531
 \ALG@tlm=\skip101
 \ALG@thistlm=\skip102
-\c@ALG@Lnr=\count530
-\c@ALG@blocknr=\count531
-\c@ALG@storecount=\count532
-\c@ALG@tmpcounter=\count533
+\c@ALG@Lnr=\count532
+\c@ALG@blocknr=\count533
+\c@ALG@storecount=\count534
+\c@ALG@tmpcounter=\count535
 \ALG@tmplength=\skip103
 )
 Document Style - pseudocode environments for use with the `algorithmicx' style
@@ -1228,24 +1230,24 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen266
 \cmidrulekern=\dimen267
 \defaultaddspace=\dimen268
-\@cmidla=\count534
-\@cmidlb=\count535
+\@cmidla=\count536
+\@cmidlb=\count537
 \@aboverulesep=\dimen269
 \@belowrulesep=\dimen270
-\@thisruleclass=\count536
-\@lastruleclass=\count537
+\@thisruleclass=\count538
+\@lastruleclass=\count539
 \@thisrulewidth=\dimen271
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip104
-\multirow@cntb=\count538
+\multirow@cntb=\count540
 \multirow@dima=\skip105
 \bigstrutjot=\dimen272
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/colortbl/colortbl.sty
 Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
 \everycr=\toks44
 \minrowclearance=\skip106
-\rownum=\count539
+\rownum=\count541
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/todonotes/todonotes.sty
 Package: todonotes 2024/01/05 v1.1.7 Todonotes source and documentation.
 Package: todonotes 2024/01/05
@@ -1279,14 +1281,14 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@yd=\dimen284
 \w@pgf@writea=\write4
 \r@pgf@reada=\read5
-\c@pgf@counta=\count540
-\c@pgf@countb=\count541
-\c@pgf@countc=\count542
-\c@pgf@countd=\count543
+\c@pgf@counta=\count542
+\c@pgf@countb=\count543
+\c@pgf@countc=\count544
+\c@pgf@countd=\count545
 \t@pgf@toka=\toks49
 \t@pgf@tokb=\toks50
 \t@pgf@tokc=\toks51
-\pgf@sys@id@count=\count544
+\pgf@sys@id@count=\count546
  (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
@@ -1297,21 +1299,21 @@ File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 ))) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count545
-\pgfsyssoftpath@bigbuffer@items=\count546
+\pgfsyssoftpath@smallbuffer@items=\count547
+\pgfsyssoftpath@bigbuffer@items=\count548
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
  (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen285
-\pgfmath@count=\count547
+\pgfmath@count=\count549
 \pgfmath@box=\box71
 \pgfmath@toks=\toks52
 \pgfmath@stack@operand=\toks53
 \pgfmath@stack@operation=\toks54
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count548
+\c@pgfmathroundto@lastzeros=\count550
 )) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@picminx=\dimen286
@@ -1341,7 +1343,7 @@ File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box72
 \pgf@hbox=\box73
 \pgf@layerbox@main=\box74
-\pgf@picture@serial@count=\count549
+\pgf@picture@serial@count=\count551
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgflinewidth=\dimen304
@@ -1362,8 +1364,8 @@ File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen309
-\pgf@sys@shading@range@num=\count550
-\pgf@shadingcount=\count551
+\pgf@sys@shading@range@num=\count552
+\pgf@shadingcount=\count553
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
@@ -1398,7 +1400,7 @@ Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
  (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count552
+\pgf@plot@mark@count=\count554
 \pgfplotmarksize=\dimen314
 )
 \tikz@lastx=\dimen315
@@ -1413,23 +1415,23 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@figbox@bg=\box78
 \tikz@tempbox=\box79
 \tikz@tempbox@bg=\box80
-\tikztreelevel=\count553
-\tikznumberofchildren=\count554
-\tikznumberofcurrentchild=\count555
-\tikz@fig@count=\count556
+\tikztreelevel=\count555
+\tikznumberofchildren=\count556
+\tikznumberofcurrentchild=\count557
+\tikz@fig@count=\count558
  (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count557
-\pgfmatrixcurrentcolumn=\count558
-\pgf@matrix@numberofcolumns=\count559
+\pgfmatrixcurrentrow=\count559
+\pgfmatrixcurrentcolumn=\count560
+\pgf@matrix@numberofcolumns=\count561
 )
-\tikz@expandcount=\count560
+\tikz@expandcount=\count562
  (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ))) (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-\c@@todonotes@numberoftodonotes=\count561
+\c@@todonotes@numberoftodonotes=\count563
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/pmboxdraw/pmboxdraw.sty
 Package: pmboxdraw 2019/12/05 v1.4 Poor man's box drawing characters (HO)
 Now handling font encoding pmboxdraw ...
@@ -1587,7 +1589,7 @@ Package: sverb 1996/05/08 1.3 Verbatim typesetting
 \svtab=\dimen329
 \listingindent=\dimen330
 \sv@writefile=\write5
-\sv@nestcount=\count562
+\sv@nestcount=\count564
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/xspace.sty
 Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 ))
@@ -1595,8 +1597,8 @@ Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 (biblatex)                Loading 'csquotes' recommended.
 
-\@quotelevel=\count563
-\@quotereset=\count564
+\@quotelevel=\count565
+\@quotereset=\count566
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 10.95pt on input line 19.
 (build/main.aux (build/preamble/title.aux) (build/preamble/annotation.aux) (build/preamble/acknowledgements.aux) (build/appendices/digital_medium.aux) (build/appendices/plan.aux))
@@ -1679,16 +1681,16 @@ LaTeX Font Info:    ... okay on input line 19.
 
 (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count565
+\scratchcounter=\count567
 \scratchdimen=\dimen331
 \scratchbox=\box81
-\nofMPsegments=\count566
-\nofMParguments=\count567
+\nofMPsegments=\count568
+\nofMParguments=\count569
 \everyMPshowfont=\toks59
-\MPscratchCnt=\count568
+\MPscratchCnt=\count570
 \MPscratchDim=\dimen332
-\MPnumerator=\count569
-\makeMPintoPDFobject=\count570
+\MPnumerator=\count571
+\makeMPintoPDFobject=\count572
 \everyMPtoPDFconversion=\toks60
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1711,8 +1713,8 @@ Package biblatex Info: ... file 'main.bbl' found.
  (build/main.bbl)
 Package biblatex Info: Reference section=0 on input line 19.
 Package biblatex Info: Reference segment=0 on input line 19.
-\c@mv@tabular=\count571
-\c@mv@boldtabular=\count572
+\c@mv@tabular=\count573
+\c@mv@boldtabular=\count574
 LaTeX Info: Command `\dddot' is already robust on input line 19.
 LaTeX Info: Command `\ddddot' is already robust on input line 19.
 Package hyperref Info: Link coloring OFF on input line 19.
@@ -1998,7 +2000,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [10{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newpx/zpl_TOsF.enc}]
 LaTeX Font Info:    Font shape `T1/zpltlf/m/it' will be
-(Font)              scaled to size 10.95pt on input line 255.
+(Font)              scaled to size 10.95pt on input line 256.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2008,18 +2010,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [11]
-LaTeX Font Info:    Trying to load font information for U+zeuex on input line 295.
+LaTeX Font Info:    Trying to load font information for U+zeuex on input line 296.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/eulervm/uzeuex.fd
 File: uzeuex.fd 2005/01/11 v4.0 (WaS)
 )
 LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
-(Font)              scaled to size 10.95pt on input line 295.
+(Font)              scaled to size 10.95pt on input line 296.
 LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
-(Font)              scaled to size 8.0pt on input line 295.
+(Font)              scaled to size 8.0pt on input line 296.
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
-(Font)              scaled to size 6.0pt on input line 295.
+(Font)              scaled to size 6.0pt on input line 296.
 LaTeX Font Info:    Font shape `U/zeuex/m/n' will be
-(Font)              scaled to size 6.0pt on input line 295.
+(Font)              scaled to size 6.0pt on input line 296.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2080,7 +2082,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[19]
+[19]) (./content/objectives.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2088,7 +2090,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[20]) (./content/objectives.tex
+[20]
+Chapter 4.
+[21
+
+]) (./content/design.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2096,19 +2102,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[21]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[22
+[22]
+Chapter 5.
+[23
 
 ]
-Chapter 4.
-[23]) (./content/design.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2117,18 +2115,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [24]
-Chapter 5.
-[25
-
-]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[26]
 LaTeX Font Info:    Font shape `OT1/minzpl/b/n' will be
 (Font)              scaled to size 10.95pt on input line 103.
 LaTeX Font Info:    Font shape `OT1/minzpl/b/n' will be
@@ -2143,7 +2129,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[27]
+[25]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2151,7 +2137,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[28]
+[26]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 227.
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 9.0pt on input line 233.
@@ -2165,7 +2151,27 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[29{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf-pc.enc}]
+[27{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf-pc.enc}]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[28]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[29]
+Overfull \hbox (8.77002pt too wide) in paragraph at lines 398--399
+[]\T1/zpltlf/m/n/10.95 These non-functional re-quire-ments con-strain how the model has to be im-ple-mented. 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2182,10 +2188,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [31]
-Overfull \hbox (8.77002pt too wide) in paragraph at lines 398--399
-[]\T1/zpltlf/m/n/10.95 These non-functional re-quire-ments con-strain how the model has to be im-ple-mented. 
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2226,6 +2228,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [36]
+Overfull \hbox (3.84547pt too wide) detected at line 744
+[][][]\U/zeur/m/n/10.95 ^^[[] \U/npxmia/m/it/10.95 = []  [] \OT1/minzpl/m/n/10.95 ,  \U/zeur/m/n/10.95 G[]\LMS/npxsy/m/n/10.95 ¹\U/zeur/m/n/10.95 u\OT1/minzpl/m/n/10.95 , \U/zeur/m/n/10.95 v\LMS/npxsy/m/n/10.95 º \U/npxmia/m/it/10.95 = []  [] \OT1/minzpl/m/n/10.95 ,
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2242,10 +2248,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [38]
-Overfull \hbox (3.84547pt too wide) detected at line 744
-[][][]\U/zeur/m/n/10.95 ^^[[] \U/npxmia/m/it/10.95 = []  [] \OT1/minzpl/m/n/10.95 ,  \U/zeur/m/n/10.95 G[]\LMS/npxsy/m/n/10.95 ¹\U/zeur/m/n/10.95 u\OT1/minzpl/m/n/10.95 , \U/zeur/m/n/10.95 v\LMS/npxsy/m/n/10.95 º \U/npxmia/m/it/10.95 = []  [] \OT1/minzpl/m/n/10.95 ,
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2261,7 +2263,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[40]
+[40]) (./content/implementation.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2277,15 +2279,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[42]) (./content/implementation.tex
+[42
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[43]
+]
+Chapter 6.
+) (./content/evaluation.tex [43]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2296,20 +2294,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [44
 
 ]
-Chapter 6.
-) (./content/evaluation.tex [45]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[46
-
-]
 Chapter 7.
-[47]
+[45]
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 34.
 LaTeX Font Info:    Font shape `OT1/minzpl/m/n' will be
@@ -2366,7 +2352,27 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
+[46]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[47]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
 [48]
+Overfull \hbox (3.79495pt too wide) in paragraph at lines 238--240
+\T1/zpltlf/m/n/10.95 One run used all 10 sweeps of the last 0.5s, the other ev-ery sec-ond sweep (5 sweeps). 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2383,26 +2389,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [50]
-Overfull \hbox (3.79495pt too wide) in paragraph at lines 238--240
-\T1/zpltlf/m/n/10.95 One run used all 10 sweeps of the last 0.5s, the other ev-ery sec-ond sweep (5 sweeps). 
- []
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[51]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[52]
 Overfull \hbox (14.88927pt too wide) in paragraph at lines 325--335
  [][] 
  []
@@ -2414,7 +2400,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[53]
+[51]
 LaTeX Font Info:    Trying to load font information for T1+npxtt on input line 461.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/newpx/t1npxtt.fd
 File: t1npxtt.fd 2000/12/14 v1.0
@@ -2429,7 +2415,34 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
+[52]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[53]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
 [54]
+<figure/evaluation/example1/heatmap-gt.png, id=1145, 1204.5pt x 602.25pt>
+File: figure/evaluation/example1/heatmap-gt.png Graphic file (type png)
+<use figure/evaluation/example1/heatmap-gt.png>
+Package pdftex.def Info: figure/evaluation/example1/heatmap-gt.png  used on input line 604.
+(pdftex.def)             Requested size: 418.25368pt x 209.12733pt.
+<figure/evaluation/example1/heatmap.png, id=1146, 1204.5pt x 602.25pt>
+File: figure/evaluation/example1/heatmap.png Graphic file (type png)
+<use figure/evaluation/example1/heatmap.png>
+Package pdftex.def Info: figure/evaluation/example1/heatmap.png  used on input line 606.
+(pdftex.def)             Requested size: 418.25368pt x 209.12733pt.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2438,42 +2451,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [55]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[56]
-<figure/evaluation/example1/heatmap-gt.png, id=1153, 1204.5pt x 602.25pt>
-File: figure/evaluation/example1/heatmap-gt.png Graphic file (type png)
-<use figure/evaluation/example1/heatmap-gt.png>
-Package pdftex.def Info: figure/evaluation/example1/heatmap-gt.png  used on input line 603.
-(pdftex.def)             Requested size: 418.25368pt x 209.12733pt.
-<figure/evaluation/example1/heatmap.png, id=1154, 1204.5pt x 602.25pt>
-File: figure/evaluation/example1/heatmap.png Graphic file (type png)
-<use figure/evaluation/example1/heatmap.png>
-Package pdftex.def Info: figure/evaluation/example1/heatmap.png  used on input line 605.
-(pdftex.def)             Requested size: 418.25368pt x 209.12733pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[57]
-<figure/evaluation/example1/smca-gt.png, id=1160, 1806.75pt x 602.25pt>
+<figure/evaluation/example1/smca-gt.png, id=1151, 1806.75pt x 602.25pt>
 File: figure/evaluation/example1/smca-gt.png Graphic file (type png)
 <use figure/evaluation/example1/smca-gt.png>
-Package pdftex.def Info: figure/evaluation/example1/smca-gt.png  used on input line 615.
+Package pdftex.def Info: figure/evaluation/example1/smca-gt.png  used on input line 616.
 (pdftex.def)             Requested size: 418.25368pt x 139.41516pt.
-<figure/evaluation/example1/smca.png, id=1161, 2409.0pt x 1204.5pt>
+<figure/evaluation/example1/smca.png, id=1152, 2409.0pt x 1204.5pt>
 File: figure/evaluation/example1/smca.png Graphic file (type png)
 <use figure/evaluation/example1/smca.png>
-Package pdftex.def Info: figure/evaluation/example1/smca.png  used on input line 617.
+Package pdftex.def Info: figure/evaluation/example1/smca.png  used on input line 618.
 (pdftex.def)             Requested size: 418.25368pt x 209.11815pt.
 
 
@@ -2483,41 +2469,41 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[58 <./figure/evaluation/example1/heatmap-gt.png (PNG copy)> <./figure/evaluation/example1/heatmap.png (PNG copy)>]
-<figure/evaluation/scene-0563-f24_gt.pdf, id=1167, 168.3891pt x 168.3891pt>
+[56 <./figure/evaluation/example1/heatmap-gt.png (PNG copy)> <./figure/evaluation/example1/heatmap.png (PNG copy)>]
+<figure/evaluation/scene-0563-f24_gt.pdf, id=1158, 168.3891pt x 168.3891pt>
 File: figure/evaluation/scene-0563-f24_gt.pdf Graphic file (type pdf)
 <use figure/evaluation/scene-0563-f24_gt.pdf>
-Package pdftex.def Info: figure/evaluation/scene-0563-f24_gt.pdf  used on input line 635.
+Package pdftex.def Info: figure/evaluation/scene-0563-f24_gt.pdf  used on input line 636.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<figure/evaluation/scene-0563-f24_s1.pdf, id=1168, 168.3891pt x 168.3891pt>
+<figure/evaluation/scene-0563-f24_s1.pdf, id=1159, 168.3891pt x 168.3891pt>
 File: figure/evaluation/scene-0563-f24_s1.pdf Graphic file (type pdf)
 <use figure/evaluation/scene-0563-f24_s1.pdf>
-Package pdftex.def Info: figure/evaluation/scene-0563-f24_s1.pdf  used on input line 636.
+Package pdftex.def Info: figure/evaluation/scene-0563-f24_s1.pdf  used on input line 637.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<figure/evaluation/scene-0563-f24_s2.pdf, id=1169, 168.3891pt x 168.3891pt>
+<figure/evaluation/scene-0563-f24_s2.pdf, id=1160, 168.3891pt x 168.3891pt>
 File: figure/evaluation/scene-0563-f24_s2.pdf Graphic file (type pdf)
 <use figure/evaluation/scene-0563-f24_s2.pdf>
-Package pdftex.def Info: figure/evaluation/scene-0563-f24_s2.pdf  used on input line 637.
+Package pdftex.def Info: figure/evaluation/scene-0563-f24_s2.pdf  used on input line 638.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<figure/evaluation/scene-0782-f29_gt.pdf, id=1170, 168.3891pt x 168.3891pt>
+<figure/evaluation/scene-0782-f29_gt.pdf, id=1161, 168.3891pt x 168.3891pt>
 File: figure/evaluation/scene-0782-f29_gt.pdf Graphic file (type pdf)
 <use figure/evaluation/scene-0782-f29_gt.pdf>
-Package pdftex.def Info: figure/evaluation/scene-0782-f29_gt.pdf  used on input line 639.
+Package pdftex.def Info: figure/evaluation/scene-0782-f29_gt.pdf  used on input line 640.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<figure/evaluation/scene-0782-f29_s1.pdf, id=1171, 168.3891pt x 168.3891pt>
+<figure/evaluation/scene-0782-f29_s1.pdf, id=1162, 168.3891pt x 168.3891pt>
 File: figure/evaluation/scene-0782-f29_s1.pdf Graphic file (type pdf)
 <use figure/evaluation/scene-0782-f29_s1.pdf>
-Package pdftex.def Info: figure/evaluation/scene-0782-f29_s1.pdf  used on input line 640.
+Package pdftex.def Info: figure/evaluation/scene-0782-f29_s1.pdf  used on input line 641.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<figure/evaluation/scene-0782-f29_s2.pdf, id=1172, 168.3891pt x 168.3891pt>
+<figure/evaluation/scene-0782-f29_s2.pdf, id=1163, 168.3891pt x 168.3891pt>
 File: figure/evaluation/scene-0782-f29_s2.pdf Graphic file (type pdf)
 <use figure/evaluation/scene-0782-f29_s2.pdf>
-Package pdftex.def Info: figure/evaluation/scene-0782-f29_s2.pdf  used on input line 641.
+Package pdftex.def Info: figure/evaluation/scene-0782-f29_s2.pdf  used on input line 642.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<figure/evaluation/legend.pdf, id=1173, 523.47382pt x 60.1102pt>
+<figure/evaluation/legend.pdf, id=1164, 523.47382pt x 60.1102pt>
 File: figure/evaluation/legend.pdf Graphic file (type pdf)
 <use figure/evaluation/legend.pdf>
-Package pdftex.def Info: figure/evaluation/legend.pdf  used on input line 645.
+Package pdftex.def Info: figure/evaluation/legend.pdf  used on input line 646.
 (pdftex.def)             Requested size: 397.3397pt x 45.62643pt.
 
 
@@ -2527,8 +2513,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[59 <./figure/evaluation/example1/smca-gt.png (PNG copy)> <./figure/evaluation/example1/smca.png (PNG copy)>]
-Overfull \hbox (6.63474pt too wide) in paragraph at lines 670--671
+[57 <./figure/evaluation/example1/smca-gt.png (PNG copy)> <./figure/evaluation/example1/smca.png (PNG copy)>]
+Overfull \hbox (6.63474pt too wide) in paragraph at lines 671--672
 []\T1/zpltlf/m/it/10.95 Discussion \T1/zpltlf/m/n/10.95 about var-i-ous con-sid-er-a-tions based on the ex-per-i-ment re-sults (if needed). 
  []
 
@@ -2539,7 +2525,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[60 <./figure/evaluation/scene-0563-f24_gt.pdf> <./figure/evaluation/scene-0563-f24_s1.pdf> <./figure/evaluation/scene-0563-f24_s2.pdf> <./figure/evaluation/scene-0782-f29_gt.pdf> <./figure/evaluation/scene-0782-f29_s1.pdf> <./figure/evaluation/scene-0782-f29_s2.pdf> <./figure/evaluation/legend.pdf>]) (./content/conclusion.tex
+[58 <./figure/evaluation/scene-0563-f24_gt.pdf> <./figure/evaluation/scene-0563-f24_s1.pdf> <./figure/evaluation/scene-0563-f24_s2.pdf> <./figure/evaluation/scene-0782-f29_gt.pdf> <./figure/evaluation/scene-0782-f29_s1.pdf> <./figure/evaluation/scene-0782-f29_s2.pdf> <./figure/evaluation/legend.pdf>]) (./content/conclusion.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2547,7 +2533,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[61]
+[59]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[60
+
+]
+Chapter 8.
+) (./content/resume.tex [61]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2557,9 +2555,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [62
 
-]
-Chapter 8.
-) (./content/resume.tex [63]
+]) [63]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2569,7 +2565,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [64
 
-]) [65]
+] [65]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2577,21 +2573,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[66
-
-] [67]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[68] (build/main.lof)
+[66] (build/main.lof)
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
- [69
+ [67
 
 ]
 
@@ -2601,9 +2587,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[70
+[68
 
-] (build/main.lot [71])
+] (build/main.lot [69])
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
@@ -2628,7 +2614,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[72]
+[70]
 Overfull \hbox (1.73738pt too wide) in paragraph at lines 82--82
 \T1/zpltlf/m/it/10.95 IEEE Trans-ac-tions on Pat-tern Anal-y-sis and Ma-chine In-tel-li-gence \T1/zpltlf/m/n/10.95 46.12 (2024), pp. 10164^^U
  []
@@ -2642,7 +2628,7 @@ Overfull \hbox (10.17554pt too wide) in paragraph at lines 82--82
 []\T1/zpltlf/m/n/10.95 Nadya Ab-del Mad-jid et al. ``Tra-jec-tory Pre-dic-tion for Au-tonomous Driv-ing: Progress,
  []
 
-[73
+[71
 
 ]
 
@@ -2652,7 +2638,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[74]
+[72]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2660,7 +2646,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[75]
+[73]
 Overfull \hbox (1.94229pt too wide) in paragraph at lines 82--82
 []\T1/zpltlf/m/n/10.95 Andreas Geiger, Philip Lenz, and Raquel Ur-ta-sun. ``Are We Ready for Au-tonomous
  []
@@ -2672,7 +2658,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[76]
+[74]
 Overfull \hbox (8.36324pt too wide) in paragraph at lines 82--82
 []\T1/zpltlf/m/n/10.95 Peng Gao et al. ``Fast Con-ver-gence of DETR with Spa-tially Mod-u-lated Co-Attention''.
  []
@@ -2684,7 +2670,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[77]
+[75]
 Package biblatex Info: Reference segment=0 on input line 84.
 
 
@@ -2694,12 +2680,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[78]
+[76]
 \openout2 = `appendices/digital_medium.aux'.
 
  (./appendices/digital_medium.tex
 Appendix A.
-<appendices/zip-file-structure.png, id=1454, 893.3375pt x 903.375pt>
+<appendices/zip-file-structure.png, id=1446, 893.3375pt x 903.375pt>
 File: appendices/zip-file-structure.png Graphic file (type png)
 <use appendices/zip-file-structure.png>
 Package pdftex.def Info: appendices/zip-file-structure.png  used on input line 36.
@@ -2792,24 +2778,24 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DCE421CA2FC6F00EFEC3F61B26A7252E;15299.
+(rerunfilecheck)             Checksum: 986F5FCB45F235F1409796C4E0B87726;15421.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 46139 strings out of 467525
- 990985 string characters out of 5418983
- 1779189 words of memory out of 5000000
- 73907 multiletter control sequences out of 15000+600000
- 768683 words of font info for 262 fonts, out of 8000000 for 9000
+ 46324 strings out of 467525
+ 998420 string characters out of 5418983
+ 1782067 words of memory out of 5000000
+ 74094 multiletter control sequences out of 15000+600000
+ 769283 words of font info for 264 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  104i,15n,111p,1252b,2531s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplr.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplri.pfb>
-Output written on build/main.pdf (102 pages, 2222141 bytes).
+Output written on build/main.pdf (100 pages, 2221230 bytes).
 PDF statistics:
- 1649 PDF objects out of 1728 (max. 8388607)
- 1422 compressed objects within 15 object streams
- 377 named destinations out of 1000 (max. 500000)
+ 1641 PDF objects out of 1728 (max. 8388607)
+ 1416 compressed objects within 15 object streams
+ 375 named destinations out of 1000 (max. 500000)
  745 words of extra memory for PDF output out of 10000 (max. 10000000)
 

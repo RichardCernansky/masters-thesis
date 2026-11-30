@@ -15,9 +15,9 @@ the computational resources and the software used to conduct the experiments.
 \section{Setup}
 \label{sec:exp-setup}
 The experiments are run on two platforms, summarised in Table~\ref{table:experiments_environment}.
-Experiment 01 and the latency measurements use the Beast workstation with two RTX 4090 GPUs.
+Experiment 01 and the latency measurements use the Beast workstation with two RTX 4090 \acp{gpu}.
 Experiments 02 to 05 are trained as Slurm jobs on one node of the Perun cluster with eight NVIDIA H200
-GPUs. Both platforms run MMDetection3D 0.17.1, patched for PyTorch 2.x. The models are trained on the 700
+\acp{gpu}. Both platforms run MMDetection3D 0.17.1, patched for PyTorch 2.x. The models are trained on the 700
 training scenes of nuScenes v1.0-trainval~\cite{Caesar2020nuScenes} (28,130 keyframes) and evaluated on
 its 150 validation scenes (6,019 keyframes), with 10 \ac{lidar} sweeps per keyframe unless stated
 otherwise. Optimisation uses AdamW with a cosine learning rate schedule and a linear warm-up. For each run, the evaluated epoch with the highest
@@ -38,10 +38,10 @@ Stage~2 and additionally read the camera images through the \ac{smca} layer.
     \midrule
     Used for         & Experiments 02--05                   & Experiment 01, latency \\
     OS               & Rocky Linux 9.7                      & Ubuntu 22.04.5 LTS \\
-    GPU (NVIDIA)     & H200 141 GB                          & GeForce RTX 4090 24 GB \\
-    GPUs per job     & 8 (training), 1--8 (evaluation)      & 2 (training), 1 (evaluation) \\
-    GPU driver       & 580.159                              & 595.99.02 \\
-    CPU per job      & 64 cores                             & AMD EPYC 9124 (16 cores, 32 threads) \\
+    \ac{gpu} (NVIDIA) & H200 141 GB                          & GeForce RTX 4090 24 GB \\
+    \acp{gpu} per job & 8 (training), 1--8 (evaluation)      & 2 (training), 1 (evaluation) \\
+    \ac{gpu} driver  & 580.159                              & 595.99.02 \\
+    \acs{cpu} per job & 64 cores                             & AMD EPYC 9124 (16 cores, 32 threads) \\
     RAM per job      & 256 GB                               & 128 GB \\
     Storage          & NFS project space                    & NVMe SSD \\
     Job scheduler    & Slurm                                & -- \\
@@ -95,7 +95,7 @@ names the particular experiment that varies a value.
 
 \section{Experiment 01 -- Preliminary Results on Beast}
 \label{sec:exp-01}
-The first round of experiments was conducted on the Beast workstation with two 24\,GB GPUs. This memory
+The first round of experiments was conducted on the Beast workstation with two 24\,GB \acp{gpu}. This memory
 allowed an effective batch size of only 2 for the most memory-intensive model, so the same batch size was used for
 all models to keep them comparable. The purpose of these experiments was to see whether our model
 can transfer the improvements reported in the detection literature~\cite{Bai2022TransFusion} to the
@@ -178,8 +178,8 @@ with an \ac{amota} of 0.0 against 0.200 and 0.219 for ViP3D.
 \end{table}
 
 %TODO add latency
-After reaching these results, naturally, our next step was to train the model with a larger batch size to find out the full potential of the method. That is why we decided to train and evaluate our model on the Perun cluster, which offers more GPUs with
-more memory, to see the effect of a larger effective batch size.
+After reaching these results, naturally, our next step was to train the model with a larger batch size to find out the full potential of the method. That is why we decided to train and evaluate our model on the Perun cluster, which offers more \acp{gpu} with
+more memory.
 
 \section{Experiment 02 -- Batch-Size Sweep}
 \label{sec:exp-02}
@@ -593,6 +593,7 @@ influences all the downstream tasks, because the \ac{lidar} features are the inp
 the reference points of the new queries are selected. An object that does not produce a peak in the heatmap 
 receives no query, so it can neither be tracked nor have its trajectory predicted and therefore the decoder,
 the tracker and the predictor \emph{receive no gradient update}.
+
 
 \section{Qualitative analysis and Interpretability}
 

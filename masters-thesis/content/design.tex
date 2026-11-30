@@ -19,17 +19,17 @@ Our model processes a scene frame by frame and uses a set of agent queries carri
 One frame passes through these 5 stages.
 
 \begin{enumerate}
-    \item \textbf{Feature extraction.} The point cloud is encoded into a \ac{bev} feature map and, when the
+    \item \textbf{Feature extraction: } The point cloud is encoded into a \ac{bev} feature map and, when the
     camera is used, the six images into multi-level image features.
-    \item \textbf{Query initialisation.} A class-wise heatmap is predicted over the \ac{bev} map, and its
+    \item \textbf{Query initialisation: } A class-wise heatmap is predicted over the \ac{bev} map, and its
     strongest peaks initialise the query slots that do not follow an object.
-    \item \textbf{Decoding.} A two-layer decoder refines all queries, the first layer by reading the
+    \item \textbf{Decoding: } A two-layer decoder refines all queries, the first layer by reading the
     \ac{bev} map and the second by attending to the camera features, and after each layer predicts a box,
     a class and a velocity for every query.
-    \item \textbf{Tracking update.} Queries are assigned identities, their embeddings are refined by a
+    \item \textbf{Tracking update: } Queries are assigned identities, their embeddings are refined by a
     memory of their own past and by interaction with the other tracks, and the reference points of the
     surviving tracks are moved into the coordinate frame of the next frame.
-    \item \textbf{Trajectory prediction.} The embeddings of the tracked agents, together with the lanes of
+    \item \textbf{Trajectory prediction: } The embeddings of the tracked agents, together with the lanes of
     an \ac{hdmap}, are decoded into several future trajectories per agent.
 \end{enumerate}
 
@@ -405,7 +405,7 @@ These non-functional requirements constrain how the model has to be implemented.
     layers of ViP3D.
     \item \textbf{Modularity and trainability.} 
     The decoder layers shall be \emph{separable in training}, so that a subset of them can be trained 
-    alone and further layers added on top of it later while the already trained weights stay frozen.
+    alone and further layers added on top of it.
 \end{enumerate}
 
 
@@ -415,7 +415,7 @@ These non-functional requirements constrain how the model has to be implemented.
 % ============================================================================
 
 The point cloud of the current frame is accumulated with the $N_{\mathrm{sw}} - 1$ preceding sweeps, so that
-$N_{\mathrm{sw}}$ sweeps enter the branch, and every point carries five features, its three coordinates,
+$N_{\mathrm{sw}}$ sweeps enter the branch, and every point carries 5 features, its three coordinates,
 its intensity and its time offset from the current sweep. Only the points within a fixed range around the
 vehicle are kept. Every \ac{lidar} branch turns this input into a \ac{bev}
 feature map

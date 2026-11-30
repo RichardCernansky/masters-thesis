@@ -219,11 +219,12 @@ their annotations support perception, forecasting, or both.
     annotated sequences with seven ring cameras, two stereo cameras and \ac{lidar}. The two collections
     contain different recordings.
     \item \textbf{Waymo Open Motion (2021)} \cite{Ettinger2021WOMD}: more than 100k twenty-second scenarios
-    sampled at \(10\,\mathrm{Hz}\), with \acp{hdmap} and a large share of interactive situations. It
-    introduced \acs{map} for multi-modal predictions. Later releases of the dataset extend these scenarios
+    sampled at \(10\,\mathrm{Hz}\), with \acp{hdmap} and a large share of interactive situations. 
+    Later releases of the dataset extend these scenarios
     with \ac{lidar} point clouds \cite{Chen2024WOMDLiDAR} and with camera information, but both cover only
     the first second of each nine-second window, and the camera data is distributed as learned image tokens.
 \end{itemize}
+
 
 NuScenes is used for every experiment reported in this thesis. A jointly trained perception and prediction
 model needs synchronized raw \ac{lidar} and camera data, 3D boxes, object identities that persist across
