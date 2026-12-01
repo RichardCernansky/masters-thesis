@@ -63,6 +63,7 @@
       \strng{authornamehash}{d0145314fb6db74c3c705bc6b2c8f435}
       \strng{authorfullhash}{c494a9836d47f2182695e86e40ec8154}
       \strng{authorfullhashraw}{c494a9836d47f2182695e86e40ec8154}
+      \field{extraname}{1}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -2929,6 +2930,178 @@
       \field{year}{2018}
       \field{pages}{734\bibrangedash 750}
       \range{pages}{17}
+    \endentry
+    \entry{MMDetection3D2020}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=6c747515c4975133fd99c20b33ea3858}{%
+           family={{MMDetection3D Contributors}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{6c747515c4975133fd99c20b33ea3858}
+      \strng{fullhash}{6c747515c4975133fd99c20b33ea3858}
+      \strng{fullhashraw}{6c747515c4975133fd99c20b33ea3858}
+      \strng{bibnamehash}{6c747515c4975133fd99c20b33ea3858}
+      \strng{authorbibnamehash}{6c747515c4975133fd99c20b33ea3858}
+      \strng{authornamehash}{6c747515c4975133fd99c20b33ea3858}
+      \strng{authorfullhash}{6c747515c4975133fd99c20b33ea3858}
+      \strng{authorfullhashraw}{6c747515c4975133fd99c20b33ea3858}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{MMDetection3D}: {OpenMMLab} next-generation platform for general {3D} object detection}
+      \field{year}{2020}
+      \verb{urlraw}
+      \verb https://github.com/open-mmlab/mmdetection3d
+      \endverb
+      \verb{url}
+      \verb https://github.com/open-mmlab/mmdetection3d
+      \endverb
+    \endentry
+    \entry{Chen2019MMDetection}{article}{}{}
+      \name{author}{25}{}{%
+        {{hash=ee3f7d7b96add98106db907e189d6c13}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Kai},
+           giveni={K\bibinitperiod}}}%
+        {{hash=3344bbcf94977a4549edb7feaf02c615}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jiaqi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=78c3efd65257b83eadb84e53bb73b894}{%
+           family={Pang},
+           familyi={P\bibinitperiod},
+           given={Jiangmiao},
+           giveni={J\bibinitperiod}}}%
+        {{hash=bac99f845d5d4ba41af19e3e4f48b4d8}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Yuhang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=8e3e3c8d33315b6f161cf2b5d3dc7a46}{%
+           family={Xiong},
+           familyi={X\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=37697d3d993a137f48bbe18ad1fa9cb3}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xiaoxiao},
+           giveni={X\bibinitperiod}}}%
+        {{hash=f32790cf4fbde4adc31f7ee027f2b81d}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Shuyang},
+           giveni={S\bibinitperiod}}}%
+        {{hash=38db70354339892c58d6ba6fe393b35b}{%
+           family={Feng},
+           familyi={F\bibinitperiod},
+           given={Wansen},
+           giveni={W\bibinitperiod}}}%
+        {{hash=15a5322a1b261fe95ac6e04758acf39c}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Ziwei},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=4f09c8ede519b2da14b769806da4af2d}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Jiarui},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fcdb4c7704baa79893b29d652aecc77f}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zheng},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=18edd39830e09ae11ff4d744d91f11fe}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Dazhi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=31ffc212bff7f2cb6953b4a2fc81eec9}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Chenchen},
+           giveni={C\bibinitperiod}}}%
+        {{hash=78771590718c5848d06cefa69e0bb38d}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Tianheng},
+           giveni={T\bibinitperiod}}}%
+        {{hash=8f2e1ace756e89c527665834f87d6820}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Qijie},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=caf556644a1f648f156ed7341e3cf0de}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Buyu},
+           giveni={B\bibinitperiod}}}%
+        {{hash=e20b6fceb410a42e1abe17804a826487}{%
+           family={Lu},
+           familyi={L\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a409fcd3e2f9ae4fd6790ca28b9be27a}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Rui},
+           giveni={R\bibinitperiod}}}%
+        {{hash=5054d8715f6746af9ed28c566f168046}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=c80dbb87ee6058c0b81ab8ee017f1170}{%
+           family={Dai},
+           familyi={D\bibinitperiod},
+           given={Jifeng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=06b47d0dcf324aeafa35d1a8666637ba}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jingdong},
+           giveni={J\bibinitperiod}}}%
+        {{hash=3797f666351febe439e04520ec708726}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Jianping},
+           giveni={J\bibinitperiod}}}%
+        {{hash=dd64c5c44b678dcb01b887fcbcfedd40}{%
+           family={Ouyang},
+           familyi={O\bibinitperiod},
+           given={Wanli},
+           giveni={W\bibinitperiod}}}%
+        {{hash=8cdede553c7d496dea2f52be5697d19e}{%
+           family={Loy},
+           familyi={L\bibinitperiod},
+           given={Chen\bibnamedelima Change},
+           giveni={C\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=f4033e88b680ba7279a268e75f80b1d3}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Dahua},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{c42ef75240cb38cdb5c19cfb668d10fd}
+      \strng{fullhash}{ae15d275195d85abf219519ba3ce19c6}
+      \strng{fullhashraw}{ae15d275195d85abf219519ba3ce19c6}
+      \strng{bibnamehash}{c42ef75240cb38cdb5c19cfb668d10fd}
+      \strng{authorbibnamehash}{c42ef75240cb38cdb5c19cfb668d10fd}
+      \strng{authornamehash}{c42ef75240cb38cdb5c19cfb668d10fd}
+      \strng{authorfullhash}{ae15d275195d85abf219519ba3ce19c6}
+      \strng{authorfullhashraw}{ae15d275195d85abf219519ba3ce19c6}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1906.07155}
+      \field{title}{{MMDetection}: Open {MMLab} Detection Toolbox and Benchmark}
+      \field{year}{2019}
     \endentry
     \entry{Malladi2022SDEScaling}{inproceedings}{}{}
       \name{author}{4}{}{%

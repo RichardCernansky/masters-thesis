@@ -1,15 +1,15 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'build/main.blg'
-[41] biber-darwin:342> INFO - === Sat Nov 28, 2026, 15:47:25
-[51] Biber.pm:421> INFO - Reading 'build/main.bcf'
-[110] Biber.pm:1002> INFO - Found 64 citekeys in bib section 0
-[119] Biber.pm:4487> INFO - Processing section 0
-[124] Biber.pm:4678> INFO - Looking for bibtex file 'bib/references.bib' for section 0
-[125] bibtex.pm:1713> INFO - LaTeX decoding ...
-[155] bibtex.pm:1519> INFO - Found BibTeX data source 'bib/references.bib'
-[587] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[587] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[587] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[587] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[615] bbl.pm:676> INFO - Writing 'build/main.bbl' with encoding 'UTF-8'
-[639] bbl.pm:779> INFO - Output to build/main.bbl
+[40] biber-darwin:342> INFO - === Tue Dec  1, 2026, 13:30:41
+[50] Biber.pm:421> INFO - Reading 'build/main.bcf'
+[108] Biber.pm:1002> INFO - Found 66 citekeys in bib section 0
+[116] Biber.pm:4487> INFO - Processing section 0
+[121] Biber.pm:4678> INFO - Looking for bibtex file 'bib/references.bib' for section 0
+[123] bibtex.pm:1713> INFO - LaTeX decoding ...
+[152] bibtex.pm:1519> INFO - Found BibTeX data source 'bib/references.bib'
+[456] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[456] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[456] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[456] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[483] bbl.pm:676> INFO - Writing 'build/main.bbl' with encoding 'UTF-8'
+[506] bbl.pm:779> INFO - Output to build/main.bbl

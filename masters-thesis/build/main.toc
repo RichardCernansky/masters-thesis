@@ -66,31 +66,41 @@
 \contentsline {paragraph}{Multi-stage training schedule}{39}{section*.21}%
 \contentsline {section}{\numberline {5.4}Summary of the design}{41}{section.5.4}%
 \contentsline {chapter}{\numberline {6}Implementation of the Proposed Model}{43}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{45}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Setup}{45}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Base configuration}{46}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{47}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{47}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{48}{subsection.7.3.2}%
-\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{49}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{49}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{50}{section.7.6}%
-\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{51}{section.7.7}%
-\contentsline {section}{\numberline {7.8}Latency measurements}{53}{section.7.8}%
-\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{54}{section.7.9}%
-\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{56}{section.7.10}%
-\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{56}{subsection.7.10.1}%
-\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{57}{subsection.7.10.2}%
-\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{58}{subsection.7.10.3}%
-\contentsline {section}{\numberline {7.11}Summary}{58}{section.7.11}%
-\contentsline {chapter}{\numberline {8}Conclusion}{61}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Summary}{61}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Future Work}{61}{section.8.2}%
-\contentsline {chapter}{Resumé}{61}{section.8.2}%
-\contentsline {chapter}{List of Abbreviations}{63}{table.8.1}%
-\contentsline {chapter}{List of Figures}{66}{chapter*.23}%
-\contentsline {chapter}{List of Tables}{67}{chapter*.24}%
-\contentsline {chapter}{References}{71}{chapter*.26}%
+\contentsline {section}{\numberline {6.1}Code Base and Software Stack}{43}{section.6.1}%
+\contentsline {section}{\numberline {6.2}\ac {lidar} Branch and Query initialisation}{44}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}\ac {lidar} branch}{44}{subsection.6.2.1}%
+\contentsline {paragraph}{Pillar-based branch}{44}{section*.22}%
+\contentsline {subsection}{\numberline {6.2.2}Heatmap Head}{45}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Selection and initialisation}{46}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Fusion Decoder}{49}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Data Pipeline}{53}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Training}{54}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Evaluation and Analysis Tools}{55}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{57}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Setup}{57}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Base configuration}{58}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{59}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{59}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{60}{subsection.7.3.2}%
+\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{61}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{61}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{62}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{63}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Latency measurements}{65}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{66}{section.7.9}%
+\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{68}{section.7.10}%
+\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{68}{subsection.7.10.1}%
+\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{69}{subsection.7.10.2}%
+\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{70}{subsection.7.10.3}%
+\contentsline {section}{\numberline {7.11}Summary}{70}{section.7.11}%
+\contentsline {chapter}{\numberline {8}Conclusion}{73}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{73}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Future Work}{73}{section.8.2}%
+\contentsline {chapter}{Resumé}{73}{section.8.2}%
+\contentsline {chapter}{List of Abbreviations}{75}{table.8.1}%
+\contentsline {chapter}{List of Figures}{78}{chapter*.24}%
+\contentsline {chapter}{List of Tables}{79}{chapter*.25}%
+\contentsline {chapter}{References}{83}{chapter*.27}%
 \contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
 \contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%
@@ -99,8 +109,8 @@
 \contentsline {section}{\numberline {B.4}Configuration of the Experiments}{B-4}{section.B.4}%
 \contentsline {chapter}{\numberline {C}Work Schedule}{B-1}{appendix.C}%
 \contentsline {section}{\numberline {C.1}Work Schedule for BP1/DP1}{B-1}{section.C.1}%
-\contentsline {paragraph}{Self-Evaluation of Work Schedule for BP1/DP1:}{B-1}{section*.27}%
+\contentsline {paragraph}{Self-Evaluation of Work Schedule for BP1/DP1:}{B-1}{section*.28}%
 \contentsline {section}{\numberline {C.2}Work Schedule for BP2/DP2}{B-2}{section.C.2}%
-\contentsline {paragraph}{Self-Evaluation of Work Schedule for BP2/DP2:}{B-2}{section*.28}%
+\contentsline {paragraph}{Self-Evaluation of Work Schedule for BP2/DP2:}{B-2}{section*.29}%
 \contentsline {section}{\numberline {C.3}Work Schedule for DP3}{B-2}{section.C.3}%
-\contentsline {paragraph}{Self-Evaluation of Work Schedule for DP3:}{B-2}{section*.29}%
+\contentsline {paragraph}{Self-Evaluation of Work Schedule for DP3:}{B-2}{section*.30}%

@@ -586,120 +586,176 @@
 \ACRO{recordpage}{bev}{57}{1}{41}
 \ACRO{recordpage}{lidar}{57}{1}{41}
 \ACRO{recordpage}{lidar}{57}{1}{41}
+\abx@aux@cite{0}{Gu2023ViP3D}
+\abx@aux@segm{0}{1}{Gu2023ViP3D}
+\abx@aux@cite{0}{MMDetection3D2020}
+\abx@aux@segm{0}{1}{MMDetection3D2020}
+\abx@aux@cite{0}{Chen2019MMDetection}
+\abx@aux@segm{0}{1}{Chen2019MMDetection}
 \@writefile{toc}{\contentsline {chapter}{\numberline {6}Implementation of the Proposed Model}{43}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \newlabel{chapter:implementation}{{6}{43}{Implementation of the Proposed Model}{chapter.6}{}}
-\newlabel{eq_bounce-rate}{{6.1}{43}{Implementation of the Proposed Model}{equation.6.1}{}}
+\ACRO{recordpage}{lidar}{59}{1}{43}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Code Base and Software Stack}{43}{section.6.1}\protected@file@percent }
+\ACRO{recordpage}{smca}{59}{1}{43}
+\newlabel{lst:registration}{{6.1}{44}{Registration of a new module and its selection in the configuration file}{lstlisting.6.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.1}Registration of a new module and its selection in the configuration file.}{44}{lstlisting.6.1}\protected@file@percent }
+\ACRO{recordpage}{lidar}{60}{1}{44}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}\ac {lidar} Branch and Query initialisation}{44}{section.6.2}\protected@file@percent }
+\ACRO{recordpage}{lidar}{60}{1}{44}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}\ac {lidar} branch}{44}{subsection.6.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pillar-based branch}{44}{section*.22}\protected@file@percent }
+\ACRO{recordpage}{lidar}{60}{1}{44}
+\ACRO{recordpage}{bev}{60}{1}{44}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Heatmap Head}{45}{subsection.6.2.2}\protected@file@percent }
+\newlabel{lst:heatmap-forward}{{6.2}{45}{Crucial parts of the heatmap head (\texttt {heatmap\_head.py})}{lstlisting.6.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.2}Crucial parts of the heatmap head (\texttt  {heatmap\_head.py}).}{45}{lstlisting.6.2}\protected@file@percent }
+\ACRO{recordpage}{gt}{61}{1}{45}
+\newlabel{lst:heatmap-loss}{{6.3}{46}{Ground-truth heatmap and its loss (\texttt {vip3d.py})}{lstlisting.6.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.3}Ground-truth heatmap and its loss (\texttt  {vip3d.py}).}{46}{lstlisting.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Selection and initialisation}{46}{subsection.6.2.3}\protected@file@percent }
+\newlabel{lst:peaks}{{6.4}{47}{Selection of the heatmap peaks (\texttt {select\_topk\_from\_heatmap})}{lstlisting.6.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.4}Selection of the heatmap peaks (\texttt  {select\_topk\_from\_heatmap}).}{47}{lstlisting.6.4}\protected@file@percent }
+\newlabel{lst:query-build}{{6.5}{47}{Reference points and content of the new queries}{lstlisting.6.5}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.5}Reference points and content of the new queries.}{47}{lstlisting.6.5}\protected@file@percent }
+\newlabel{lst:fill-slots}{{6.6}{48}{Seeding the empty query slots of the tracker from the heatmap peaks}{lstlisting.6.6}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.6}Seeding the empty query slots of the tracker from the heatmap peaks.}{48}{lstlisting.6.6}\protected@file@percent }
+\newlabel{lst:frame-step}{{6.7}{48}{Query initialisation and heatmap supervision in every frame, before the decoder (\texttt {\_forward\_single})}{lstlisting.6.7}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.7}Query initialisation and heatmap supervision in every frame, before the decoder (\texttt  {\_forward\_single}).}{48}{lstlisting.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Fusion Decoder}{49}{section.6.3}\protected@file@percent }
+\newlabel{lst:bev-single}{{6.8}{49}{Layer 0 with a single sampling point, a bilinear read of the BEV map at the reference point (\texttt {LiDARBEVDeformCrossAtten})}{lstlisting.6.8}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.8}Layer 0 with a single sampling point, a bilinear read of the BEV map at the reference point (\texttt  {LiDARBEVDeformCrossAtten}).}{49}{lstlisting.6.8}\protected@file@percent }
+\newlabel{lst:bev-offsets}{{6.9}{50}{Layer 0 with learned offsets, used by the 3-point and 5-point models (\texttt {LiDARBEVOffsetCrossAtten})}{lstlisting.6.9}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.9}Layer 0 with learned offsets, used by the 3-point and 5-point models (\texttt  {LiDARBEVOffsetCrossAtten}).}{50}{lstlisting.6.9}\protected@file@percent }
+\newlabel{lst:smca-gauss}{{6.10}{51}{Gaussian mask of the SMCA layer around the projected reference point (\texttt {SMCACrossAtten})}{lstlisting.6.10}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.10}Gaussian mask of the SMCA layer around the projected reference point (\texttt  {SMCACrossAtten}).}{51}{lstlisting.6.10}\protected@file@percent }
+\newlabel{lst:smca-attn}{{6.11}{52}{Camera attention of the SMCA layer with the log-Gaussian added to the logits (\texttt {SMCACrossAtten})}{lstlisting.6.11}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.11}Camera attention of the SMCA layer with the log-Gaussian added to the logits (\texttt  {SMCACrossAtten}).}{52}{lstlisting.6.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Data Pipeline}{53}{section.6.4}\protected@file@percent }
+\newlabel{lst:strided-sweeps}{{6.12}{53}{Loading of a strided subset of the \ac {lidar} sweeps, used by the 5-sweep model (\texttt {pipeline.py})}{lstlisting.6.12}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.12}Loading of a strided subset of the \ac {lidar} sweeps, used by the 5-sweep model (\texttt  {pipeline.py}).}{53}{lstlisting.6.12}\protected@file@percent }
+\ACRO{recordpage}{lidar}{69}{1}{53}
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Training}{54}{section.6.5}\protected@file@percent }
+\newlabel{lst:per-clip}{{6.13}{54}{Training step with more than one clip per GPU. The backbones run batched, tracking and prediction run clip by clip (\texttt {forward\_train})}{lstlisting.6.13}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.13}Training step with more than one clip per GPU. The backbones run batched, tracking and prediction run clip by clip (\texttt  {forward\_train}).}{54}{lstlisting.6.13}\protected@file@percent }
+\newlabel{lst:fix-lidar}{{6.14}{54}{Freezing of the \ac {lidar} branch with \texttt {fix\_lidar} (\texttt {vip3d.py})}{lstlisting.6.14}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.14}Freezing of the \ac {lidar} branch with \texttt  {fix\_lidar} (\texttt  {vip3d.py}).}{54}{lstlisting.6.14}\protected@file@percent }
+\ACRO{recordpage}{lidar}{70}{1}{54}
+\newlabel{lst:stage2-config}{{6.15}{55}{Stage 2 configuration, initialised from the Stage 1 checkpoint}{lstlisting.6.15}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.15}Stage 2 configuration, initialised from the Stage 1 checkpoint.}{55}{lstlisting.6.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.6}Evaluation and Analysis Tools}{55}{section.6.6}\protected@file@percent }
+\newlabel{lst:latency}{{6.16}{55}{Latency measurement. Each frame is timed between two CUDA synchronisations, after a warm-up (\texttt {benchmark\_latency\_params.py})}{lstlisting.6.16}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.16}Latency measurement. Each frame is timed between two CUDA synchronisations, after a warm-up (\texttt  {benchmark\_latency\_params.py}).}{55}{lstlisting.6.16}\protected@file@percent }
 \abx@aux@cite{0}{Caesar2020nuScenes}
 \abx@aux@segm{0}{1}{Caesar2020nuScenes}
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{45}{chapter.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{57}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chapter:experiments-and-evaluation}{{7}{45}{Experiments and Evaluation}{chapter.7}{}}
-\ACRO{recordpage}{lidar}{61}{1}{45}
-\ACRO{recordpage}{bev}{61}{1}{45}
-\@writefile{toc}{\contentsline {section}{\numberline {7.1}Setup}{45}{section.7.1}\protected@file@percent }
-\newlabel{sec:exp-setup}{{7.1}{45}{Setup}{section.7.1}{}}
-\ACRO{recordpage}{gpu}{61}{1}{45}
-\ACRO{recordpage}{gpu}{61}{1}{45}
-\ACRO{recordpage}{lidar}{61}{1}{45}
-\ACRO{recordpage}{epa}{61}{1}{45}
-\ACRO{recordpage}{lidar}{61}{1}{45}
-\ACRO{recordpage}{hdmap}{62}{1}{46}
-\ACRO{recordpage}{smca}{62}{1}{46}
-\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Hardware and software used for training and evaluation.}}{46}{table.7.1}\protected@file@percent }
-\newlabel{table:experiments_environment}{{7.1}{46}{Hardware and software used for training and evaluation}{table.7.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.2}Base configuration}{46}{section.7.2}\protected@file@percent }
-\newlabel{sec:base-config}{{7.2}{46}{Base configuration}{section.7.2}{}}
+\newlabel{chapter:experiments-and-evaluation}{{7}{57}{Experiments and Evaluation}{chapter.7}{}}
+\ACRO{recordpage}{lidar}{73}{1}{57}
+\ACRO{recordpage}{bev}{73}{1}{57}
+\@writefile{toc}{\contentsline {section}{\numberline {7.1}Setup}{57}{section.7.1}\protected@file@percent }
+\newlabel{sec:exp-setup}{{7.1}{57}{Setup}{section.7.1}{}}
+\ACRO{recordpage}{gpu}{73}{1}{57}
+\ACRO{recordpage}{gpu}{73}{1}{57}
+\ACRO{recordpage}{lidar}{73}{1}{57}
+\ACRO{recordpage}{epa}{73}{1}{57}
+\ACRO{recordpage}{lidar}{73}{1}{57}
+\ACRO{recordpage}{hdmap}{74}{1}{58}
+\ACRO{recordpage}{smca}{74}{1}{58}
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Hardware and software used for training and evaluation.}}{58}{table.7.1}\protected@file@percent }
+\newlabel{table:experiments_environment}{{7.1}{58}{Hardware and software used for training and evaluation}{table.7.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Base configuration}{58}{section.7.2}\protected@file@percent }
+\newlabel{sec:base-config}{{7.2}{58}{Base configuration}{section.7.2}{}}
 \abx@aux@cite{0}{Bai2022TransFusion}
 \abx@aux@segm{0}{1}{Bai2022TransFusion}
-\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Main values of the base configuration. The complete configuration is listed in Appendix~\ref {sec:configuration}.}}{47}{table.7.2}\protected@file@percent }
-\newlabel{table:base-config}{{7.2}{47}{Main values of the base configuration. The complete configuration is listed in Appendix~\ref {sec:configuration}}{table.7.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{47}{section.7.3}\protected@file@percent }
-\newlabel{sec:exp-01}{{7.3}{47}{Experiment 01 -- Preliminary Results on Beast}{section.7.3}{}}
-\ACRO{recordpage}{gpu}{63}{1}{47}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{47}{subsection.7.3.1}\protected@file@percent }
-\ACRO{recordpage}{epa}{63}{1}{47}
-\ACRO{recordpage}{lidar}{63}{1}{47}
-\ACRO{recordpage}{epa}{63}{1}{47}
-\ACRO{recordpage}{lidar}{63}{1}{47}
-\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Preliminary results of prediction metrics on Beast workstation. The values in \textbf  {bold} show the best trajectory prediction metrics.}}{48}{table.7.3}\protected@file@percent }
-\newlabel{table:exp01-prediction}{{7.3}{48}{Preliminary results of prediction metrics on Beast workstation. The values in \textbf {bold} show the best trajectory prediction metrics}{table.7.3}{}}
-\ACRO{recordpage}{epa}{64}{1}{48}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{48}{subsection.7.3.2}\protected@file@percent }
-\ACRO{recordpage}{epa}{64}{1}{48}
-\ACRO{recordpage}{fp}{64}{1}{48}
-\ACRO{recordpage}{tp}{64}{1}{48}
-\ACRO{recordpage}{lidar}{64}{1}{48}
-\ACRO{recordpage}{amota}{64}{1}{48}
-\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Preliminary results on Beast: tracking metrics of the four trained models.}}{48}{table.7.4}\protected@file@percent }
-\newlabel{table:exp01-tracking}{{7.4}{48}{Preliminary results on Beast: tracking metrics of the four trained models}{table.7.4}{}}
-\ACRO{recordpage}{gpu}{64}{1}{48}
+\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Main values of the base configuration. The complete configuration is listed in Appendix~\ref {sec:configuration}.}}{59}{table.7.2}\protected@file@percent }
+\newlabel{table:base-config}{{7.2}{59}{Main values of the base configuration. The complete configuration is listed in Appendix~\ref {sec:configuration}}{table.7.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{59}{section.7.3}\protected@file@percent }
+\newlabel{sec:exp-01}{{7.3}{59}{Experiment 01 -- Preliminary Results on Beast}{section.7.3}{}}
+\ACRO{recordpage}{gpu}{75}{1}{59}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{59}{subsection.7.3.1}\protected@file@percent }
+\ACRO{recordpage}{epa}{75}{1}{59}
+\ACRO{recordpage}{lidar}{75}{1}{59}
+\ACRO{recordpage}{epa}{75}{1}{59}
+\ACRO{recordpage}{lidar}{75}{1}{59}
+\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Preliminary results of prediction metrics on Beast workstation. The values in \textbf  {bold} show the best trajectory prediction metrics.}}{60}{table.7.3}\protected@file@percent }
+\newlabel{table:exp01-prediction}{{7.3}{60}{Preliminary results of prediction metrics on Beast workstation. The values in \textbf {bold} show the best trajectory prediction metrics}{table.7.3}{}}
+\ACRO{recordpage}{epa}{76}{1}{60}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{60}{subsection.7.3.2}\protected@file@percent }
+\ACRO{recordpage}{epa}{76}{1}{60}
+\ACRO{recordpage}{fp}{76}{1}{60}
+\ACRO{recordpage}{tp}{76}{1}{60}
+\ACRO{recordpage}{lidar}{76}{1}{60}
+\ACRO{recordpage}{amota}{76}{1}{60}
+\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Preliminary results on Beast: tracking metrics of the four trained models.}}{60}{table.7.4}\protected@file@percent }
+\newlabel{table:exp01-tracking}{{7.4}{60}{Preliminary results on Beast: tracking metrics of the four trained models}{table.7.4}{}}
+\ACRO{recordpage}{gpu}{76}{1}{60}
 \abx@aux@cite{0}{Malladi2022SDEScaling}
 \abx@aux@segm{0}{1}{Malladi2022SDEScaling}
 \abx@aux@cite{0}{Lang2019PointPillars}
 \abx@aux@segm{0}{1}{Lang2019PointPillars}
-\@writefile{toc}{\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{49}{section.7.4}\protected@file@percent }
-\newlabel{sec:exp-02}{{7.4}{49}{Experiment 02 -- Batch-Size Sweep}{section.7.4}{}}
-\ACRO{recordpage}{lidar}{65}{1}{49}
-\@writefile{lot}{\contentsline {table}{\numberline {7.5}{\ignorespaces Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf  {bold} show the best trajectory prediction metric result across the models.}}{49}{table.7.5}\protected@file@percent }
-\newlabel{table:exp02-batch}{{7.5}{49}{Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf {bold} show the best trajectory prediction metric result across the models}{table.7.5}{}}
-\ACRO{recordpage}{epa}{65}{1}{49}
-\ACRO{recordpage}{lidar}{65}{1}{49}
-\ACRO{recordpage}{epa}{65}{1}{49}
-\@writefile{toc}{\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{49}{section.7.5}\protected@file@percent }
-\newlabel{sec:exp-04}{{7.5}{49}{Experiment 03 -- Number of LiDAR Sweeps}{section.7.5}{}}
-\ACRO{recordpage}{lidar}{65}{1}{49}
-\ACRO{recordpage}{lidar}{65}{1}{49}
-\@writefile{lot}{\contentsline {table}{\numberline {7.6}{\ignorespaces Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8).}}{50}{table.7.6}\protected@file@percent }
-\newlabel{table:exp04-sweeps}{{7.6}{50}{Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8)}{table.7.6}{}}
-\ACRO{recordpage}{lidar}{66}{1}{50}
-\@writefile{toc}{\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{50}{section.7.6}\protected@file@percent }
-\newlabel{sec:exp-03}{{7.6}{50}{Experiment 04 -- Number of LiDAR Sampling Points}{section.7.6}{}}
-\ACRO{recordpage}{lidar}{66}{1}{50}
-\@writefile{lot}{\contentsline {table}{\numberline {7.7}{\ignorespaces Tracking and prediction metrics for 1, 3 and 5 LiDAR sampling points. The values in \textbf  {bold} show important metrics for further evaluation.}}{50}{table.7.7}\protected@file@percent }
-\newlabel{table:exp03-points}{{7.7}{50}{Tracking and prediction metrics for 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show important metrics for further evaluation}{table.7.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.8}{\ignorespaces Detection metrics over the 7 trained classes for 1, 3 and 5 LiDAR sampling points.}}{50}{table.7.8}\protected@file@percent }
-\newlabel{table:exp03-points-det}{{7.8}{50}{Detection metrics over the 7 trained classes for 1, 3 and 5 LiDAR sampling points}{table.7.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{61}{section.7.4}\protected@file@percent }
+\newlabel{sec:exp-02}{{7.4}{61}{Experiment 02 -- Batch-Size Sweep}{section.7.4}{}}
+\ACRO{recordpage}{lidar}{77}{1}{61}
+\@writefile{lot}{\contentsline {table}{\numberline {7.5}{\ignorespaces Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf  {bold} show the best trajectory prediction metric result across the models.}}{61}{table.7.5}\protected@file@percent }
+\newlabel{table:exp02-batch}{{7.5}{61}{Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf {bold} show the best trajectory prediction metric result across the models}{table.7.5}{}}
+\ACRO{recordpage}{epa}{77}{1}{61}
+\ACRO{recordpage}{lidar}{77}{1}{61}
+\ACRO{recordpage}{epa}{77}{1}{61}
+\@writefile{toc}{\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{61}{section.7.5}\protected@file@percent }
+\newlabel{sec:exp-04}{{7.5}{61}{Experiment 03 -- Number of LiDAR Sweeps}{section.7.5}{}}
+\ACRO{recordpage}{lidar}{77}{1}{61}
+\ACRO{recordpage}{lidar}{77}{1}{61}
+\@writefile{lot}{\contentsline {table}{\numberline {7.6}{\ignorespaces Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8).}}{62}{table.7.6}\protected@file@percent }
+\newlabel{table:exp04-sweeps}{{7.6}{62}{Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8)}{table.7.6}{}}
+\ACRO{recordpage}{lidar}{78}{1}{62}
+\@writefile{toc}{\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{62}{section.7.6}\protected@file@percent }
+\newlabel{sec:exp-03}{{7.6}{62}{Experiment 04 -- Number of LiDAR Sampling Points}{section.7.6}{}}
+\ACRO{recordpage}{lidar}{78}{1}{62}
+\@writefile{lot}{\contentsline {table}{\numberline {7.7}{\ignorespaces Tracking and prediction metrics for 1, 3 and 5 LiDAR sampling points. The values in \textbf  {bold} show important metrics for further evaluation.}}{62}{table.7.7}\protected@file@percent }
+\newlabel{table:exp03-points}{{7.7}{62}{Tracking and prediction metrics for 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show important metrics for further evaluation}{table.7.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.8}{\ignorespaces Detection metrics over the 7 trained classes for 1, 3 and 5 LiDAR sampling points.}}{62}{table.7.8}\protected@file@percent }
+\newlabel{table:exp03-points-det}{{7.8}{62}{Detection metrics over the 7 trained classes for 1, 3 and 5 LiDAR sampling points}{table.7.8}{}}
 \abx@aux@cite{0}{Wang2023MultiModalSurvey}
 \abx@aux@segm{0}{1}{Wang2023MultiModalSurvey}
-\ACRO{recordpage}{nds}{67}{1}{51}
-\ACRO{recordpage}{ap}{67}{1}{51}
-\@writefile{lot}{\contentsline {table}{\numberline {7.9}{\ignorespaces Box errors of the three most frequent classes for 1, 3 and 5 LiDAR sampling points.}}{51}{table.7.9}\protected@file@percent }
-\newlabel{table:exp03-points-errors}{{7.9}{51}{Box errors of the three most frequent classes for 1, 3 and 5 LiDAR sampling points}{table.7.9}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.10}{\ignorespaces Composition of EPA from hits and unmatched output tracks for 1, 3 and 5 LiDAR sampling points. The values in \textbf  {bold} show the best results.}}{51}{table.7.10}\protected@file@percent }
-\newlabel{table:exp03-points-epa}{{7.10}{51}{Composition of EPA from hits and unmatched output tracks for 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show the best results}{table.7.10}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{51}{section.7.7}\protected@file@percent }
-\ACRO{recordpage}{lidar}{67}{1}{51}
-\ACRO{recordpage}{lidar}{67}{1}{51}
-\ACRO{recordpage}{smca}{67}{1}{51}
-\ACRO{recordpage}{lidar}{67}{1}{51}
-\ACRO{recordpage}{lidar}{67}{1}{51}
+\ACRO{recordpage}{nds}{79}{1}{63}
+\ACRO{recordpage}{ap}{79}{1}{63}
+\@writefile{lot}{\contentsline {table}{\numberline {7.9}{\ignorespaces Box errors of the three most frequent classes for 1, 3 and 5 LiDAR sampling points.}}{63}{table.7.9}\protected@file@percent }
+\newlabel{table:exp03-points-errors}{{7.9}{63}{Box errors of the three most frequent classes for 1, 3 and 5 LiDAR sampling points}{table.7.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.10}{\ignorespaces Composition of EPA from hits and unmatched output tracks for 1, 3 and 5 LiDAR sampling points. The values in \textbf  {bold} show the best results.}}{63}{table.7.10}\protected@file@percent }
+\newlabel{table:exp03-points-epa}{{7.10}{63}{Composition of EPA from hits and unmatched output tracks for 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show the best results}{table.7.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{63}{section.7.7}\protected@file@percent }
+\ACRO{recordpage}{lidar}{79}{1}{63}
+\ACRO{recordpage}{lidar}{79}{1}{63}
+\ACRO{recordpage}{smca}{79}{1}{63}
+\ACRO{recordpage}{lidar}{79}{1}{63}
+\ACRO{recordpage}{lidar}{79}{1}{63}
 \abx@aux@cite{0}{Bai2022TransFusion}
 \abx@aux@segm{0}{1}{Bai2022TransFusion}
 \abx@aux@cite{0}{Halinkovic2026LiViP3DPP}
 \abx@aux@segm{0}{1}{Halinkovic2026LiViP3DPP}
-\@writefile{lot}{\contentsline {table}{\numberline {7.11}{\ignorespaces Camera ablation study experiments. The values in \textbf  {bold} are the best results.}}{52}{table.7.11}\protected@file@percent }
-\newlabel{table:exp05-tracking}{{7.11}{52}{Camera ablation study experiments. The values in \textbf {bold} are the best results}{table.7.11}{}}
-\ACRO{recordpage}{epa}{68}{1}{52}
-\@writefile{lot}{\contentsline {table}{\numberline {7.12}{\ignorespaces Detection metrics of the camera ablation study.}}{52}{table.7.12}\protected@file@percent }
-\newlabel{table:exp05-detection}{{7.12}{52}{Detection metrics of the camera ablation study}{table.7.12}{}}
-\ACRO{recordpage}{ap}{68}{1}{52}
-\ACRO{recordpage}{lidar}{68}{1}{52}
-\@writefile{lot}{\contentsline {table}{\numberline {7.13}{\ignorespaces Per-class AP by distance from the ego vehicle for the camera ablation study. The values in \textbf  {bold} show the classes and buckets which improved more than others.}}{52}{table.7.13}\protected@file@percent }
-\newlabel{table:exp05-distance}{{7.13}{52}{Per-class AP by distance from the ego vehicle for the camera ablation study. The values in \textbf {bold} show the classes and buckets which improved more than others}{table.7.13}{}}
-\ACRO{recordpage}{ap}{68}{1}{52}
+\@writefile{lot}{\contentsline {table}{\numberline {7.11}{\ignorespaces Camera ablation study experiments. The values in \textbf  {bold} are the best results.}}{64}{table.7.11}\protected@file@percent }
+\newlabel{table:exp05-tracking}{{7.11}{64}{Camera ablation study experiments. The values in \textbf {bold} are the best results}{table.7.11}{}}
+\ACRO{recordpage}{epa}{80}{1}{64}
+\@writefile{lot}{\contentsline {table}{\numberline {7.12}{\ignorespaces Detection metrics of the camera ablation study.}}{64}{table.7.12}\protected@file@percent }
+\newlabel{table:exp05-detection}{{7.12}{64}{Detection metrics of the camera ablation study}{table.7.12}{}}
+\ACRO{recordpage}{ap}{80}{1}{64}
+\ACRO{recordpage}{lidar}{80}{1}{64}
+\@writefile{lot}{\contentsline {table}{\numberline {7.13}{\ignorespaces Per-class AP by distance from the ego vehicle for the camera ablation study. The values in \textbf  {bold} show the classes and buckets which improved more than others.}}{64}{table.7.13}\protected@file@percent }
+\newlabel{table:exp05-distance}{{7.13}{64}{Per-class AP by distance from the ego vehicle for the camera ablation study. The values in \textbf {bold} show the classes and buckets which improved more than others}{table.7.13}{}}
+\ACRO{recordpage}{ap}{80}{1}{64}
 \abx@aux@cite{0}{Gu2023ViP3D}
 \abx@aux@segm{0}{1}{Gu2023ViP3D}
 \abx@aux@cite{0}{Gu2023ViP3D}
 \abx@aux@segm{0}{1}{Gu2023ViP3D}
-\@writefile{toc}{\contentsline {section}{\numberline {7.8}Latency measurements}{53}{section.7.8}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.14}{\ignorespaces Parameters used at inference.}}{53}{table.7.14}\protected@file@percent }
-\newlabel{tab:params}{{7.14}{53}{Parameters used at inference}{table.7.14}{}}
-\ACRO{recordpage}{lidar}{69}{1}{53}
-\@writefile{lot}{\contentsline {table}{\numberline {7.15}{\ignorespaces Per-frame latency over 1000 timed passes.}}{53}{table.7.15}\protected@file@percent }
-\newlabel{tab:latency}{{7.15}{53}{Per-frame latency over 1000 timed passes}{table.7.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.8}Latency measurements}{65}{section.7.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.14}{\ignorespaces Parameters used at inference.}}{65}{table.7.14}\protected@file@percent }
+\newlabel{tab:params}{{7.14}{65}{Parameters used at inference}{table.7.14}{}}
+\ACRO{recordpage}{lidar}{81}{1}{65}
+\@writefile{lot}{\contentsline {table}{\numberline {7.15}{\ignorespaces Per-frame latency over 1000 timed passes.}}{65}{table.7.15}\protected@file@percent }
+\newlabel{tab:latency}{{7.15}{65}{Per-frame latency over 1000 timed passes}{table.7.15}{}}
 \abx@aux@cite{0}{Halinkovic2026LiViP3DPP}
 \abx@aux@segm{0}{1}{Halinkovic2026LiViP3DPP}
 \abx@aux@cite{0}{Liang2020PnPNet}
@@ -710,50 +766,50 @@
 \abx@aux@segm{0}{1}{Halinkovic2025LiViP3D}
 \abx@aux@cite{0}{Halinkovic2026LiViP3DPP}
 \abx@aux@segm{0}{1}{Halinkovic2026LiViP3DPP}
-\@writefile{toc}{\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{54}{section.7.9}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.16}{\ignorespaces Comparison with the existing query-based trajectory prediction methods. The values in \textbf  {bold} are the best results. The results \underline  {underlined} are the second best results.}}{54}{table.7.16}\protected@file@percent }
-\newlabel{table:comparison}{{7.16}{54}{Comparison with the existing query-based trajectory prediction methods. The values in \textbf {bold} are the best results. The results \underline {underlined} are the second best results}{table.7.16}{}}
-\ACRO{recordpage}{epa}{70}{1}{54}
-\ACRO{recordpage}{epa}{70}{1}{54}
-\ACRO{recordpage}{lidar}{70}{1}{54}
-\ACRO{recordpage}{lidar}{70}{1}{54}
-\@writefile{lot}{\contentsline {table}{\numberline {7.17}{\ignorespaces Per-class comparison of \textbf  {AP}, with the existing methods under the original input setting. The best result is shown in \textbf  {bold}.}}{55}{table.7.17}\protected@file@percent }
-\newlabel{table:per-class-comparison}{{7.17}{55}{Per-class comparison of \textbf {AP}, with the existing methods under the original input setting. The best result is shown in \textbf {bold}}{table.7.17}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{56}{section.7.10}\protected@file@percent }
-\ACRO{recordpage}{lidar}{72}{1}{56}
-\ACRO{recordpage}{bev}{72}{1}{56}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{56}{subsection.7.10.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}}{56}{figure.7.1}\protected@file@percent }
-\newlabel{fig:heatmap-example1}{{7.1}{56}{LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels}{figure.7.1}{}}
-\ACRO{recordpage}{smca}{73}{1}{57}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{57}{subsection.7.10.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.2}{\ignorespaces SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}}{57}{figure.7.2}\protected@file@percent }
-\newlabel{fig:smca-example1}{{7.2}{57}{SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views}{figure.7.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{58}{subsection.7.10.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.3}{\ignorespaces Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR and the Stage~2 + SMCA models.}}{58}{figure.7.3}\protected@file@percent }
-\newlabel{fig:interpretability}{{7.3}{58}{Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR and the Stage~2 + SMCA models}{figure.7.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.11}Summary}{58}{section.7.11}\protected@file@percent }
-\newlabel{sec:exp-summary}{{7.11}{58}{Summary}{section.7.11}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Conclusion}{61}{chapter.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{66}{section.7.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.16}{\ignorespaces Comparison with the existing query-based trajectory prediction methods. The values in \textbf  {bold} are the best results. The results \underline  {underlined} are the second best results.}}{66}{table.7.16}\protected@file@percent }
+\newlabel{table:comparison}{{7.16}{66}{Comparison with the existing query-based trajectory prediction methods. The values in \textbf {bold} are the best results. The results \underline {underlined} are the second best results}{table.7.16}{}}
+\ACRO{recordpage}{epa}{82}{1}{66}
+\ACRO{recordpage}{epa}{82}{1}{66}
+\ACRO{recordpage}{lidar}{82}{1}{66}
+\ACRO{recordpage}{lidar}{82}{1}{66}
+\@writefile{lot}{\contentsline {table}{\numberline {7.17}{\ignorespaces Per-class comparison of \textbf  {AP}, with the existing methods under the original input setting. The best result is shown in \textbf  {bold}.}}{67}{table.7.17}\protected@file@percent }
+\newlabel{table:per-class-comparison}{{7.17}{67}{Per-class comparison of \textbf {AP}, with the existing methods under the original input setting. The best result is shown in \textbf {bold}}{table.7.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{68}{section.7.10}\protected@file@percent }
+\ACRO{recordpage}{lidar}{84}{1}{68}
+\ACRO{recordpage}{bev}{84}{1}{68}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{68}{subsection.7.10.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}}{68}{figure.7.1}\protected@file@percent }
+\newlabel{fig:heatmap-example1}{{7.1}{68}{LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels}{figure.7.1}{}}
+\ACRO{recordpage}{smca}{85}{1}{69}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{69}{subsection.7.10.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.2}{\ignorespaces SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}}{69}{figure.7.2}\protected@file@percent }
+\newlabel{fig:smca-example1}{{7.2}{69}{SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views}{figure.7.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{70}{subsection.7.10.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.3}{\ignorespaces Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR and the Stage~2 + SMCA models.}}{70}{figure.7.3}\protected@file@percent }
+\newlabel{fig:interpretability}{{7.3}{70}{Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR and the Stage~2 + SMCA models}{figure.7.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.11}Summary}{70}{section.7.11}\protected@file@percent }
+\newlabel{sec:exp-summary}{{7.11}{70}{Summary}{section.7.11}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Conclusion}{73}{chapter.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chapter:conclusion}{{8}{61}{Conclusion}{chapter.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.1}Summary}{61}{section.8.1}\protected@file@percent }
-\newlabel{sec:conclusion-summary}{{8.1}{61}{Summary}{section.8.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.2}Future Work}{61}{section.8.2}\protected@file@percent }
-\newlabel{sec:conclusion-future-work}{{8.2}{61}{Future Work}{section.8.2}{}}
-\@writefile{toc}{\contentsline {chapter}{Resumé}{61}{section.8.2}\protected@file@percent }
-\newlabel{chapter:resume}{{8.2}{63}{Resumé}{chapter*.22}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8.1}{\ignorespaces Resumé}}{63}{table.8.1}\protected@file@percent }
-\newlabel{tab:Resumé}{{8.1}{63}{Resumé}{table.8.1}{}}
-\@writefile{toc}{\contentsline {chapter}{List of Abbreviations}{63}{table.8.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{List of Figures}{66}{chapter*.23}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{List of Tables}{67}{chapter*.24}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{References}{71}{chapter*.26}\protected@file@percent }
+\newlabel{chapter:conclusion}{{8}{73}{Conclusion}{chapter.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.1}Summary}{73}{section.8.1}\protected@file@percent }
+\newlabel{sec:conclusion-summary}{{8.1}{73}{Summary}{section.8.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.2}Future Work}{73}{section.8.2}\protected@file@percent }
+\newlabel{sec:conclusion-future-work}{{8.2}{73}{Future Work}{section.8.2}{}}
+\@writefile{toc}{\contentsline {chapter}{Resumé}{73}{section.8.2}\protected@file@percent }
+\newlabel{chapter:resume}{{8.2}{75}{Resumé}{chapter*.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8.1}{\ignorespaces Resumé}}{75}{table.8.1}\protected@file@percent }
+\newlabel{tab:Resumé}{{8.1}{75}{Resumé}{table.8.1}{}}
+\@writefile{toc}{\contentsline {chapter}{List of Abbreviations}{75}{table.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{List of Figures}{78}{chapter*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{List of Tables}{79}{chapter*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{References}{83}{chapter*.27}\protected@file@percent }
 \@input{appendices/digital_medium.aux}
 \@input{appendices/plan.aux}
 \ACRO{total-barriers}{1}
-\abx@aux@read@bbl@mdfivesum{307303BD4FD15C097312561BABEC0019}
+\abx@aux@read@bbl@mdfivesum{5BAA951783475899B03EC6C070B30772}
 \abx@aux@defaultrefcontext{0}{chen2024end}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{huang2022survey}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Ettinger2021WOMD}{none/global//global/global/global}
@@ -816,13 +872,15 @@
 \abx@aux@defaultrefcontext{0}{Kuhn1955Hungarian}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Qi2017PointNet}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Law2018CornerNet}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{MMDetection3D2020}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Chen2019MMDetection}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Malladi2022SDEScaling}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{Wang2023MultiModalSurvey}{none/global//global/global/global}
 \ACRO{usage}{av=={1}}
 \ACRO{usage}{avs=={2}}
-\ACRO{usage}{lidar=={59}}
+\ACRO{usage}{lidar=={66}}
 \ACRO{usage}{hdmap=={9}}
-\ACRO{usage}{bev=={34}}
+\ACRO{usage}{bev=={35}}
 \ACRO{usage}{gps=={1}}
 \ACRO{usage}{imu=={1}}
 \ACRO{usage}{slam=={1}}
@@ -858,13 +916,13 @@
 \ACRO{usage}{amota=={4}}
 \ACRO{usage}{amotp=={1}}
 \ACRO{usage}{ids=={2}}
-\ACRO{usage}{gt=={3}}
+\ACRO{usage}{gt=={4}}
 \ACRO{usage}{tp=={1}}
 \ACRO{usage}{fp=={1}}
 \ACRO{usage}{fpn=={1}}
 \ACRO{usage}{ffn=={4}}
 \ACRO{usage}{mlp=={4}}
-\ACRO{usage}{smca=={4}}
+\ACRO{usage}{smca=={5}}
 \ACRO{usage}{qim=={3}}
 \ACRO{usage}{fifo=={1}}
 \ACRO{usage}{gpu=={4}}
@@ -898,21 +956,21 @@
 \ACRO{pages}{pnp=={35@1@19|36@1@20|37@1@21|38@1@22}}
 \ACRO{pages}{fpn=={41@1@25}}
 \ACRO{pages}{fifo=={44@1@28}}
-\ACRO{pages}{gt=={30@1@14|43@1@27|45@1@29}}
 \ACRO{pages}{e2e=={37@1@21|38@1@22|46@1@30}}
 \ACRO{pages}{cnn=={23@1@7|47@1@31}}
 \ACRO{pages}{qim=={34@1@18|44@1@28|49@1@33}}
 \ACRO{pages}{ffn=={44@1@28|51@1@35}}
 \ACRO{pages}{mlp=={41@1@25|45@1@29|53@1@37}}
-\ACRO{pages}{hdmap=={23@1@7|26@1@10|39@1@23|45@1@29|62@1@46}}
-\ACRO{pages}{fp=={64@1@48}}
-\ACRO{pages}{tp=={64@1@48}}
-\ACRO{pages}{amota=={29@1@13|30@1@14|64@1@48}}
-\ACRO{pages}{gpu=={61@1@45|63@1@47|64@1@48}}
-\ACRO{pages}{nds=={28@1@12|67@1@51}}
-\ACRO{pages}{ap=={27@1@11|28@1@12|29@1@13|30@1@14|67@1@51|68@1@52}}
-\ACRO{pages}{epa=={31@1@15|32@1@16|61@1@45|63@1@47|64@1@48|65@1@49|68@1@52|70@1@54}}
-\ACRO{pages}{lidar=={23@1@7|25@1@9|26@1@10|29@1@13|33@1@17|35@1@19|36@1@20|37@1@21|40@1@24|45@1@29|46@1@30|47@1@31|53@1@37|56@1@40|57@1@41|61@1@45|63@1@47|64@1@48|65@1@49|66@1@50|67@1@51|68@1@52|69@1@53|70@1@54|72@1@56}}
-\ACRO{pages}{bev=={23@1@7|24@1@8|25@1@9|34@1@18|35@1@19|36@1@20|37@1@21|39@1@23|46@1@30|47@1@31|48@1@32|49@1@33|50@1@34|51@1@35|52@1@36|57@1@41|61@1@45|72@1@56}}
-\ACRO{pages}{smca=={53@1@37|62@1@46|67@1@51|73@1@57}}
-\gdef \@abspage@last{100}
+\ACRO{pages}{gt=={30@1@14|43@1@27|45@1@29|61@1@45}}
+\ACRO{pages}{hdmap=={23@1@7|26@1@10|39@1@23|45@1@29|74@1@58}}
+\ACRO{pages}{fp=={76@1@60}}
+\ACRO{pages}{tp=={76@1@60}}
+\ACRO{pages}{amota=={29@1@13|30@1@14|76@1@60}}
+\ACRO{pages}{gpu=={73@1@57|75@1@59|76@1@60}}
+\ACRO{pages}{nds=={28@1@12|79@1@63}}
+\ACRO{pages}{ap=={27@1@11|28@1@12|29@1@13|30@1@14|79@1@63|80@1@64}}
+\ACRO{pages}{epa=={31@1@15|32@1@16|73@1@57|75@1@59|76@1@60|77@1@61|80@1@64|82@1@66}}
+\ACRO{pages}{lidar=={23@1@7|25@1@9|26@1@10|29@1@13|33@1@17|35@1@19|36@1@20|37@1@21|40@1@24|45@1@29|46@1@30|47@1@31|53@1@37|56@1@40|57@1@41|59@1@43|60@1@44|69@1@53|70@1@54|73@1@57|75@1@59|76@1@60|77@1@61|78@1@62|79@1@63|80@1@64|81@1@65|82@1@66|84@1@68}}
+\ACRO{pages}{bev=={23@1@7|24@1@8|25@1@9|34@1@18|35@1@19|36@1@20|37@1@21|39@1@23|46@1@30|47@1@31|48@1@32|49@1@33|50@1@34|51@1@35|52@1@36|57@1@41|60@1@44|73@1@57|84@1@68}}
+\ACRO{pages}{smca=={53@1@37|59@1@43|74@1@58|79@1@63|85@1@69}}
+\gdef \@abspage@last{112}

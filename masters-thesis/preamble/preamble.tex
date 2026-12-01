@@ -119,7 +119,44 @@
     %pseudocode
     \usepackage{algorithm}
     \usepackage{algpseudocode}
-    
+
+    % code listings
+    \usepackage{listings}
+    \definecolor{lstkw}{RGB}{175,0,219}    % keywords: def, return, for, in
+    \definecolor{lstbi}{RGB}{38,127,153}   % builtins and libraries: torch, nn, len
+    \definecolor{lstself}{RGB}{0,0,255}    % self
+    \definecolor{lstfn}{RGB}{121,94,38}    % function names
+    \definecolor{lststr}{RGB}{163,21,21}   % strings
+    \definecolor{lstcom}{RGB}{0,128,0}     % comments
+    \definecolor{lstnum}{RGB}{9,134,88}    % numbers
+    \definecolor{lstbg}{RGB}{248,248,248}  % background
+    \lstset{language=Python, basicstyle=\ttfamily\footnotesize,
+            keywordstyle=\color{lstkw},
+            morekeywords=[2]{torch,nn,F,len,range,list,dict,tuple,super,enumerate,zip,isinstance,int,float,str,any,all,max,min},
+            keywordstyle=[2]\color{lstbi},
+            emph={self}, emphstyle=\color{lstself},
+            emph={[2]forward,cat,stack,shared_conv,init_weights,register_module,
+                  select_topk_from_heatmap,_fill_empty_slots,_compute_heatmap,_heatmap_loss,
+                  loss_heatmap,pts_bbox_head,max_pool2d,topk,grid_sample,softmax,matmul,
+                  lidar_bev_proj,category_embeds,lidar_offsets,lidar_attn_weights,
+                  lidar_center_ctx_gate,lidar_out_proj,output_proj,bev_proj,k_proj,v_proj,
+                  _project_to_cameras,_compute_sigma,_gaussian_mask,extract_feat,
+                  _forward_train_single,_slice_batch,perf_counter,synchronize,
+                  inverse_sigmoid,sigmoid,exp,log,clamp,view,reshape,permute,unsqueeze,
+                  squeeze,flatten,expand,transpose,clone,nonzero,linspace,meshgrid,arange,
+                  new_full,new_tensor,maximum,tanh,norm,item,tolist,keys,get,eq,detach,
+                  requires_grad_,parameters,getattr,deepcopy,no_grad,size,append,model},
+            emphstyle={[2]\color{lstfn}},
+            commentstyle=\color{lstcom}\itshape, stringstyle=\color{lststr},
+            literate=*{0}{{\textcolor{lstnum}{0}}}1 {1}{{\textcolor{lstnum}{1}}}1
+                      {2}{{\textcolor{lstnum}{2}}}1 {3}{{\textcolor{lstnum}{3}}}1
+                      {4}{{\textcolor{lstnum}{4}}}1 {5}{{\textcolor{lstnum}{5}}}1
+                      {6}{{\textcolor{lstnum}{6}}}1 {7}{{\textcolor{lstnum}{7}}}1
+                      {8}{{\textcolor{lstnum}{8}}}1 {9}{{\textcolor{lstnum}{9}}}1,
+            backgroundcolor=\color{lstbg},
+            numbers=left, numberstyle=\tiny\color{gray}, frame=tb,
+            breaklines=true, showstringspaces=false, captionpos=b}
+
     % various 
     \usepackage{booktabs}       % nicer tables
     \usepackage{multirow}

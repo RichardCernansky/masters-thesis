@@ -1,19 +1,493 @@
 \chapter{Implementation of the Proposed Model}
 \label{chapter:implementation}
+%DONE
+After describing the methods and the design of the proposed model in the previous chapter, in this chapter the implementation 
+of the added and changed parts is listed and explained. The chapter first introduces the code base and its software stack.
+It then describes the \ac{lidar} branch with the query initialisation process, the fusion decoder, the data pipeline and 
+the training methodology, and it closes with the tools used for the evaluation in Chapter~\ref{chapter:experiments-and-evaluation}.
 
-The concrete realization of our proposed design
+The code listings in this chapter are shortened snippets of the source code, not the complete
+implementation. Comments are shortened, debugging and visualisation code is left out, long lines are
+wrapped and omitted parts are marked with \texttt{...}. The listings therefore illustrate the key steps of
+the implementation. The full implementation of the model modules can
+be found in the directory \texttt{project/plugin/vip3d/models} of the source code submitted and the configuration files of all
+experiments in \\ \texttt{project/plugin/vip3d/configs}, both on the digital medium described in
+Appendix~\ref{cha:cdrom}.
 
-Concrete tools, software, solutions based on concrete dataset
+\section{Code Base and Software Stack}
+%DONE
+The implementation builds on the official code base of ViP3D~\cite{Gu2023ViP3D}. It is written in Python
+with PyTorch and extends MMDetection3D~\cite{MMDetection3D2020}, the 3D perception toolbox of OpenMMLab,
+which in turn builds on MMDetection~\cite{Chen2019MMDetection} and mmcv. 
+The exact versions of all libraries are listed in
+Table~\ref{table:experiments_environment}. All new components are added as a plugin of MMDetection3D.
+Every new module, such as the heatmap head or the \ac{smca} layer, is registered with a
+decorator in one of the registries of the OpenMMLab libraries. The configuration files then select the
+modules by their registered names and set their hyperparameters, as Listing~\ref{lst:registration} shows.
+Each experiment is therefore fully described by its configuration file.
 
-Pseudocode of Algorithms, or Code snippets
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Registration of a new module and its selection in the configuration file.}, label={lst:registration}]
+# registration
+@ATTENTION.register_module()
+class SMCACrossAtten(BaseModule):
+    ...
+
+# configuration: the decoder layers are chosen by their registered names
+decoder=dict(
+    type='TransFusionTransformerDecoder',
+    embed_dims=256,
+    num_heads=8,
+    use_smca=True,
+    lidar_bev_attn=dict(
+        type='LiDARBEVDeformCrossAtten',
+        bev_in_channels=384,
+        pc_range=point_cloud_range),
+    smca_attn=dict(
+        type='SMCACrossAtten',
+        num_cams=6,
+        num_levels=4,
+        sigma_scale=1.0,
+        feat_level=0)),
+\end{lstlisting}
+\end{minipage}
+
+
+\section{\ac{lidar} Branch and Query initialisation}
+
+\subsection{\ac{lidar} branch}
+
+\paragraph{Pillar-based branch}
+
+The pillar-based \ac{lidar} branch from Section~\ref{par:point-pillars} is built from modules that
+MMDetection3D already provides and is assembled in the configuration. First, the voxelisation layer
+of the toolbox divides the point cloud, which covers $[-51.2, 51.2]$\,m in $x$ and $y$ and $[-5, 3]$\,m in
+$z$, into pillars of $0.2 \times 0.2$\,m that span the whole vertical range of 8\,m. A pillar keeps at most
+20 points, and at most 30,000 non-empty pillars are kept in training and 40,000 in testing. Four modules
+then turn the pillars into the \ac{bev} map $\mathbf{F}$.
+\begin{itemize}
+    \item \texttt{PillarFeatureNet} encodes every pillar into one feature vector. Each point has five
+          channels, its coordinates and statistics. A linear layer with
+          batch normalisation maps every point to 64 features, and a max-pooling over the points of the
+          pillar gives the pillar feature.
+    \item \texttt{PointPillarsScatter} scatters the pillar features back to the positions of their pillars,
+          which gives a pseudo-image of $512 \times 512$ cells with 64 channels.
+    \item \texttt{SECOND} is the two-dimensional backbone. Each of its two stages starts with a convolution
+          of stride 2, followed by 3 and 5 further convolutional layers respectively. The stages output
+          $256 \times 256$ cells with 128 channels and $128 \times 128$ cells with 256 channels.
+    \item \texttt{SECONDFPN} is the neck. It upsamples both outputs and concatenates them.
+\end{itemize}
+
+\subsection{Heatmap Head}
+The heatmap head consists of multiple heads, one for each task, which represents similar-sized objects in the scene. 
+Each task's responsibility is to predict heatmap of n channels, where n is the number of classes assigned to it.
+All tasks' heads share one convolutional layer. The forward function then returns tensor 
+which for each task collected its task's heatmap output. The values of the heatmap are used afterwards for 
+selecting the top K positions. See the following snippet containing the main parts of the heatmap head. 
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Crucial parts of the heatmap head (\texttt{heatmap\_head.py}).}, label={lst:heatmap-forward}]
+class HeatmapHead(BaseModule):
+    ...
+    self.shared_conv = nn.Sequential(
+        nn.Conv2d(in_channels, hidden_channels, 3, padding=1),
+        nn.BatchNorm2d(hidden_channels),
+        nn.ReLU(inplace=True),
+    )
+    self.task_heads = nn.ModuleList([
+        nn.Sequential(
+            nn.Conv2d(hidden_channels, hidden_channels, 3, padding=1),
+            nn.BatchNorm2d(hidden_channels),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(hidden_channels, len(task), 3, padding=1),
+        ) for task in self.tasks
+    ])
+    ...
+
+def forward(self, bev_feat):
+    shared = self.shared_conv(bev_feat)
+    outs = [head(shared) for head in self.task_heads]
+    return torch.cat(
+        [outs[task_idx][:, c:c + 1] for task_idx, c in self.layout], dim=1)
+\end{lstlisting}
+\end{minipage}
+
+For each class, a gaussian splat needs to be contructed as a supervision signal for the task's head.
+We applied standard approach looping over all the \ac{gt} objects in the scene and for each obtaining
+its radius (half of the diagonal), using it as the sigma for computing the gaussian 
+centered at the object's position. Then the loss is focal applied on the heatmap tasks 
+per class. 
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Ground-truth heatmap and its loss (\texttt{vip3d.py}).}, label={lst:heatmap-loss}]
+# ground truth: a Gaussian around each box centre, radius from the footprint
+w_cells = gt_boxes[:, 2].exp() / (vs[0] * sf)
+l_cells = gt_boxes[:, 3].exp() / (vs[1] * sf)
+radii = ((w_cells ** 2 + l_cells ** 2).sqrt() / 2).ceil().clamp(min=1).long()
+for n in range(len(gt_boxes)):
+    r = radii[n].item()
+    sigma = (2 * r + 1) / 6.0
+    gaussian = torch.exp(-(xg_n ** 2 + yg_n ** 2) / (2 * sigma ** 2))
+    cls = gt_labels[n].item()
+    ...   # clip the window [top:bottom, left:right] to the map
+    gt_heatmap[cls, top:bottom, left:right] = torch.maximum(
+        gt_heatmap[cls, top:bottom, left:right],
+        gaussian[g_top:g_bottom, g_left:g_right])
+
+# Gaussian focal loss, averaged over the peak cells (one per object)
+num_pos = gt_hm.eq(1).float().sum().clamp(min=1)
+loss = self.criterion.loss_heatmap(heatmap[0].sigmoid(), gt_hm,
+                                   avg_factor=num_pos)
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Selection and initialisation}
+This is the crucial step of the whole proposed model, as the activate tracks, queries chosen to 
+represent an object are picked at each timestep. The mechanism follows from \ref{subsec:design-select}.
+The detached predicted heatmap acts as the scores tensor. First, all the active tracks and cells 
+around them are suppressed, given value of 0, so that the active tracks do not interfere with the selection. 
+Second, cells of all classes except bicycle and pedestrian (for size reasons) get suppressed if the score of the
+cell is not the local maximum of the 3x3 neighbourhood. Only after these suppression steps, 
+the positions of top K peaks over all classes' cells are selected.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Selection of the heatmap peaks (\texttt{select\_topk\_from\_heatmap}).}, label={lst:peaks}]
+B, num_classes, H, W = heatmap.shape
+scores = heatmap.detach().sigmoid()
+
+# suppress cells around the active tracks (ar, ac: their BEV row, column)
+for r, c in zip(ar.tolist(), ac.tolist()):
+    scores[:, :, max(0, r - 2):min(H, r + 3),
+                 max(0, c - 2):min(W, c + 3)] = 0.0
+
+# keep only the local maxima of a 3x3 neighbourhood
+heatmap_max = F.max_pool2d(scores, 3, stride=1, padding=1)
+scores_nms = scores.clone()
+for c in range(num_classes):
+    if c not in SKIP_NMS:   # SKIP_NMS = {5, 6}, bicycle and pedestrian
+        scores_nms[:, c] = scores[:, c] * (
+            scores[:, c] == heatmap_max[:, c]).float()
+
+# top-K peaks over all classes at once
+scores_flat = scores_nms.view(B, -1)
+topk_scores, topk_inds = scores_flat.topk(
+    min(num_select, scores_flat.shape[-1]), dim=-1)
+topk_cls = topk_inds // (H * W)
+topk_h = (topk_inds % (H * W)) // W
+topk_w = (topk_inds % (H * W)) % W
+\end{lstlisting}
+\end{minipage}
 
 
 
-\begin{equation}
-    \label{eq_bounce-rate}
-    \text{Bounce Rate} = \frac{\text{Single page sessions}}
-            {\text{Total sessions}}
-\end{equation}
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Reference points and content of the new queries.}, label={lst:query-build}]
+# BEV cell -> metric position -> normalised reference point (inverse sigmoid)
+# vs: voxel size, sf: downsampling factor of the BEV map
+x = pc_range[0] + (topk_w.float() + 0.5) * vs[0] * sf
+y = pc_range[1] + (topk_h.float() + 0.5) * vs[1] * sf
+z = x.new_full(x.shape, (pc_range[2] + pc_range[5]) / 2.0)
+x_n = (x - pc_range[0]) / (pc_range[3] - pc_range[0])
+y_n = (y - pc_range[1]) / (pc_range[4] - pc_range[1])
+z_n = (z - pc_range[2]) / (pc_range[5] - pc_range[2])
+xyz_norm = torch.stack([x_n, y_n, z_n], dim=-1).clamp(1e-6, 1 - 1e-6)
+ref_pts = inverse_sigmoid(xyz_norm)
 
- 
+# content: BEV feature at the peak plus an embedding of the peak's class
+ns = topk_h.shape[1]
+b_idx = (torch.arange(B, device=bev_feat.device)
+         .unsqueeze(1).expand(B, ns).reshape(-1))
+peak_feats = bev_feat[b_idx, :, topk_h.reshape(-1), topk_w.reshape(-1)]
+peak_feats = peak_feats.view(B, ns, -1)
+content = self.lidar_bev_proj(peak_feats) + self.category_embeds(topk_cls)
+queries = torch.cat([content, content], dim=-1)   # [content, positional]
+return ref_pts[0], queries[0], topk_scores[0]
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Seeding the empty query slots of the tracker from the heatmap peaks.}, label={lst:fill-slots}]
+def _fill_empty_slots(self, track_instances, heatmap, feat_for_queries,
+                      img_metas):
+    empty_mask = track_instances.obj_idxes < 0    # slots without a track
+    num_empty = int(empty_mask.sum())
+    if num_empty == 0:
+        return None
+    active_ref = track_instances.ref_pts[track_instances.obj_idxes >= 0] \
+        if (track_instances.obj_idxes >= 0).any() else None
+    new_ref_pts, new_queries, _ = self.select_topk_from_heatmap(
+        heatmap, feat_for_queries, num_select=num_empty,
+        active_ref_pts=active_ref, img_metas=img_metas)
+
+    n_fill = new_ref_pts.shape[0]
+    if n_fill == 0:
+        return None
+    filled = empty_mask.nonzero(as_tuple=False)[:, 0][:n_fill]
+    track_instances.ref_pts = track_instances.ref_pts.clone()
+    track_instances.query = track_instances.query.clone()
+    track_instances.ref_pts[filled] = new_ref_pts
+    track_instances.query[filled] = new_queries
+    return filled
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Query initialisation and heatmap supervision in every frame, before the decoder (\texttt{\_forward\_single}).}, label={lst:frame-step}]
+heatmap, feat_for_queries = self._compute_heatmap(bev_feat, img_feats)
+filled = self._fill_empty_slots(
+    track_instances, heatmap, feat_for_queries, img_metas)
+
+if self.training and gt_bboxes_3d is not None and gt_labels_3d is not None:
+    heatmap_loss, gt_hm_vis = self._heatmap_loss(
+        heatmap, gt_bboxes_3d, gt_labels_3d, bev_feat.device)
+    frame_idx = self.criterion._current_frame_idx
+    self.criterion.losses_dict[
+        f'frame_{frame_idx}_heatmap_loss'] = heatmap_loss
+
+output_classes, output_coords, \
+    query_feats, last_ref_pts = self.pts_bbox_head(
+    img_feats, radar_feats, track_instances.query,
+    track_instances.ref_pts, ref_box_sizes, img_metas,
+    bev_feat=bev_feat,
+    alive_mask=track_instances.obj_idxes >= 0,
+    velocity=track_instances.pred_boxes[:, -2:],
+    cur_ego_r=l2g_r1, cur_ego_t=l2g_t1, time_delta=time_delta)
+\end{lstlisting}
+\end{minipage}
+
+
+\section{Fusion Decoder}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Layer 0 with a single sampling point, a bilinear read of the BEV map at the reference point (\texttt{LiDARBEVDeformCrossAtten}).}, label={lst:bev-single}]
+def forward(self, query, bev_feat=None, reference_points=None, **kwargs):
+    inp_residual = query
+    # reference point as grid_sample coordinate in [-1, 1], [B, num_q, 1, 2]
+    ref_xy = reference_points[..., :2].clamp(0.0, 1.0)
+    grid = (ref_xy * 2 - 1).unsqueeze(2)
+
+    sampled = F.grid_sample(bev_feat.float(), grid.float(), mode='bilinear',
+                            align_corners=False, padding_mode='zeros')
+    sampled = sampled.squeeze(-1).permute(0, 2, 1)     # [B, num_q, C_bev]
+    out = self.output_proj(self.bev_proj(sampled))     # [B, num_q, D]
+    return self.dropout(out.permute(1, 0, 2)) + inp_residual
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Layer 0 with learned offsets, used by the 3-point and 5-point models (\texttt{LiDARBEVOffsetCrossAtten}).}, label={lst:bev-offsets}]
+# offsets of the P-1 moving points, bounded to +-offset_scale BEV cells
+offsets = self.lidar_offsets(query).view(B, Q, Hh, P - 1, 2).tanh()
+offsets_cells = self.offset_scale * offsets
+offsets_grid = offsets_cells * offsets_cells.new_tensor(
+    [2.0 / W_bev, 2.0 / H_bev]).view(1, 1, 1, 1, 2)
+offset_points = center_grid.unsqueeze(3) + offsets_grid
+offset_points = offset_points.clamp(-1.0 + 1e-4, 1.0 - 1e-4)
+full_grid = torch.cat([center_point, offset_points], dim=3)     # (B,Q,H,P,2)
+
+# every head samples its own channels at its P points
+grid_heads = full_grid.permute(0, 2, 1, 3, 4).contiguous()      # (B,H,Q,P,2)
+grid_for_sample = grid_heads.view(B * Hh, Q * P, 1, 2)
+sampled = F.grid_sample(bev_embed_heads, grid_for_sample, mode='bilinear',
+                        padding_mode='border', align_corners=False)
+sampled = sampled.squeeze(-1).transpose(1, 2).reshape(B, Hh, Q, P, D)
+sampled = sampled.permute(0, 2, 1, 3, 4)                        # (B,Q,H,P,D)
+center_feat, offset_feat = sampled[:, :, :, 0], sampled[:, :, :, 1:]
+
+# score the moving points and sum them into a context feature
+q_expanded = q_feat.unsqueeze(3).expand(-1, -1, -1, P - 1, -1)
+weight_input = torch.cat([offset_feat, q_expanded, offsets_grid], dim=-1)
+offset_w = F.softmax(self.lidar_attn_weights(weight_input).squeeze(-1)
+                     / self.offset_attn_temperature, dim=-1).unsqueeze(-1)
+ctx_flat = (offset_feat * offset_w).sum(dim=3).reshape(B, Q, E)
+
+# gate between the centre feature and the context, biased towards the centre
+center_flat = center_feat.reshape(B, Q, E)
+gate_in = torch.cat([center_flat, ctx_flat], dim=-1)            # (B,Q,2E)
+logits = self.lidar_center_ctx_gate(gate_in)                    # (B,Q,2)
+logits = torch.cat([logits[..., :1] + self.center_logit_bias,
+                    logits[..., 1:]], dim=-1)
+w = F.softmax(logits / self.offset_attn_temperature, dim=-1)
+out = self.lidar_out_proj(w[..., 0:1] * center_flat + w[..., 1:2] * ctx_flat)
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Gaussian mask of the SMCA layer around the projected reference point (\texttt{SMCACrossAtten}).}, label={lst:smca-gauss}]
+# in _compute_sigma: half the diagonal of the box in the feature map
+radius = torch.stack([u_range, v_range], dim=-1).norm(p=2, dim=-1) / 2
+sigma = (self.sigma_scale * radius).clamp(min=1.0, max=50.0)
+
+def _gaussian_mask(self, cx, cy, sigma, H, W, device, dtype):
+    gy = torch.linspace(0, H - 1, H, device=device, dtype=dtype)
+    gx = torch.linspace(0, W - 1, W, device=device, dtype=dtype)
+    grid_y, grid_x = torch.meshgrid(gy, gx, indexing='ij')
+    grid_x = grid_x.flatten().view(1, 1, 1, -1)    # [1, 1, 1, H*W]
+    grid_y = grid_y.flatten().view(1, 1, 1, -1)
+
+    cx_pix = cx.unsqueeze(-1) * W                  # [B, num_q, num_cams, 1]
+    cy_pix = cy.unsqueeze(-1) * H
+    sigma = sigma.unsqueeze(-1)
+    gauss = torch.exp(
+        -((grid_x - cx_pix) ** 2 + (grid_y - cy_pix) ** 2) / sigma ** 2
+    )
+    return gauss
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Camera attention of the SMCA layer with the log-Gaussian added to the logits (\texttt{SMCACrossAtten}).}, label={lst:smca-attn}]
+cx, cy, depth, valid, _ = self._project_to_cameras(
+    reference_points, img_metas)
+sigma = self._compute_sigma(reference_points, ref_size, img_metas, H0, W0)
+gauss = self._gaussian_mask(cx, cy, sigma, H0, W0, query.device, query.dtype)
+
+for cam_idx in range(self.num_cams):
+    cam_feat = img_feat[:, cam_idx]                     # [B, D, H0, W0]
+    kv_flat = cam_feat.flatten(2).permute(0, 2, 1)      # [B, H0*W0, D]
+    k = self.k_proj(kv_flat).view(B, -1, H, head_dim).permute(0, 2, 1, 3)
+    v = self.v_proj(kv_flat).view(B, -1, H, head_dim).permute(0, 2, 1, 3)
+
+    # attention logits with the log-Gaussian added before the softmax
+    attn = torch.matmul(q, k.transpose(-1, -2)) * self.scale
+    g = gauss[:, :, cam_idx, :].unsqueeze(1)
+    attn = (attn + g.clamp(min=1e-6).log()).softmax(dim=-1)
+
+    out = torch.matmul(attn, v)                     # [B, H, num_q, head_dim]
+    out = out.permute(0, 2, 1, 3).reshape(B, num_q, self.embed_dims)
+    cam_valid = valid[:, :, cam_idx].float().unsqueeze(-1)
+    accum = accum + out * cam_valid
+    count = count + cam_valid
+
+# average over the cameras that see the query
+accum = self.output_proj(accum / count.clamp(min=1.0))
+\end{lstlisting}
+\end{minipage}
+
+
+\section{Data Pipeline}
+
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Loading of a strided subset of the \ac{lidar} sweeps, used by the 5-sweep model (\texttt{pipeline.py}).}, label={lst:strided-sweeps}]
+@PIPELINES.register_module()
+class LoadPointsFromStridedSweeps(LoadPointsFromMultiSweeps):
+    def __init__(self, *args, stride=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.stride = stride
+
+    def __call__(self, results):
+        sweeps = results.get('sweeps', [])
+        if len(sweeps) > self.sweeps_num:
+            stride = self.stride or max(1, len(sweeps) // self.sweeps_num)
+            idx = list(range(0, len(sweeps), stride))[:self.sweeps_num]
+            # top up with the nearest unused sweeps if the stride undershoots
+            if len(idx) < self.sweeps_num:
+                idx += [i for i in range(len(sweeps)) if i not in idx][
+                    :self.sweeps_num - len(idx)]
+            results = dict(results, sweeps=[sweeps[i] for i in sorted(idx)])
+        return super().__call__(results)
+
+# configuration of the 5-sweep model
+dict(type='LoadPointsFromStridedSweeps',
+     load_dim=5,
+     sweeps_num=5,
+     stride=2,    # sweeps 0, 2, 4, 6, 8, the full 0.5 s window
+     use_dim=[0, 1, 2, 3, 4],
+     pad_empty_sweeps=True),
+\end{lstlisting}
+\end{minipage}
+
+
+\section{Training}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Training step with more than one clip per GPU. The backbones run batched, tracking and prediction run clip by clip (\texttt{forward\_train}).}, label={lst:per-clip}]
+bs = len(gt_bboxes_3d)              # clips per GPU (samples_per_gpu)
+num_frame = l2g_r_mat[0].size(0)    # frames per clip
+
+# backbones: one batched pass per frame
+frame_feats, frame_img_metas = [], []
+for i in range(num_frame):
+    points_single = [p_[i] for p_ in points] if points is not None else None
+    img_single = (torch.stack([img_[i] for img_ in img], dim=0)
+                  if img is not None else None)
+    img_metas_single = deepcopy(img_metas)
+    if img is not None:
+        for b in range(bs):
+            img_metas_single[b]['lidar2img'] = img_metas[b]['lidar2img'][i]
+    frame_feats.append(self.extract_feat(
+        points_single, img=img_single, img_metas=img_metas_single))
+    frame_img_metas.append(img_metas_single)
+
+# tracking and prediction: one clip at a time
+losses_per_clip = []
+for b in range(bs):
+    losses_per_clip.append(self._forward_train_single(
+        b,
+        [self._slice_batch(feats, b) for feats in frame_feats],
+        [metas[b:b + 1] for metas in frame_img_metas],
+        img=img, img_metas=img_metas,
+        gt_bboxes_3d=gt_bboxes_3d, gt_labels_3d=gt_labels_3d, ...))
+
+# losses are normalised within each clip, the batch takes their mean
+keys = losses_per_clip[0].keys()
+losses = {key: sum(clip[key] for clip in losses_per_clip) / bs
+          for key in keys}
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Freezing of the \ac{lidar} branch with \texttt{fix\_lidar} (\texttt{vip3d.py}).}, label={lst:fix-lidar}]
+if fix_lidar and self.use_lidar:
+    for m in [getattr(self, n, None) for n in (
+            'pts_voxel_encoder', 'pts_middle_encoder',
+            'pts_backbone', 'pts_neck')]:
+        if m is not None:
+            for p in m.parameters():
+                p.requires_grad_(False)
+\end{lstlisting}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Stage 2 configuration, initialised from the Stage 1 checkpoint.}, label={lst:stage2-config}]
+load_from = 'work_dirs/perun/non-augmented/s1_lidar_only_b8/epoch_20.pth'
+
+optimizer = dict(
+    type='AdamW',
+    lr=3.5e-4,   # sqrt-scaled from 5e-4 at batch 16
+    paramwise_cfg=dict(custom_keys={
+        'img_backbone': dict(lr_mult=0.0),   # frozen
+        'img_neck':     dict(lr_mult=0.1),   # pretrained DETR3D FPN
+        'heatmap_head': dict(lr_mult=0.1),   # trained in Stage 1, fine-tuned
+    }),
+    weight_decay=0.01)
+lr_config = dict(policy='CosineAnnealing', warmup='linear', warmup_iters=350,
+                 warmup_ratio=1.0 / 3, min_lr_ratio=1e-3)
+total_epochs = 6
+\end{lstlisting}
+\end{minipage}
+
+
+\section{Evaluation and Analysis Tools}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Latency measurement. Each frame is timed between two CUDA synchronisations, after a warm-up (\texttt{benchmark\_latency\_params.py}).}, label={lst:latency}]
+for i, data in enumerate(data_loader):
+    torch.cuda.synchronize()
+    t0 = time.perf_counter()
+    with torch.no_grad():
+        model(return_loss=False, rescale=True, **data)
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter() - t0
+
+    if i >= num_warmup:          # warm-up iterations are not timed
+        pure_inf_time += elapsed
+        per_frame.append(elapsed * 1000)
+        timed_iters += 1
+    if i + 1 >= total:
+        break
+\end{lstlisting}
+\end{minipage}
 
