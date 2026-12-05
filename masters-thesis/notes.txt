@@ -1,3 +1,4 @@
+- finish implementation lidar layer 0 and design decide which single/multi point version to document 
 - model name? in the headings and all the places used
 - ai used for grammar checking
 - add qualitative eval

@@ -67,16 +67,17 @@
 \contentsline {section}{\numberline {5.4}Summary of the design}{41}{section.5.4}%
 \contentsline {chapter}{\numberline {6}Implementation of the Proposed Model}{43}{chapter.6}%
 \contentsline {section}{\numberline {6.1}Code Base and Software Stack}{43}{section.6.1}%
-\contentsline {section}{\numberline {6.2}\ac {lidar} Branch and Query initialisation}{44}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}\ac {lidar} branch}{46}{subsection.6.2.1}%
-\contentsline {paragraph}{Pillar-based branch}{46}{section*.22}%
-\contentsline {subsection}{\numberline {6.2.2}Heatmap Head}{46}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Selection and initialisation}{48}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}Fusion Decoder}{51}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Data Pipeline}{55}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Training}{56}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Training pipeline summarized}{57}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Evaluation and Analysis Tools}{57}{section.6.7}%
+\contentsline {section}{\numberline {6.2}Data Pipeline}{45}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Training}{46}{section.6.3}%
+\contentsline {section}{\numberline {6.4}\acs {lidar} Branch and Query Initialisation}{47}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}\acs {lidar} Branch}{49}{subsection.6.4.1}%
+\contentsline {paragraph}{Pillar-based branch}{49}{section*.22}%
+\contentsline {subsection}{\numberline {6.4.2}Heatmap Head}{49}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Selection and Initialisation}{51}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}Fusion Transformer Decoder}{54}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}\acs {lidar} layer 0}{56}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}\acs {smca} layer 1}{56}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}Summary of The Implementation}{58}{section.6.6}%
 \contentsline {chapter}{\numberline {7}Experiments and Evaluation}{59}{chapter.7}%
 \contentsline {section}{\numberline {7.1}Setup}{59}{section.7.1}%
 \contentsline {section}{\numberline {7.2}Base configuration}{60}{section.7.2}%

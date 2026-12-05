@@ -2492,20 +2492,25 @@
     <bcf:citekey order="110" intorder="1">Gu2023ViP3D</bcf:citekey>
     <bcf:citekey order="111" intorder="1">MMDetection3D2020</bcf:citekey>
     <bcf:citekey order="112" intorder="1">Chen2019MMDetection</bcf:citekey>
-    <bcf:citekey order="113" intorder="1">Caesar2020nuScenes</bcf:citekey>
-    <bcf:citekey order="114" intorder="1">Bai2022TransFusion</bcf:citekey>
-    <bcf:citekey order="115" intorder="1">Malladi2022SDEScaling</bcf:citekey>
-    <bcf:citekey order="116" intorder="1">Lang2019PointPillars</bcf:citekey>
-    <bcf:citekey order="117" intorder="1">Wang2023MultiModalSurvey</bcf:citekey>
-    <bcf:citekey order="118" intorder="1">Bai2022TransFusion</bcf:citekey>
-    <bcf:citekey order="119" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
-    <bcf:citekey order="120" intorder="1">Gu2023ViP3D</bcf:citekey>
-    <bcf:citekey order="121" intorder="1">Gu2023ViP3D</bcf:citekey>
-    <bcf:citekey order="122" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
-    <bcf:citekey order="123" intorder="1">Liang2020PnPNet</bcf:citekey>
-    <bcf:citekey order="124" intorder="1">Gu2023ViP3D</bcf:citekey>
-    <bcf:citekey order="125" intorder="1">Halinkovic2025LiViP3D</bcf:citekey>
-    <bcf:citekey order="126" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
+    <bcf:citekey order="113" intorder="1">Lang2019PointPillars</bcf:citekey>
+    <bcf:citekey order="114" intorder="1">Lang2019PointPillars</bcf:citekey>
+    <bcf:citekey order="115" intorder="1">Yan2018SECOND</bcf:citekey>
+    <bcf:citekey order="116" intorder="1">Yan2018SECOND</bcf:citekey>
+    <bcf:citekey order="117" intorder="1">Bai2022TransFusion</bcf:citekey>
+    <bcf:citekey order="118" intorder="1">Caesar2020nuScenes</bcf:citekey>
+    <bcf:citekey order="119" intorder="1">Bai2022TransFusion</bcf:citekey>
+    <bcf:citekey order="120" intorder="1">Malladi2022SDEScaling</bcf:citekey>
+    <bcf:citekey order="121" intorder="1">Lang2019PointPillars</bcf:citekey>
+    <bcf:citekey order="122" intorder="1">Wang2023MultiModalSurvey</bcf:citekey>
+    <bcf:citekey order="123" intorder="1">Bai2022TransFusion</bcf:citekey>
+    <bcf:citekey order="124" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
+    <bcf:citekey order="125" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="126" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="127" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
+    <bcf:citekey order="128" intorder="1">Liang2020PnPNet</bcf:citekey>
+    <bcf:citekey order="129" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="130" intorder="1">Halinkovic2025LiViP3D</bcf:citekey>
+    <bcf:citekey order="131" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
