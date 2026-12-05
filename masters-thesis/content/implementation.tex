@@ -7,9 +7,8 @@ its software stack. It then describes the \ac{lidar} branch with the query initi
 decoder, the data pipeline and the training, followed by a summary of the whole training pipeline. It
 closes with the tools used for the evaluation in Chapter~\ref{chapter:experiments-and-evaluation}.
 
-The code listings in this chapter are shortened snippets of the source code, not the complete
-implementation. Comments are shortened or rewritten, debugging and visualisation code is left out, long
-lines are wrapped and omitted parts are marked with \texttt{...}. The listings therefore illustrate the key
+The code listings in this chapter are shortened snippets of the source code. Comments are adapted, debugging and visualisation code is left out, long
+lines are wrapped and omitted parts are marked with \texttt{...}. Therefore, the listings only illustrate the key
 steps of the implementation. The full implementation is part of the submitted source code on the digital
 medium described in Appendix~\ref{cha:cdrom}. The model modules can be found in the directory
 \path{project/plugin/vip3d/models}, the data pipeline in the file \path{project/plugin/vip3d/pipeline.py},
@@ -21,12 +20,14 @@ in \path{project/tools}.
 The implementation builds on the official code base of ViP3D~\cite{Gu2023ViP3D}. It is written in Python
 with PyTorch and extends MMDetection3D~\cite{MMDetection3D2020}, the 3D perception toolbox of OpenMMLab,
 which in turn builds on MMDetection~\cite{Chen2019MMDetection} and mmcv. 
-The exact versions of all libraries are listed in
+Implementation and experiment use the nuScenes dataset~\cite{Caesar2020nuScenes} with its HD map expansion. 
+The dataset is read with the nuScenes devkit. The exact versions of all libraries are listed in
 Table~\ref{table:experiments_environment}. The new components are added as a plugin of MMDetection3D.
 Every new module, such as the heatmap head or the \ac{smca} layer, is registered with a
 decorator in one of the registries of the OpenMMLab libraries. The configuration files then select the
 modules by their registered names and set their hyperparameters, as Listing~\ref{lst:registration} shows.
 Each experiment is therefore fully described by its configuration file.
+
 
 
 \noindent\begin{minipage}{\linewidth}
@@ -55,114 +56,169 @@ decoder=dict(
 \end{lstlisting}
 \end{minipage}
 
-\section{Data Pipeline}
+\section{NuScenes Data Pipeline}
+The data pipeline has 2 levels. The dataset class decides what one training sample consists of, and the pipeline 
+loads and transforms the data of a single frame. The dataset class calls the pipeline for every frame of a sample.
+
+\subsection{Dataset level: assembly of a clip}
+The class named \texttt{NuScenesTrackDatasetRadar} reads an info file that stores the following
+metadata for every keyframe of nuScenes:
+\begin{itemize}
+    \item the paths of the point cloud and of its sweeps,
+    \item the paths of the six camera images,
+    \item the calibrations of the sensors,
+    \item the ego poses,
+    \item the annotated boxes with their instance identities.
+\end{itemize}  
+One training sample is a clip of $T = 3$ consecutive keyframes of one scene. For every frame,
+\texttt{get\_data\_info} collects its entries into a dictionary and the per-frame pipeline loads and 
+transforms its data. The frames are then gathered into lists, the data for the trajectory predictor is added
+(the past and future trajectories of the annotated agents and the lanes of the HD map),
+and the post pipeline formats the whole clip into tensors (Listing~\ref{lst:dataset-clip}). 
 
 
 \noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[caption={Loading of a strided subset of the \ac{lidar} sweeps, used by the 5-sweep model (\texttt{pipeline.py}, \texttt{LoadPointsFromStridedSweeps}, and \texttt{livip3d\_resnet50\_lidar\_only\_nsweep5.py}).}, label={lst:strided-sweeps}]
+\begin{lstlisting}[caption={Assembly of a training clip in the dataset (\texttt{dataset.py}, \texttt{prepare\_train\_data} and \texttt{prepare\_train\_data\_single}).}, label={lst:dataset-clip}]
+def prepare_train_data(self, index):
+    start, end, interval = self._get_sample_range(index)  # T = 3 frames
+    ret = None
+    aug_state = {}
+    for i in range(start, end, interval):
+        data_i = self.prepare_train_data_single(i, aug_state=aug_state)
+        if data_i is None:
+            return None
+        if ret is None:
+            ret = {key: [] for key in data_i.keys()}
+        for key, value in data_i.items():
+            ret[key].append(value)                 # one list per key
+
+    if self.do_pred:
+        # HD map lanes and agent trajectories for the predictor
+        pred_data = self.prepare_pred(start, end, interval, index,
+                                      aug_state=aug_state, prepared=ret)
+        ret.update(pred_data)
+        ...
+    return self.pipeline_post(ret)                 # tensors, Collect3D
+
+def prepare_train_data_single(self, index, aug_state=None):
+    input_dict = self.get_data_info(index)     # paths, calibration, boxes
+    ...
+    example = self.pipeline_single(input_dict)   # per-frame pipeline, next subsection
+    ...
+    return example
+\end{lstlisting}
+\end{minipage}
+
+The entries of the resulting dictionary are listed in Table~\ref{table:clip-format}. At test time the dataset 
+returns single frames, which the model processes online one after another. 
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\ttfamily}p{4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm}}
+    \toprule
+    \normalfont\textbf{Key} & \textbf{Content} & \textbf{Format per clip} \\
+    \midrule
+    img                    & images of the six cameras, only in Stage 2               & tensor $T \times 6 \times 3 \times 544 \times 960$ \\
+    points                 & \ac{lidar} points with five channels                     & $T$ tensors $N_t \times 5$ \\
+    gt\_bboxes\_3d         & annotated boxes with centre, size, yaw and velocity      & $T$ box sets $M_t \times 9$ \\
+    gt\_labels\_3d         & classes of the boxes                                     & $T$ tensors $M_t$ \\
+    instance\_inds         & instance identities of the boxes                         & $T$ tensors $M_t$ \\
+    l2g\_r\_mat            & rotation from the \ac{lidar} frame to the global frame   & tensor $T \times 3 \times 3$ \\
+    l2g\_t                 & translation from the \ac{lidar} frame to the global frame & tensor $T \times 3$ \\
+    timestamp              & timestamps of the frames                                 & $T$ values \\
+    img\_metas             & projection matrices, image shapes and scale factors      & dictionary of lists over $T$ \\
+    \midrule
+    pred\_matrix           & vectors of the lanes of the HD map                       & matrix $V \times 128$ \\
+    polyline\_spans        & ranges of the vectors that belong to one lane            & list of slices \\
+    mapping                & lanes, map name, timestamp and scene of the clip         & dictionary \\
+    instance\_idx\_2\_labels & past and future trajectories of every annotated agent  & dictionary per agent \\
+    \bottomrule
+    \end{tabularx}
+    \caption{Entries of the dictionary that the dataset returns for one clip of $T$ frames. The lower part is
+    the data for the trajectory predictor. $N_t$ being the number of points and $M_t$ the number of annotated
+    boxes in frame $t$, and $V$ is the number of lane vectors.}
+    \label{table:clip-format}
+\end{table}
+
+The data loader then combines $B$ clips into a batch, which adds the dimension $B$ in front of \texttt{img}
+and turns the other entries into lists over the clips.
+
+\subsection{Per-frame pipeline}
+The per-frame pipeline is defined in the confguration file as a list of transforms (Listing~\ref{lst:pipeline-config}).
+In the \ac{lidar} part it loads the keyframe and its 10 preceding sweeps. Every point has five channels as mentioned
+in \ref{sec:design-lidar}. The sweeps are transformed into the coordinate frame of the keyframe, points within 1\,m of the 
+sensor are removed from them.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Per-frame pipeline and post pipeline of the \ac{smca} model (\texttt{livip3d\_resnet50\_smca\_noguide.py}).}, label={lst:pipeline-config}]
+train_pipeline = [
+    # camera part (Stage 2 only)
+    dict(type='LoadMultiViewImageFromFiles'),
+    dict(type='ResizeMultiViewKeepRatio', scale=(960, 544), keep_ratio=True),
+    # LiDAR part: keyframe and 10 sweeps, (x, y, z, intensity, time lag)
+    dict(type='LoadPointsFromFile', coord_type='LIDAR', load_dim=5,
+         use_dim=[0, 1, 2, 3, 4]),
+    dict(type='LoadPointsFromMultiSweeps', load_dim=5, sweeps_num=10,
+         use_dim=[0, 1, 2, 3, 4], pad_empty_sweeps=True, remove_close=True),
+    # annotations, image normalisation and padding
+    dict(type='LoadAnnotations3D', with_bbox_3d=True, with_label_3d=True),
+    dict(type='InstanceRangeFilter', point_cloud_range=point_cloud_range),
+    dict(type='NormalizeMultiviewImage', **img_norm_cfg),
+    dict(type='PadMultiViewImage', size_divisor=32),
+]
+train_pipeline_post = [
+    dict(type='FormatBundle3DTrack'),
+    dict(type='Collect3D', keys=[
+        'gt_bboxes_3d', 'gt_labels_3d', 'instance_inds', 'img',
+        'points', 'timestamp', 'l2g_r_mat', 'l2g_t',
+        'pred_matrix', 'polyline_spans', 'mapping',
+        'instance_idx_2_labels']),
+]
+\end{lstlisting}
+\end{minipage}
+
+The camera part loads the images of hte six cameras. The new transform \\
+ \texttt{ResizeMultiViewKeepRatio} \ref{lst:resize} is 
+used to reduce the resolution because of the memory reduction and computational efficiency. Because the
+\ac{smca} layer \ref{subsec:design-layer1} projects the reference points into the images, the projection matrices
+are scaled together with the images. The images are then normalised and padded to the final resolution. Finally,
+the annotated boxes are loaded and boxes outside the point cloud range are removed.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Resizing of the camera images together with their projection matrices (\texttt{pipeline.py}, \texttt{\_\_call\_\_} of \texttt{ResizeMultiViewKeepRatio}).}, label={lst:resize}]
 @PIPELINES.register_module()
-class LoadPointsFromStridedSweeps(LoadPointsFromMultiSweeps):
-    def __init__(self, *args, stride=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.stride = stride
-
+class ResizeMultiViewKeepRatio(object):
+    ...
     def __call__(self, results):
-        sweeps = results.get('sweeps', [])
-        if len(sweeps) > self.sweeps_num:
-            stride = self.stride or max(1, len(sweeps) // self.sweeps_num)
-            idx = list(range(0, len(sweeps), stride))[:self.sweeps_num]
-            # top up with the nearest unused sweeps if the stride undershoots
-            if len(idx) < self.sweeps_num:
-                idx += [i for i in range(len(sweeps)) if i not in idx][
-                    :self.sweeps_num - len(idx)]
-            results = dict(results, sweeps=[sweeps[i] for i in sorted(idx)])
-        return super().__call__(results)
+        imgs = results['img']
+        h, w = imgs[0].shape[:2]
+        s = self._pick_scale(h, w)        # min(960/1600, 544/900) = 0.6
+        sx = sy = float(s)
+        new_w, new_h = int(round(w * s)), int(round(h * s))
+        results['img'] = [mmcv.imresize(im, (new_w, new_h)) for im in imgs]
 
-# configuration of the 5-sweep model
-dict(type='LoadPointsFromStridedSweeps',
-     load_dim=5,
-     sweeps_num=5,
-     stride=2,    # sweeps 0, 2, 4, 6, 8, the full 0.5 s window
-     use_dim=[0, 1, 2, 3, 4],
-     pad_empty_sweeps=True),
+        # scale the projection matrices with the images
+        S = np.eye(4, dtype=np.float32)
+        S[0, 0] = sx
+        S[1, 1] = sy
+        results['lidar2img'] = [S @ M for M in results['lidar2img']]
+        ...                               # camera intrinsics and image shapes
+        return results
 \end{lstlisting}
 \end{minipage}
 
 
 \section{Training}
-
-\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[caption={Training step with more than one clip per \acs{gpu}. The backbones run batched, while tracking and prediction run clip by clip (\texttt{vip3d.py}, \texttt{forward\_train}).}, label={lst:per-clip}]
-bs = len(gt_bboxes_3d)              # clips per GPU (samples_per_gpu)
-num_frame = l2g_r_mat[0].size(0)    # frames per clip
-
-# backbones: one batched pass per frame
-frame_feats, frame_img_metas = [], []
-for i in range(num_frame):
-    points_single = [p_[i] for p_ in points] if points is not None else None
-    img_single = (torch.stack([img_[i] for img_ in img], dim=0)
-                  if img is not None else None)
-    img_metas_single = deepcopy(img_metas)
-    if img is not None:
-        for b in range(bs):
-            img_metas_single[b]['lidar2img'] = img_metas[b]['lidar2img'][i]
-    frame_feats.append(self.extract_feat(
-        points_single, img=img_single, img_metas=img_metas_single))
-    frame_img_metas.append(img_metas_single)
-
-# tracking and prediction: one clip at a time
-losses_per_clip = []
-for b in range(bs):
-    losses_per_clip.append(self._forward_train_single(
-        b,
-        [self._slice_batch(feats, b) for feats in frame_feats],
-        [metas[b:b + 1] for metas in frame_img_metas],
-        img=img, img_metas=img_metas,
-        gt_bboxes_3d=gt_bboxes_3d, gt_labels_3d=gt_labels_3d, ...))
-
-# losses are normalised within each clip, the batch takes their mean
-keys = losses_per_clip[0].keys()
-losses = {key: sum(clip[key] for clip in losses_per_clip) / bs
-          for key in keys}
-\end{lstlisting}
-\end{minipage}
-
-\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[caption={Freezing of the \ac{lidar} branch with \texttt{fix\_lidar} (\texttt{vip3d.py}, \texttt{\_\_init\_\_} of \texttt{ViP3D}).}, label={lst:fix-lidar}]
-if fix_lidar and self.use_lidar:
-    for m in [getattr(self, n, None) for n in (
-            'pts_voxel_encoder', 'pts_middle_encoder',
-            'pts_backbone', 'pts_neck')]:
-        if m is not None:
-            for p in m.parameters():
-                p.requires_grad_(False)
-\end{lstlisting}
-\end{minipage}
-
-\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[caption={Stage 2 configuration, initialised from the Stage 1 checkpoint (\texttt{livip3d\_resnet50\_smca\_noguide.py}).}, label={lst:stage2-config}]
-load_from = 'work_dirs/perun/non-augmented/s1_lidar_only_b8/epoch_20.pth'
-
-optimizer = dict(
-    type='AdamW',
-    lr=3.5e-4,   # sqrt-scaled from 5e-4 at batch 16
-    paramwise_cfg=dict(custom_keys={
-        'img_backbone': dict(lr_mult=0.0),   # frozen
-        'img_neck':     dict(lr_mult=0.1),   # pretrained DETR3D FPN
-        'heatmap_head': dict(lr_mult=0.1),   # trained in Stage 1, fine-tuned
-    }),
-    weight_decay=0.01)
-lr_config = dict(policy='CosineAnnealing', warmup='linear', warmup_iters=350,
-                 warmup_ratio=1.0 / 3, min_lr_ratio=1e-3)
-total_epochs = 6
-\end{lstlisting}
-\end{minipage}
-
-\section{\acs{lidar} Branch and Query Initialisation}
 In the original ViP3D code base, the main component of the training pipeline is the class \texttt{ViP3D}
 with its method \texttt{forward\_train}. It receives a clip of $T$ consecutive frames and calls the method
-\texttt{\_forward\_single} for each frame in turn. This method is the main place where the new components
-are inserted. Listing~\ref{lst:forward-single} shows a shortened version of it.
+\texttt{\_forward\_single} for each frame in turn. In this work, the method was extended to process more
+than one clip per \ac{gpu}. The backbones run batched over all
+clips, while tracking and prediction run clip by clip.
+
+For every clip, the method \texttt{\_forward\_train\_single} calls \texttt{\_forward\_single} for each of
+the $T$ frames. This method is the main place where the new components are inserted.
+Listing~\ref{lst:forward-single} shows a shortened version of it.
 
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[caption={Processing of one frame with the calls of the added components and of the fusion decoder (\texttt{vip3d.py}, \texttt{\_forward\_single}).}, label={lst:forward-single}]
@@ -193,7 +249,7 @@ def _forward_single(self, feats, img, img_metas, track_instances, ...):
             self.criterion.losses_dict[
                 f'frame_{frame_idx}_heatmap_loss'] = heatmap_loss
 
-    # 4. fusion decoder, the subject of the next section
+    # 4. fusion decoder
     output_classes, output_coords, \
         query_feats, last_ref_pts = self.pts_bbox_head(
         img_feats, radar_feats, track_instances.query,
@@ -210,16 +266,26 @@ def _forward_single(self, feats, img, img_metas, track_instances, ...):
 \end{minipage}
 
 The method consists of five main parts, and four of them contain components added in this work. The
-first part computes the heatmap from the \ac{bev} map. The \ac{lidar} branch that produces the map is
+first part computes the heatmap from the \ac{bev} features. The \ac{lidar} branch that produces the map is
 described in Section~\ref{sec:imp-lidar} and the heatmap head in Section~\ref{sec:imp-heatmap}. The second
 part fills the empty slots of the tracker, which are not assigned to any object yet, as described in
 Section~\ref{sec:imp-selection}. The third part computes the loss that supervises the heatmap, which is
 also described in Section~\ref{sec:imp-heatmap}. The fourth part is the fusion decoder, the subject of
 Section~\ref{sec:imp-decoder}. The fifth part, the tracking, works as in ViP3D.
 
+
+
+\section{\acs{lidar} Branch and Query Initialisation}
+Starting with the components behind the first three parts of \texttt{\_forward\_single} in
+Listing~\ref{lst:forward-single}, the \ac{lidar} branch is described first. It computes the \ac{bev} map, the heatmap head
+predicts the heatmap from it and is supervised by the heatmap loss, and the selection turns the peaks of
+the heatmap into new queries for the empty slots of the tracker.
+
 \subsection{\acs{lidar} Branch}
 \label{sec:imp-lidar}
-
+As there are multiple kinds of state-of-the-art \ac{lidar} branches available, 
+more than one should be experimented with to assess the performance benefits according 
+to the computational complexity. Second type of branch will be added in future work.
 
 \paragraph{Pillar-based branch}
 
@@ -488,7 +554,7 @@ def forward(self, query, key=None, value=None, query_pos=None,
 \end{minipage}
 
 
-\subsection{\acs{lidar} layer 0}
+\subsection{Layer 0, \acs{lidar} only}
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[caption={Cross-attention of layer 0, a bilinear read of the \ac{bev} map at the reference point (\texttt{attention\_dert3d.py}, \texttt{forward} of \texttt{LiDARBEVDeformCrossAtten}).}, label={lst:lidar-attn}]
 def forward(self, query, key=None, value=None, residual=None,
@@ -508,7 +574,7 @@ def forward(self, query, key=None, value=None, residual=None,
 \end{minipage}
 
 
-\subsection{\acs{smca} layer 1}
+\subsection{Layer 1, \acs{smca}}
 As described in \ref{subsec:design-layer1}, the second stage 
 of the training adds camera fusion layer on top of the lidar layer from previous section.
 The implementation is based on the equations stated in the design section. The following 
@@ -565,7 +631,16 @@ objects visible in the camera is added into the accumulator. When all the camera
 are processed, each accumulator entry is normalized by the count of cameras the query object 
 appeared in and finally projected via one linear layer.
 
+\section{Loss accumulation}
+
 \section{Summary of The Implementation}
+
+In this chapter the implementations of the crucial components of the architecture were described.
+It started with introducing the codebase of ViP3d and the software stack used within. Followed by the 
+data loader for the nuScenes dataset and the per-frame executed pipeline. The training of the model
+is structured in multiple levels because of the multi-frame nature of one clip acting as one data sample. 
+
+
 
 % TODO: \section{Evaluation and Analysis Tools}
 

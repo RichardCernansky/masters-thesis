@@ -67,42 +67,45 @@
 \contentsline {section}{\numberline {5.4}Summary of the design}{41}{section.5.4}%
 \contentsline {chapter}{\numberline {6}Implementation of the Proposed Model}{43}{chapter.6}%
 \contentsline {section}{\numberline {6.1}Code Base and Software Stack}{43}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Data Pipeline}{45}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Training}{46}{section.6.3}%
-\contentsline {section}{\numberline {6.4}\acs {lidar} Branch and Query Initialisation}{47}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}\acs {lidar} Branch}{49}{subsection.6.4.1}%
-\contentsline {paragraph}{Pillar-based branch}{49}{section*.22}%
-\contentsline {subsection}{\numberline {6.4.2}Heatmap Head}{49}{subsection.6.4.2}%
-\contentsline {subsection}{\numberline {6.4.3}Selection and Initialisation}{51}{subsection.6.4.3}%
-\contentsline {section}{\numberline {6.5}Fusion Transformer Decoder}{54}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}\acs {lidar} layer 0}{56}{subsection.6.5.1}%
-\contentsline {subsection}{\numberline {6.5.2}\acs {smca} layer 1}{56}{subsection.6.5.2}%
-\contentsline {section}{\numberline {6.6}Summary of The Implementation}{58}{section.6.6}%
-\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{59}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Setup}{59}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Base configuration}{60}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{61}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{61}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{62}{subsection.7.3.2}%
-\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{63}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{63}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{64}{section.7.6}%
-\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{65}{section.7.7}%
-\contentsline {section}{\numberline {7.8}Latency measurements}{67}{section.7.8}%
-\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{68}{section.7.9}%
-\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{70}{section.7.10}%
-\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{70}{subsection.7.10.1}%
-\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{71}{subsection.7.10.2}%
-\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{72}{subsection.7.10.3}%
-\contentsline {section}{\numberline {7.11}Summary}{72}{section.7.11}%
-\contentsline {chapter}{\numberline {8}Conclusion}{75}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Summary}{75}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Future Work}{75}{section.8.2}%
-\contentsline {chapter}{Resumé}{75}{section.8.2}%
-\contentsline {chapter}{List of Abbreviations}{77}{table.8.1}%
-\contentsline {chapter}{List of Figures}{80}{chapter*.24}%
-\contentsline {chapter}{List of Tables}{81}{chapter*.25}%
-\contentsline {chapter}{References}{85}{chapter*.27}%
+\contentsline {section}{\numberline {6.2}NuScenes Data Pipeline}{44}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Dataset level: assembly of a clip}{44}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Per-frame pipeline}{46}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}Training}{48}{section.6.3}%
+\contentsline {section}{\numberline {6.4}\acs {lidar} Branch and Query Initialisation}{50}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}\acs {lidar} Branch}{50}{subsection.6.4.1}%
+\contentsline {paragraph}{Pillar-based branch}{50}{section*.22}%
+\contentsline {subsection}{\numberline {6.4.2}Heatmap Head}{51}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Selection and Initialisation}{52}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}Fusion Transformer Decoder}{55}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Layer 0, \acs {lidar} only}{57}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Layer 1, \acs {smca}}{57}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}Loss accumulation}{59}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Summary of The Implementation}{59}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{61}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Setup}{61}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Base configuration}{62}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{63}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{63}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{64}{subsection.7.3.2}%
+\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{65}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{65}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{66}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{67}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Latency measurements}{69}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{70}{section.7.9}%
+\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{72}{section.7.10}%
+\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{72}{subsection.7.10.1}%
+\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{73}{subsection.7.10.2}%
+\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{74}{subsection.7.10.3}%
+\contentsline {section}{\numberline {7.11}Summary}{74}{section.7.11}%
+\contentsline {chapter}{\numberline {8}Conclusion}{77}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{77}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Future Work}{77}{section.8.2}%
+\contentsline {chapter}{Resumé}{77}{section.8.2}%
+\contentsline {chapter}{List of Abbreviations}{79}{table.8.1}%
+\contentsline {chapter}{List of Figures}{82}{chapter*.24}%
+\contentsline {chapter}{List of Tables}{83}{chapter*.25}%
+\contentsline {chapter}{References}{87}{chapter*.27}%
 \contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
 \contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%

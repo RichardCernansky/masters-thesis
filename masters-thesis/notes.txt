@@ -1,3 +1,7 @@
+- check transfusion references for proper citation of the layer 0 implementation, and others
+- finish evaluation
+- edit stuff documeted only what was added
+- future edit the lidar branches
 - finish implementation lidar layer 0 and design decide which single/multi point version to document 
 - model name? in the headings and all the places used
 - ai used for grammar checking

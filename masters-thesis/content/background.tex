@@ -226,13 +226,12 @@ their annotations support perception, forecasting, or both.
 \end{itemize}
 
 
-NuScenes is used for every experiment reported in this thesis. A jointly trained perception and prediction
+NuScenes is mainly used for experiments reported in this thesis. A jointly trained perception and prediction
 model needs synchronized raw \ac{lidar} and camera data, 3D boxes, object identities that persist across
 frames so that tracking can be supervised, and future trajectories, all annotated on the same sequences.
-Several of the datasets above hold these annotations apart. NuScenes defines an official prediction benchmark on exactly the
+NuScenes defines an official prediction benchmark on exactly the
 sequences it annotates, and it is the dataset on which the end-to-end models discussed in
-Section~\ref{sec:sota-paradigms} report their results, which makes the numbers obtained here directly
-comparable with them.
+Section~\ref{sec:sota-paradigms} report their results.
 
 TODO: add table with datasets if training on multiple datasets, and also edit metrics if needed
 
