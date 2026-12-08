@@ -554,11 +554,11 @@ def forward(self, query, key=None, value=None, query_pos=None,
 \end{lstlisting}
 \end{minipage}
 
-Before each layer there is self-attention of the queries so they get context from each other.
+Each layer starts with self-attention among the queries, so that they get context from each other.
 Next, the cross attention takes place in each layer, from queries to the given modality features is performed.
 In the following subsections, the specific cross-attention implementations are discussed.
 
-\subsection{Layer 0, \acs{lidar} only}
+\subsection{Layer 0, \acs{lidar} Only}
 At a high level, the cross-attention to the \ac{lidar} spatial features can be described in two steps.
 First, the offsets of the moved points are predicted for each query and head, and the features are
 sampled bilinearly at the reference point and at the $P-1$ moved points. Within each head, the \ac{mlp}
@@ -708,35 +708,33 @@ def match_for_single_frame(self, track_instances, dec_lvl, if_step=False):
 \end{minipage}
 
 
+% TODO: \section{Evaluation and Analysis Tools}
+
 \section{Summary of the Implementation}
 
-In this chapter the implementations of the crucial components of the architecture were described.
-It started with introducing the codebase of ViP3D and the software stack used within. 
-The dataset assembles clips of $T = 3$ consecutive keyframes and adds the trajectories of 
-the agents and the lanes of the HD maps for the trajecotry predictor. The per-frame pipeline
-loads the \ac{lidar} keyframe with sweeps, and the six camera images resized. The training 
-was extended for multiple batches per \ac{gpu} with the backbones running batched while 
-tracking and prediction runs clip by clip. 
+In this chapter, the implementation of the crucial components of the architecture was described. It
+started by introducing the code base of ViP3D and its software stack. The dataset assembles clips of
+$T = 3$ consecutive keyframes and adds the trajectories of the agents and the lanes of the HD maps for
+the trajectory predictor. The per-frame pipeline loads the \ac{lidar} keyframe with its sweeps and, in
+the second stage, the six camera images resized. The
+training was extended to more than one clip per \ac{gpu}, with the backbones running batched while
+tracking and prediction run clip by clip.
 
-In every frame, the pillar-based \ac{lidar} branch comptue the \ac{bev} map, and the heatmap
-head predicts from it a heatmap with one channel per class, which is supervised with auxiliary loss.
-The selection suppresses the cells around the active tracks and keeps the local maxima of the heatmap,
-and the top-$K$ peaks become the reference points and the content of the queries in the empty slots 
-of the tracker. The fusion decoder then refines all queries in two layers. The first layer reads the
-\ac{bev} map at the reference point and, with $P > 1$, at $P-1$ further points moved by learned
-offsets. The second layer attends to the camera features with
-\ac{smca}. Its log-Gaussian bias around the projected reference point focuses each query on the image region of
+In every frame, the pillar-based \ac{lidar} branch computes the \ac{bev} map, and the heatmap head
+predicts from it a heatmap with one channel per class, which is supervised with an auxiliary loss. The
+selection suppresses the cells around the active tracks and keeps the local maxima of the heatmap, and
+the top-$K$ peaks become the reference points and the content of the queries in the empty slots of the
+tracker. The fusion decoder then refines all queries in two layers. The first layer reads the \ac{bev}
+map at the reference point and, with $P > 1$, at $P-1$ further points moved by learned offsets. The
+second layer, which is used only in the second stage, attends to the camera features with \ac{smca}.
+Its log-Gaussian bias around the projected reference point focuses each query on the image region of
 its object.
-
 
 After every decoder layer of every frame, \texttt{ClipMatcher} matches the predictions to the annotated
 objects and computes the classification and box losses. Together with the heatmap loss of each frame and
-the prediction loss of the clip, they are collected in one dictionary, which is reset at the start of
-each clip. In the next chapter, the experiments of various configurations of the model are performed
-to evaluate its overall performance and the contribution of each of its components. 
+the prediction loss of the clip, they are collected in one dictionary. In the next chapter, experiments with various configurations of the model are conducted to
+evaluate its overall performance and the contribution of each of its components.
 
-
-% TODO: \section{Evaluation and Analysis Tools}
 
 
 

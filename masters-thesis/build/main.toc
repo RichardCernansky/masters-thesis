@@ -1,0 +1,121 @@
+\acswitchoff 
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Formulation for Trajectory Prediction}{2}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Data Fusion}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Dynamic Environments}{3}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Interaction Modeling}{3}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Real-World Constraints}{3}{subsection.1.2.4}%
+\contentsline {section}{\numberline {1.3}Thesis Outline}{4}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Trajectory Prediction: Background and State of the Art}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Taxonomy of Trajectory Prediction Methods}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Physics-Based Methods}{5}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Learning-based methods}{6}{subsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.2.1}Classical Machine Learning Methods}{6}{subsubsection.2.1.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.2.2}Reinforcement Learning Methods}{6}{subsubsection.2.1.2.2}%
+\contentsline {subsubsection}{\numberline {2.1.2.3}Deep Learning Methods}{7}{subsubsection.2.1.2.3}%
+\contentsline {section}{\numberline {2.2}Prediction Paradigms}{8}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Modular (Detect-Track-Predict)}{9}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Joint Learning (End-to-End Perception \& Prediction)}{9}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Datasets}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Evaluation Metrics}{11}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Detection Metrics}{11}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Tracking Metrics}{12}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Trajectory Prediction Metrics}{14}{subsection.2.4.3}%
+\contentsline {chapter}{\numberline {3}Related Work}{17}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Query-Based Detection and Tracking}{17}{section.3.1}%
+\contentsline {section}{\numberline {3.2}LiDAR Backbones and Heatmap Query Initialisation}{18}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Attention-Based Camera-LiDAR Fusion}{18}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Trajectory Decoding from Agent Features}{19}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Positioning of This Work}{19}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Summary and Starting Points}{20}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Objectives and Methodology}{21}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Objectives}{21}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Methodology}{22}{section.4.2}%
+\contentsline {chapter}{\numberline {5}Design of the Proposed Model}{23}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Overview}{23}{section.5.1}%
+\contentsline {section}{\numberline {5.2}ViP3D pipeline components}{24}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Agent Queries and Track State}{24}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Camera Feature Extraction}{25}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Prediction Branches for Detection}{25}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Tracking}{27}{subsection.5.2.4}%
+\contentsline {paragraph}{Identity assignment in training}{27}{section*.5}%
+\contentsline {paragraph}{Track birth and death at inference}{27}{section*.6}%
+\contentsline {paragraph}{Memory bank}{28}{section*.7}%
+\contentsline {paragraph}{Query interaction module}{28}{section*.8}%
+\contentsline {paragraph}{Propagation into the next frame}{29}{section*.9}%
+\contentsline {subsection}{\numberline {5.2.5}Trajectory Prediction}{29}{subsection.5.2.5}%
+\contentsline {section}{\numberline {5.3}Proposed Model}{30}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Requirements}{30}{subsection.5.3.1}%
+\contentsline {paragraph}{Functional requirements}{30}{section*.10}%
+\contentsline {paragraph}{Non-functional requirements}{30}{section*.11}%
+\contentsline {subsection}{\numberline {5.3.2}LiDAR Branches}{31}{subsection.5.3.2}%
+\contentsline {paragraph}{Pillar-based branch}{31}{section*.12}%
+\contentsline {subsection}{\numberline {5.3.3}Query Initialisation from the LiDAR Heatmap}{31}{subsection.5.3.3}%
+\contentsline {paragraph}{Class-wise heatmap head}{32}{section*.13}%
+\contentsline {paragraph}{Selecting peaks and building queries}{32}{section*.14}%
+\contentsline {paragraph}{Integration with the tracker}{34}{section*.15}%
+\contentsline {subsection}{\numberline {5.3.4}Fusion Decoder}{35}{subsection.5.3.4}%
+\contentsline {paragraph}{Layer 0, reading the \ac {bev} map}{35}{section*.16}%
+\contentsline {paragraph}{Layer 1, spatially modulated camera attention}{37}{section*.17}%
+\contentsline {paragraph}{Reference refinement}{38}{section*.18}%
+\contentsline {paragraph}{Comparison with the decoder of ViP3D}{38}{section*.19}%
+\contentsline {subsection}{\numberline {5.3.5}Training methodology}{39}{subsection.5.3.5}%
+\contentsline {paragraph}{Loss}{39}{section*.20}%
+\contentsline {paragraph}{Multi-stage training schedule}{39}{section*.21}%
+\contentsline {section}{\numberline {5.4}Summary of the design}{41}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Implementation of the Proposed Model}{43}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Code Base and Software Stack}{43}{section.6.1}%
+\contentsline {section}{\numberline {6.2}NuScenes Data Pipeline}{44}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Dataset Level: Assembly of a Clip}{44}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Per-Frame Pipeline}{46}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}Training}{48}{section.6.3}%
+\contentsline {section}{\numberline {6.4}\acs {lidar} Branch and Query Initialisation}{50}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}\acs {lidar} Branch}{50}{subsection.6.4.1}%
+\contentsline {paragraph}{Pillar-based branch}{50}{section*.22}%
+\contentsline {subsection}{\numberline {6.4.2}Heatmap Head}{50}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Selection and Initialisation}{52}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}Fusion Transformer Decoder}{55}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Layer 0, \acs {lidar} Only}{57}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Layer 1, \acs {smca}}{58}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}Loss Computation and Accumulation}{60}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Summary of the Implementation}{60}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{63}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Setup}{63}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Base configuration}{64}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Experiment 01 -- Preliminary Results on Beast}{65}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Trajectory prediction performance}{65}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Tracking performance}{66}{subsection.7.3.2}%
+\contentsline {section}{\numberline {7.4}Experiment 02 -- Batch-Size Sweep}{67}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{67}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{68}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{69}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Latency measurements}{70}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{71}{section.7.9}%
+\contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{73}{section.7.10}%
+\contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{73}{subsection.7.10.1}%
+\contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{74}{subsection.7.10.2}%
+\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{75}{subsection.7.10.3}%
+\contentsline {section}{\numberline {7.11}Summary}{75}{section.7.11}%
+\contentsline {chapter}{\numberline {8}Conclusion}{77}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{77}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Future Work}{77}{section.8.2}%
+\contentsline {chapter}{Resumé}{77}{section.8.2}%
+\contentsline {chapter}{List of Abbreviations}{79}{table.8.1}%
+\contentsline {chapter}{List of Figures}{82}{chapter*.24}%
+\contentsline {chapter}{List of Tables}{83}{chapter*.25}%
+\contentsline {chapter}{References}{87}{chapter*.27}%
+\contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%
+\contentsline {section}{\numberline {B.2}User Manual / Používateľská príručka}{B-3}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Developer Manual}{B-3}{section.B.3}%
+\contentsline {section}{\numberline {B.4}Configuration of the Experiments}{B-4}{section.B.4}%
+\contentsline {chapter}{\numberline {C}Work Schedule}{B-1}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Work Schedule for BP1/DP1}{B-1}{section.C.1}%
+\contentsline {paragraph}{Self-Evaluation of Work Schedule for BP1/DP1:}{B-1}{section*.28}%
+\contentsline {section}{\numberline {C.2}Work Schedule for BP2/DP2}{B-2}{section.C.2}%
+\contentsline {paragraph}{Self-Evaluation of Work Schedule for BP2/DP2:}{B-2}{section*.29}%
+\contentsline {section}{\numberline {C.3}Work Schedule for DP3}{B-2}{section.C.3}%
+\contentsline {paragraph}{Self-Evaluation of Work Schedule for DP3:}{B-2}{section*.30}%
