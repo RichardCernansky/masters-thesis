@@ -130,7 +130,7 @@
     \definecolor{lstcom}{RGB}{0,128,0}     % comments
     \definecolor{lstnum}{RGB}{9,134,88}    % numbers
     \definecolor{lstbg}{RGB}{248,248,248}  % background
-    \lstset{language=Python, basicstyle=\ttfamily\footnotesize,
+    \lstset{language=Python, basicstyle=\ttfamily\scriptsize,
             keywordstyle=\color{lstkw},
             morekeywords=[2]{torch,nn,F,len,range,list,dict,tuple,super,enumerate,zip,isinstance,int,float,str,any,all,max,min},
             keywordstyle=[2]\color{lstbi},
@@ -146,7 +146,8 @@
                   squeeze,flatten,expand,transpose,clone,nonzero,linspace,meshgrid,arange,
                   new_full,new_tensor,maximum,tanh,norm,item,tolist,keys,get,eq,detach,
                   requires_grad_,parameters,getattr,deepcopy,no_grad,size,append,model,
-                  _update_ref,where,build,sa0,sa1,ca0,ca1,ff0,ff1,n0,n1,reg_branch,dropout},
+                  _update_ref,where,build,sa0,sa1,ca0,ca1,ff0,ff1,n0,n1,reg_branch,dropout,
+                  lidar_in_proj,sum},
             emphstyle={[2]\color{lstfn}},
             commentstyle=\color{lstcom}\itshape, stringstyle=\color{lststr},
             literate=*{0}{{\textcolor{lstnum}{0}}}1 {1}{{\textcolor{lstnum}{1}}}1

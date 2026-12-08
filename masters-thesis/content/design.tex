@@ -148,7 +148,7 @@ computed.
 Every decoder layer has its own set of four prediction branches applied to its output embedding. The
 classification branch is an \ac{mlp} of two hidden layers that outputs $N_{\mathrm{cls}}$ logits, and the
 three regression branches are \acp{mlp} of the same depth that output six geometric offsets, the sine and
-cosine of the heading, and the velocity $(v_x, v_y)$. Together they give the \textbf{box code}
+cosine of the heading, and the velocity $(v_x, v_y)$. Together they give the \emph{box code}
 
 \begin{equation}
 \mathbf{b}_i = \left( c_x,\, c_y,\, \log w,\, \log l,\, c_z,\, \log h,\, \sin\theta,\, \cos\theta,\,
@@ -175,7 +175,7 @@ with the weights $\lambda_{\mathrm{cls}}$ and $\lambda_{\mathrm{box}}$. Which ob
 predict, if any, is decided by the identity assignment of Algorithm~\ref{alg:design-assign}. With
 $\mathcal{S}$ the set of all slots of the frame, the tracks and the empty slots, $\mathcal{A} \subseteq \mathcal{S}$
 the slots that receive a target in this assignment and $\mathcal{P} \subseteq \mathcal{A}$
-those whose target $g_i$ is an annotated object ($\mathcal{P}$ is a subset because of situations where objects annotations are missing such as occlusion), the two terms are
+those whose target $g_i$ is an annotated object ($\mathcal{P}$ is a subset because of situations where objects annotations are missing, such as occlusion), the two terms are
 
 \begin{equation}
     \begin{aligned}
@@ -649,15 +649,15 @@ each followed by a residual connection and layer normalisation, with multi-head 
 The cross-attention of the first layer has the form of multi-head deformable attention
 \cite{Zhu2021DeformableDETR}. Instead of attending to every cell of the \ac{bev} map, each query $i$ reads the
 map at a few sampling points around its reference point $\tilde{\mathbf{r}}_i$. The map is first projected to
-the embedding width and normalised,
+the embedding width,
 
 \begin{equation}
-    \mathbf{V} = \mathrm{GN}\!\left( \mathbf{W}_{\mathrm{in}}\, \mathbf{F} \right),
+    \mathbf{V} = \mathbf{W}_{\mathrm{in}}\, \mathbf{F},
     \label{eq:design-layer0-proj}
 \end{equation}
 
 where $\mathbf{W}_{\mathrm{in}} \in \mathbb{R}^{D \times C}$ projects the \ac{bev} channels to the embedding
-width and $\mathrm{GN}$ denotes group normalisation. The channels of $\mathbf{V}$ and of the query
+width. The channels of $\mathbf{V}$ and of the query
 $\mathbf{q}_i$ are split into $H_{\mathrm{h}}$ heads, and each head $h$ samples its own channels at its own $P$ points.
 The first point stays on the reference point, and the other $P-1$ are moved by offsets predicted from the
 query,

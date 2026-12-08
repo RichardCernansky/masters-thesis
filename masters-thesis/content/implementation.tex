@@ -3,9 +3,9 @@
 %DONE
 The previous chapter described the methods and the design of the proposed model. This chapter lists and
 explains the implementation of the parts that were added or changed. It first introduces the code base and
-its software stack. It then describes the \ac{lidar} branch with the query initialisation, the fusion
-decoder, the data pipeline and the training, followed by a summary of the whole training pipeline. It
-closes with the tools used for the evaluation in Chapter~\ref{chapter:experiments-and-evaluation}.
+its software stack, the data pipeline and the training. It then describes the \ac{lidar} branch with the
+query initialisation, the fusion decoder and the computation and accumulation of the losses, and it closes
+with a summary of the implementation.
 
 The code listings in this chapter are shortened snippets of the source code. Comments are adapted, debugging and visualisation code is left out, long
 lines are wrapped and omitted parts are marked with \texttt{...}. Therefore, the listings only illustrate the key
@@ -20,7 +20,8 @@ in \path{project/tools}.
 The implementation builds on the official code base of ViP3D~\cite{Gu2023ViP3D}. It is written in Python
 with PyTorch and extends MMDetection3D~\cite{MMDetection3D2020}, the 3D perception toolbox of OpenMMLab,
 which in turn builds on MMDetection~\cite{Chen2019MMDetection} and mmcv. 
-Implementation and experiment use the nuScenes dataset~\cite{Caesar2020nuScenes} with its HD map expansion. 
+The implementation and all experiments use the nuScenes dataset~\cite{Caesar2020nuScenes} together with its
+map expansion, which provides the HD maps. 
 The dataset is read with the nuScenes devkit. The exact versions of all libraries are listed in
 Table~\ref{table:experiments_environment}. The new components are added as a plugin of MMDetection3D.
 Every new module, such as the heatmap head or the \ac{smca} layer, is registered with a
@@ -57,10 +58,10 @@ decoder=dict(
 \end{minipage}
 
 \section{NuScenes Data Pipeline}
-The data pipeline has 2 levels. The dataset class decides what one training sample consists of, and the pipeline 
+The data pipeline has two levels. The dataset class decides what one training sample consists of, and the pipeline 
 loads and transforms the data of a single frame. The dataset class calls the pipeline for every frame of a sample.
 
-\subsection{Dataset level: assembly of a clip}
+\subsection{Dataset Level: Assembly of a Clip}
 The class named \texttt{NuScenesTrackDatasetRadar} reads an info file that stores the following
 metadata for every keyframe of nuScenes:
 \begin{itemize}
@@ -136,7 +137,7 @@ returns single frames, which the model processes online one after another.
     \bottomrule
     \end{tabularx}
     \caption{Entries of the dictionary that the dataset returns for one clip of $T$ frames. The lower part is
-    the data for the trajectory predictor. $N_t$ being the number of points and $M_t$ the number of annotated
+    the data for the trajectory predictor. $N_t$ is the number of points and $M_t$ the number of annotated
     boxes in frame $t$, and $V$ is the number of lane vectors.}
     \label{table:clip-format}
 \end{table}
@@ -144,10 +145,10 @@ returns single frames, which the model processes online one after another.
 The data loader then combines $B$ clips into a batch, which adds the dimension $B$ in front of \texttt{img}
 and turns the other entries into lists over the clips.
 
-\subsection{Per-frame pipeline}
-The per-frame pipeline is defined in the confguration file as a list of transforms (Listing~\ref{lst:pipeline-config}).
+\subsection{Per-Frame Pipeline}
+The per-frame pipeline is defined in the configuration file as a list of transforms (Listing~\ref{lst:pipeline-config}).
 In the \ac{lidar} part it loads the keyframe and its 10 preceding sweeps. Every point has five channels as mentioned
-in \ref{sec:design-lidar}. The sweeps are transformed into the coordinate frame of the keyframe, points within 1\,m of the 
+in Section~\ref{sec:design-lidar}. The sweeps are transformed into the coordinate frame of the keyframe, and points within 1\,m of the 
 sensor are removed from them.
 
 \noindent\begin{minipage}{\linewidth}
@@ -178,10 +179,10 @@ train_pipeline_post = [
 \end{lstlisting}
 \end{minipage}
 
-The camera part loads the images of hte six cameras. The new transform \\
- \texttt{ResizeMultiViewKeepRatio} \ref{lst:resize} is 
-used to reduce the resolution because of the memory reduction and computational efficiency. Because the
-\ac{smca} layer \ref{subsec:design-layer1} projects the reference points into the images, the projection matrices
+The camera part loads the images of the six cameras. The new transform \\
+ \texttt{ResizeMultiViewKeepRatio} (Listing~\ref{lst:resize}) is 
+used to reduce the resolution to save memory and computation. Because the
+\ac{smca} layer (Section~\ref{subsec:design-layer1}) projects the reference points into the images, the projection matrices
 are scaled together with the images. The images are then normalised and padded to the final resolution. Finally,
 the annotated boxes are loaded and boxes outside the point cloud range are removed.
 
@@ -277,7 +278,7 @@ Section~\ref{sec:imp-decoder}. The fifth part, the tracking, works as in ViP3D.
 
 \section{\acs{lidar} Branch and Query Initialisation}
 Starting with the components behind the first three parts of \texttt{\_forward\_single} in
-Listing~\ref{lst:forward-single}, the \ac{lidar} branch is described first. It computes the \ac{bev} map, the heatmap head
+Listing~\ref{lst:forward-single}, the \ac{lidar} branch is described first. It computes the \ac{bev} map. The heatmap head
 predicts the heatmap from it and is supervised by the heatmap loss, and the selection turns the peaks of
 the heatmap into new queries for the empty slots of the tracker.
 
@@ -502,7 +503,7 @@ def _fill_empty_slots(self, track_instances, heatmap, feat_for_queries,
 Once the queries are filled into the data structures with their positions 
 and features they can be further manipulated with. The transformer takes in 
 the object queries and executes the specified layers. The standard transformer architecture follows 
-from \cite{Bai2022TransFusion}. The following listing~\ref{lst:decoder-forward} 
+from \cite{Bai2022TransFusion}. The following Listing~\ref{lst:decoder-forward} 
 shows its \texttt{forward} method that demonstrates how the queries are 
 processed, reference points updated via the layers stacked on top of each other. 
 
@@ -553,29 +554,69 @@ def forward(self, query, key=None, value=None, query_pos=None,
 \end{lstlisting}
 \end{minipage}
 
+Before each layer there is self-attention of the queries so they get context from each other.
+Next, the cross attention takes place in each layer, from queries to the given modality features is performed.
+In the following subsections, the specific cross-attention implementations are discussed.
 
 \subsection{Layer 0, \acs{lidar} only}
-\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[caption={Cross-attention of layer 0, a bilinear read of the \ac{bev} map at the reference point (\texttt{attention\_dert3d.py}, \texttt{forward} of \texttt{LiDARBEVDeformCrossAtten}).}, label={lst:lidar-attn}]
-def forward(self, query, key=None, value=None, residual=None,
-            query_pos=None, bev_feat=None, reference_points=None, **kwargs):
-    inp_residual = query
-    # reference point as grid_sample coordinate in [-1, 1], [B, num_q, 1, 2]
-    ref_xy = reference_points[..., :2].clamp(0.0, 1.0)
-    grid = (ref_xy * 2 - 1).unsqueeze(2)
+At a high level, the cross-attention to the \ac{lidar} spatial features can be described in two steps.
+First, the offsets of the moved points are predicted for each query and head, and the features are
+sampled bilinearly at the reference point and at the $P-1$ moved points. Within each head, the \ac{mlp}
+then scores each moved point from its sampled feature, the query head and its offset. A softmax over
+those $P-1$ scores gives weights that sum to 1, and the weighted sum of the sampled features is the
+context feature. The centre point is left out of this step.
 
-    # bilinear read of the BEV map at the reference point
-    sampled = F.grid_sample(bev_feat.float(), grid.float(), mode='bilinear',
-                            align_corners=False, padding_mode='zeros')
-    sampled = sampled.squeeze(-1).permute(0, 2, 1)       # [B, num_q, C_bev]
-    out = self.output_proj(self.bev_proj(sampled))       # [B, num_q, D]
+Second, the context feature is concatenated with the centre feature, and a second \ac{mlp} returns two
+logits per query. After a learned bias is added to the centre logit, a softmax turns them into the
+mixing weights of the two features. The fused result is then projected and added to the input query
+as a residual.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Cross-attention of layer 0 with $P > 1$ sampling points, the reference point and $P-1$ points moved by learned offsets (\texttt{attention\_dert3d.py}, \texttt{forward} of \texttt{LiDARBEVOffsetCrossAtten}).}, label={lst:lidar-offset-attn}]
+def forward(self, query, query_pos, bev_feat, reference_points, **kwargs):
+    inp_residual = query
+    bev_embed = self.lidar_in_proj(bev_feat)        # 1x1 conv, [B, E, H, W]
+    ...  # add query_pos, split the query and the map into Hh heads
+
+    # the reference point (center_point) and P-1 points moved from it by
+    # offsets from the query, at most offset_scale cells along each axis
+    offsets = self.lidar_offsets(query).view(B, Q, Hh, P - 1, 2).tanh()
+
+    # translate offsets
+    offsets_grid = self.offset_scale * offsets * cell_to_grid
+    full_grid = torch.cat([center_point, center_point + offsets_grid], dim=3)
+
+    # every head reads its own channels at its own P points (bilinear)
+    sampled = F.grid_sample(bev_embed_heads, grid_for_sample, ...)
+    ...                                             # [B, Q, Hh, P, D]
+    center_flat = sampled[:, :, :, 0].flatten(2)    # [B, Q, E]
+    offset_feat = sampled[:, :, :, 1:]              # [B, Q, Hh, P-1, D]
+
+    # MLP scores of the moving points, softmax and weighted sum
+    offset_logits = self.lidar_attn_weights(torch.cat(
+        [offset_feat, q_expanded, offsets_grid],    # [B, Q, Hh, P-1, 2D+2]
+        dim=-1)).squeeze(-1)                        # [B, Q, Hh, P-1]
+    offset_w = F.softmax(offset_logits / self.offset_attn_temperature,
+                         dim=-1).unsqueeze(-1)      # [B, Q, Hh, P-1, 1]
+    offset_ctx = (offset_feat * offset_w).sum(3)    # [B, Q, Hh, D]
+    ctx_flat = offset_ctx.flatten(2)                # [B, Q, E]
+
+    # gate between the centre and the context, biased towards the centre
+    center_ctx_logits = self.lidar_center_ctx_gate(
+        torch.cat([center_flat, ctx_flat], -1))     # [B, Q, 2]
+    ...                     # add center_logit_bias to the centre logit
+    center_ctx_w = F.softmax(                       # [B, Q, 2]
+        center_ctx_logits / self.offset_attn_temperature, dim=-1)
+    fused = (center_ctx_w[..., :1] * center_flat
+             + center_ctx_w[..., 1:] * ctx_flat)    # [B, Q, E]
+
+    out = self.lidar_out_proj(fused)
     return self.dropout(out.permute(1, 0, 2)) + inp_residual
 \end{lstlisting}
 \end{minipage}
 
-
 \subsection{Layer 1, \acs{smca}}
-As described in \ref{subsec:design-layer1}, the second stage 
+As described in Section~\ref{subsec:design-layer1}, the second stage 
 of the training adds camera fusion layer on top of the lidar layer from previous section.
 The implementation is based on the equations stated in the design section. The following 
 code snippet highlights the most important steps of the layer, which accumulates 
@@ -622,24 +663,77 @@ def forward(self, query, key=None, value=None, residual=None,
 \end{lstlisting}
 \end{minipage}
 
-First, the gaussian mask is built using the precomputed sigma. Then the 
+First, the Gaussian mask is built using the precomputed sigma. Then the 
 code loops over all camera images. For one image, attention map between the 
 objects' queries and the image's features is computed and biased
 with additive log-Gaussian. Then standard matrix multiplication between
-the map and the values = image features is applied and only the context vector's of 
-objects visible in the camera is added into the accumulator. When all the camera images 
-are processed, each accumulator entry is normalized by the count of cameras the query object 
+the map and the values = image features is applied and only the context vectors of
+objects visible in the camera are added into the accumulator. When all the camera images 
+are processed, each accumulator entry is normalised by the count of cameras the query object 
 appeared in and finally projected via one linear layer.
 
-\section{Loss accumulation}
+\section{Loss Computation and Accumulation}
+The losses are collected at two levels except the batching: per frame, per clip.
+After every decoder layer, \texttt{match\_for\_single\_frame} (Listing~\ref{lst:match-loss}) of the criterion class \texttt{ClipMatcher}
+assigns the predictions of the query slots to the annotated objects of the frame. Slots that already track
+an object keep it, and the empty slots are matched to the not-tracked objects with the Hungarian assignment.
+The criterion then computes the classification loss and the box loss of the layer as described in Eqs.~\eqref{eq:design-detloss} and~\eqref{eq:design-detterms} 
+and stores them in the dictionary \texttt{losses\_dict} under a key with the frame and the layer, such as
+\texttt{frame\_1\_loss\_cls\_0}.
 
-\section{Summary of The Implementation}
+The criterion is reset at the start of each clip. After the last frame, the trajectory predictor computes 
+its loss for the agents that are matched to an annotated track as described in Eq.~\eqref{eq:design-predloss}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Losses of one frame and one decoder layer (\texttt{loss.py}, \texttt{match\_for\_single\_frame} of \texttt{ClipMatcher}).}, label={lst:match-loss}]
+def match_for_single_frame(self, track_instances, dec_lvl, if_step=False):
+    gt_instances_i = self.gt_instances[self._current_frame_idx]
+    ...     # 1. tracked slots keep their object
+    ...     # 2. empty slots get untracked objects via Hungarian assigner
+    # losses of this frame and decoder layer
+
+    # 3. go over all the losses ['labels', 'boxes'] 
+    for loss in self.losses:                 
+        # 4. dispatch loss computation to MMDetection built loss modules
+        new_track_loss = self.get_loss(
+            loss, outputs=outputs_i, gt_instances=[gt_instances_i],
+            indices=[(matched_indices[:, 0], matched_indices[:, 1])])
+        self.losses_dict.update(
+            {'frame_{}_{}_{}'.format(self._current_frame_idx, key, dec_lvl):
+             value for key, value in new_track_loss.items()})
+    if if_step:                         # after the last decoder layer
+        self._step()                    # next frame of the clip
+    return track_instances
+\end{lstlisting}
+\end{minipage}
+
+
+\section{Summary of the Implementation}
 
 In this chapter the implementations of the crucial components of the architecture were described.
-It started with introducing the codebase of ViP3d and the software stack used within. Followed by the 
-data loader for the nuScenes dataset and the per-frame executed pipeline. The training of the model
-is structured in multiple levels because of the multi-frame nature of one clip acting as one data sample. 
+It started with introducing the codebase of ViP3D and the software stack used within. 
+The dataset assembles clips of $T = 3$ consecutive keyframes and adds the trajectories of 
+the agents and the lanes of the HD maps for the trajecotry predictor. The per-frame pipeline
+loads the \ac{lidar} keyframe with sweeps, and the six camera images resized. The training 
+was extended for multiple batches per \ac{gpu} with the backbones running batched while 
+tracking and prediction runs clip by clip. 
 
+In every frame, the pillar-based \ac{lidar} branch comptue the \ac{bev} map, and the heatmap
+head predicts from it a heatmap with one channel per class, which is supervised with auxiliary loss.
+The selection suppresses the cells around the active tracks and keeps the local maxima of the heatmap,
+and the top-$K$ peaks become the reference points and the content of the queries in the empty slots 
+of the tracker. The fusion decoder then refines all queries in two layers. The first layer reads the
+\ac{bev} map at the reference point and, with $P > 1$, at $P-1$ further points moved by learned
+offsets. The second layer attends to the camera features with
+\ac{smca}. Its log-Gaussian bias around the projected reference point focuses each query on the image region of
+its object.
+
+
+After every decoder layer of every frame, \texttt{ClipMatcher} matches the predictions to the annotated
+objects and computes the classification and box losses. Together with the heatmap loss of each frame and
+the prediction loss of the clip, they are collected in one dictionary, which is reset at the start of
+each clip. In the next chapter, the experiments of various configurations of the model are performed
+to evaluate its overall performance and the contribution of each of its components. 
 
 
 % TODO: \section{Evaluation and Analysis Tools}
