@@ -91,21 +91,21 @@
 \contentsline {section}{\numberline {7.5}Experiment 03 -- Number of LiDAR Sweeps}{67}{section.7.5}%
 \contentsline {section}{\numberline {7.6}Experiment 04 -- Number of LiDAR Sampling Points}{68}{section.7.6}%
 \contentsline {section}{\numberline {7.7}Experiment 05 -- Number of layers}{69}{section.7.7}%
-\contentsline {section}{\numberline {7.8}Latency measurements}{70}{section.7.8}%
-\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{71}{section.7.9}%
+\contentsline {section}{\numberline {7.8}Latency measurements}{71}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Comparison between the experiments and other existing methods}{72}{section.7.9}%
 \contentsline {section}{\numberline {7.10}Qualitative analysis and Interpretability}{73}{section.7.10}%
 \contentsline {subsection}{\numberline {7.10.1}\ac {lidar} \ac {bev} Heatmap}{73}{subsection.7.10.1}%
 \contentsline {subsection}{\numberline {7.10.2}\ac {smca} attention maps}{74}{subsection.7.10.2}%
-\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performace}{75}{subsection.7.10.3}%
-\contentsline {section}{\numberline {7.11}Summary}{75}{section.7.11}%
-\contentsline {chapter}{\numberline {8}Conclusion}{77}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Summary}{77}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Future Work}{77}{section.8.2}%
-\contentsline {chapter}{Resumé}{77}{section.8.2}%
-\contentsline {chapter}{List of Abbreviations}{79}{table.8.1}%
-\contentsline {chapter}{List of Figures}{82}{chapter*.24}%
-\contentsline {chapter}{List of Tables}{83}{chapter*.25}%
-\contentsline {chapter}{References}{87}{chapter*.27}%
+\contentsline {subsection}{\numberline {7.10.3}Qualitative analysis of the model performance}{75}{subsection.7.10.3}%
+\contentsline {section}{\numberline {7.11}Summary}{77}{section.7.11}%
+\contentsline {chapter}{\numberline {8}Conclusion}{79}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{79}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Future Work}{79}{section.8.2}%
+\contentsline {chapter}{Resumé}{79}{section.8.2}%
+\contentsline {chapter}{List of Abbreviations}{81}{table.8.1}%
+\contentsline {chapter}{List of Figures}{84}{chapter*.24}%
+\contentsline {chapter}{List of Tables}{85}{chapter*.25}%
+\contentsline {chapter}{References}{89}{chapter*.27}%
 \contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
 \contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%

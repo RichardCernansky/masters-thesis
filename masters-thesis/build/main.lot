@@ -13,21 +13,21 @@
 \contentsline {table}{\numberline {7.1}{\ignorespaces Hardware and software used for training and evaluation.}}{64}{table.7.1}%
 \contentsline {table}{\numberline {7.2}{\ignorespaces Main values of the base configuration. The complete configuration is listed in Appendix~\ref {sec:configuration}.}}{65}{table.7.2}%
 \contentsline {table}{\numberline {7.3}{\ignorespaces Preliminary results of prediction metrics on Beast workstation. The values in \textbf {bold} show the best trajectory prediction metrics.}}{66}{table.7.3}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Preliminary results on Beast: tracking metrics of the four trained models.}}{66}{table.7.4}%
-\contentsline {table}{\numberline {7.5}{\ignorespaces Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf {bold} show the best trajectory prediction metric result across the models.}}{67}{table.7.5}%
-\contentsline {table}{\numberline {7.6}{\ignorespaces Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8).}}{68}{table.7.6}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Preliminary results on Beast: tracking metrics of the four trained models. The values in \textbf {bold} show the best results.}}{66}{table.7.4}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Batch-size sweep of the LiDAR stage (Stage 1, PointPillars backbone, 300 queries). The values in \textbf {bold} show the best results across the models, and the selected batch size is also in bold.}}{67}{table.7.5}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8). The values in \textbf {bold} show the best results.}}{68}{table.7.6}%
 \contentsline {table}{\numberline {7.7}{\ignorespaces Tracking and prediction metrics for the BEV sample and 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show the best results.}}{68}{table.7.7}%
-\contentsline {table}{\numberline {7.8}{\ignorespaces Detection metrics over the 7 trained classes for the BEV sample and 1, 3 and 5 LiDAR sampling points.}}{68}{table.7.8}%
+\contentsline {table}{\numberline {7.8}{\ignorespaces Detection metrics over the 7 trained classes for the BEV sample and 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show the best results.}}{69}{table.7.8}%
 \contentsline {table}{\numberline {7.9}{\ignorespaces Composition of EPA from hits and unmatched output tracks for the BEV sample and 1, 3 and 5 LiDAR sampling points. The values in \textbf {bold} show the best results.}}{69}{table.7.9}%
-\contentsline {table}{\numberline {7.10}{\ignorespaces Camera ablation study experiments. The values in \textbf {bold} are the best results.}}{69}{table.7.10}%
-\contentsline {table}{\numberline {7.11}{\ignorespaces Detection metrics of the camera ablation study.}}{69}{table.7.11}%
+\contentsline {table}{\numberline {7.10}{\ignorespaces Camera ablation study experiments. The values in \textbf {bold} are the best results.}}{70}{table.7.10}%
+\contentsline {table}{\numberline {7.11}{\ignorespaces Detection metrics of the camera ablation study. The values in \textbf {bold} show the best results.}}{70}{table.7.11}%
 \contentsline {table}{\numberline {7.12}{\ignorespaces Per-class AP by distance from the ego vehicle for the camera ablation study. The values in \textbf {bold} show the classes and buckets which improved more than others.}}{70}{table.7.12}%
-\contentsline {table}{\numberline {7.13}{\ignorespaces Parameters used at inference.}}{70}{table.7.13}%
-\contentsline {table}{\numberline {7.14}{\ignorespaces Per-frame latency over 1000 timed passes.}}{71}{table.7.14}%
-\contentsline {table}{\numberline {7.16}{\ignorespaces Per-class comparison of \textbf {AP}, with the existing methods under the original input setting. The best result is shown in \textbf {bold}.}}{72}{table.7.16}%
+\contentsline {table}{\numberline {7.13}{\ignorespaces Parameters used at inference. The values in \textbf {bold} show the best results.}}{71}{table.7.13}%
+\contentsline {table}{\numberline {7.14}{\ignorespaces Per-frame latency over 1000 timed passes. The values in \textbf {bold} show the best results.}}{71}{table.7.14}%
 \contentsline {table}{\numberline {7.15}{\ignorespaces Comparison with the existing query-based trajectory prediction methods. The values in \textbf {bold} are the best results. The results \underline {underlined} are the second best results.}}{72}{table.7.15}%
+\contentsline {table}{\numberline {7.16}{\ignorespaces Per-class comparison of \textbf {AP}, with the existing methods under the original input setting. The best result is shown in \textbf {bold}.}}{73}{table.7.16}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {8.1}{\ignorespaces Resumé}}{79}{table.8.1}%
+\contentsline {table}{\numberline {8.1}{\ignorespaces Resumé}}{81}{table.8.1}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {B.1}{\ignorespaces Base configuration of the model. A value varied by an experiment is given for the base run.}}{B-5}{table.B.1}%

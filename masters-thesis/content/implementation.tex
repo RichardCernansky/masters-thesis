@@ -663,7 +663,7 @@ def forward(self, query, key=None, value=None, residual=None,
 \end{lstlisting}
 \end{minipage}
 
-First, the Gaussian mask is built using the precomputed sigma. Then the 
+First, the Gaussian mask is built using the dynamically computed sigma. Then the 
 code loops over all camera images. For one image, attention map between the 
 objects' queries and the image's features is computed and biased
 with additive log-Gaussian. Then standard matrix multiplication between
