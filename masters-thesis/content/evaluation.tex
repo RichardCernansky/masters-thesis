@@ -137,7 +137,7 @@ trained with more accurate gradients, i.e.\ a larger batch size.
     S2 (+ img-guided)  & 10 & 1.07 & 1.99 & \textbf{0.199} & 0.223 & 0.263 & 0.042 & 0.000 & 0.000 & 0.000 & 0.000 & 0.181 \\
     S2 (img-guided + SMCA) & 15 & \textbf{1.04} & \textbf{1.89} & 0.208 & \textbf{0.248} & \textbf{0.303} & 0.076 & 0.000 & 0.000 & 0.000 & 0.000 & 0.219 \\
     \midrule
-    \textbf{ViP3D (published)}  & 24 & 1.47  & 2.21  & 0.237 & 0.245 & 0.277 & \textbf{0.104} & \textbf{0.079} & 0.000 & 0.135 & 0.083 & \textbf{0.220} \\
+    \textbf{ViP3D (published, full res.)}  & 24 & 1.47  & 2.21  & 0.237 & 0.245 & 0.277 & \textbf{0.104} & \textbf{0.079} & 0.000 & 0.135 & 0.083 & \textbf{0.220} \\
     \bottomrule
     \end{tabular}}
     \caption{Preliminary results of prediction metrics on Beast workstation. The values in \textbf{bold} show the best trajectory prediction metrics.}
@@ -243,14 +243,14 @@ One run used all 10 sweeps of the last 0.5\,s, the other every second sweep (5 s
     \centering
 
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{ccc|ccccc|cccc}
+    \begin{tabular}{ccc|ccccc|cccc|c}
     \toprule
-    & & & \multicolumn{5}{c|}{\textbf{Tracking}} & \multicolumn{4}{c}{\textbf{Prediction}} \\
+    & & & \multicolumn{5}{c|}{\textbf{Tracking}} & \multicolumn{4}{c|}{\textbf{Prediction}} & \\
     \textbf{Sweeps} & \textbf{Selection} & \textbf{Ep.} & \textbf{AMOTA} $\uparrow$ & \textbf{AMOTP} $\downarrow$ & \textbf{Rec.} $\uparrow$ & \textbf{MOTA} $\uparrow$ & \textbf{IDS} $\downarrow$
-                             & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$ \\
+                             & \textbf{mADE} $\downarrow$ & \textbf{mFDE} $\downarrow$ & \textbf{MR} $\downarrow$ & \textbf{EPA} $\uparrow$ & \textbf{Latency (ms)} $\downarrow$ \\
     \midrule
-    10 & all            & 14 & \textbf{0.132} & \textbf{1.719} & \textbf{0.168} & \textbf{0.128} & 455 & \textbf{0.96} & \textbf{1.78} & \textbf{0.183} & \textbf{0.293} \\  % s1_lidar_only_b8
-    5  & every second   & 13 & 0.120 & 1.740 & 0.167 & 0.121 & \textbf{329} & 1.00 & 1.95 & 0.204 & 0.263 \\  % s1_lidar_only_b8_nsweep5_strided
+    10 & all            & 14 & \textbf{0.132} & \textbf{1.719} & \textbf{0.168} & \textbf{0.128} & 455 & \textbf{0.96} & \textbf{1.78} & \textbf{0.183} & \textbf{0.293} & 29.5 \\  % s1_lidar_only_b8
+    5  & every second   & 13 & 0.120 & 1.740 & 0.167 & 0.121 & \textbf{329} & 1.00 & 1.95 & 0.204 & 0.263 & \textbf{28.8} \\  % s1_lidar_only_b8_nsweep5_strided
     \bottomrule
     \end{tabular}}
     \caption{Number of LiDAR sweeps aggregated per keyframe (S1, PointPillars, batch 8). The values in
@@ -271,7 +271,8 @@ performance is directly caused by providing the model with less data.
 % (Table~\ref{table:exp03-points}), detection (Table~\ref{table:exp03-points-det}).
 As described in Section~\ref{sec:design-decoder} the number of points, predicted as offsets from the centre, which are used to 
 sample from the \ac{lidar} features can be varied. 
-We have evaluated 3 models, trained separately with 1, 3 and 5 point offsets. The results 
+We have evaluated 3 models, trained separately with 1, 3 and 5 sampling points, that is the centre and
+0, 2 and 4 points moved by the predicted offsets. The results 
 are compared with the simple bilinear interpolation sampling from the BEV features.  
 
 \begin{table}[H]
@@ -327,7 +328,7 @@ to the queries.
 \end{table}
 
 This ability mirrors itself in the \ac{epa} score as it directly punishes the
-hallucinating behavior. 
+hallucinating behaviour. 
 Table~\ref{table:exp04-points-epa} compares the models by the composition
 of their \ac{epa} scores. The unmatched objects are the ones which were hallucinated
 by the model during the trajectory prediction. 
@@ -388,7 +389,7 @@ that may not be captured in the point cloud and, as a result, improves the model
 \end{table}
 
 First, adding the camera images improved all the tracking and trajectory prediction metrics. Most notably,
-\ac{epa} rose by 0.025, from 0.293 to 0.318, while mADE and mFDE dropped by 7.7\% and 10.5\% so the benefit 
+\ac{epa} rose by 0.025, from 0.293 to 0.318, while mADE and mFDE dropped by 8.3\% and 10.7\% so the benefit 
 showed mainly as more precise trajectories.
 
 \begin{table}[H]
@@ -411,7 +412,7 @@ showed mainly as more precise trajectories.
 
 As Table~\ref{table:exp05-detection} shows, the better trajectories go together with better detection.
 Pedestrians recorded the largest boost of 0.057 \ac{ap} points which corresponds 
-with the literature claiming that smaller objects benefit from adding camera to the \ac{lidar} modality. 
+with the literature claiming that smaller objects benefit from adding camera to the \ac{lidar} modality~\cite{Wang2023MultiModalSurvey,Bai2022TransFusion}. 
 
 
 \begin{table}[H]
@@ -451,6 +452,7 @@ state, and the next 1000 passes are timed individually, each bracketed by
 published results obtained the same way \cite{Halinkovic2026LiViP3DPP}.
 
 
+
 \begin{table}[H]
 \centering
 \caption{Parameters used at inference. The values in \textbf{bold} show the best results.}
@@ -461,10 +463,11 @@ Model & Queries & Params (M) & Trainable (M) \\
 \midrule
 ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 300 & 39.46 & 39.18 \\
 \midrule
-Stage 1, LiDAR, 5 sweeps  & 300 & \textbf{7.24} & \textbf{7.24} \\
-Stage 1, LiDAR, 10 sweeps & 300 & \textbf{7.24} & \textbf{7.24} \\
+Stage 1, LiDAR, bilinear sample & 300 & \textbf{7.24} & \textbf{7.24} \\
+Stage 1, LiDAR, 3 offset points & 300 & 7.38 & 7.38 \\
 \midrule
-Stage 2, $+$ SMCA camera & 300 & 39.70 & 11.40 \\
+Stage 2, $+$ SMCA camera                  & 300 & 39.70 & 11.40 \\
+Stage 2, $+$ SMCA camera, 3 offset points & 300 & 39.84 & 11.54 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -476,32 +479,35 @@ as well as the \ac{lidar}.
 \centering
 \caption{Per-frame latency over 1000 timed passes. The values in \textbf{bold} show the best results.}
 \label{tab:latency}
-\begin{tabular}{lcccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
 \toprule
-Model & Latency (ms) & Min (ms) & Max (ms) & $\sigma$ (ms) \\
+Model & Latency (ms) & Min (ms) & Max (ms) & $\sigma$ (ms) & FPS \\
 \midrule
-ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 63.58 & 62.97 & \textbf{64.66} & \textbf{0.23} \\
+ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 63.8 & 63.5 & 64.7 & \textbf{0.15} & 15.67 \\
 \midrule
-Stage 1, LiDAR, 5 sweeps  & \textbf{58.73} & \textbf{57.54} & 65.61 & 0.43 \\
-Stage 1, LiDAR, 10 sweeps & 90.49 & 89.86 & 98.78 & 0.42 \\
+Stage 1, LiDAR, bilinear sample & 29.5 & \textbf{28.8} & \textbf{30.0} & 0.29 & 33.88 \\
+Stage 1, LiDAR, 3 offset points & \textbf{29.2} & \textbf{28.8} & 75.0 & 3.24 & \textbf{34.20} \\
 \midrule
-Stage 2, $+$ SMCA camera & 133.50 & 132.85 & 139.03 & 0.38 \\
+Stage 2, $+$ SMCA camera                  & 72.3 & -- & -- & -- & 13.83 \\
+Stage 2, $+$ SMCA camera, 3 offset points & 72.0 & 70.8 & 74.2 & 0.47 & 13.89 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Measuring the latency of our models against ViP3D has shown that with the full inputs
-our models are computationally more expensive for two reasons. First, the running time
-of the LiDAR branch depends on how many points it receives: the 5-sweep and the 10-sweep
-models use the same network, yet the 10-sweep model, which receives approximately twice as many
-points, is 31.8\,ms slower (Table~\ref{tab:latency}). Second, the Stage~2 model keeps the complete
-LiDAR branch and adds the camera branch on top of it: the same ResNet-50 and FPN backbone
-that forms the feature extractor of ViP3D, and the SMCA attention that projects every
+Measuring the latency of our models against ViP3D has shown that the \ac{lidar} models are
+considerably faster. The Stage~1 model needs 29.5\,ms per frame, which is 34.3\,ms less than ViP3D
+and less than half of its latency (Table~\ref{tab:latency}). Neither the sampling points of layer~0
+nor the number of aggregated sweeps changes this noticeably, since the model with 3 offset points
+runs in 29.2\,ms and doubling the number of sweeps from 5 to 10 adds only 0.7\,ms
+(Table~\ref{table:exp04-sweeps}). The Stage~2 model, on the other hand, keeps the complete
+\ac{lidar} branch and adds the camera branch on top of it: the same ResNet-50 and FPN backbone
+that forms the feature extractor of ViP3D, and the \ac{smca} attention that projects every
 query into the six camera views. The two branches are computed in sequence, so their
-costs add up: 43.0\,ms more than the 10-sweep LiDAR model, 133.50\,ms in total,
-$2.1\times$ the latency of ViP3D. With 5 sweeps, however, the LiDAR model is
-4.85\,ms faster than ViP3D, so the LiDAR network itself is not heavier than the camera
-backbone it replaces.
+costs add up: 42.8\,ms more than the Stage~1 model and 72.3\,ms in total, which is 8.5\,ms
+more than ViP3D ($1.13\times$ its latency). The \ac{lidar} network itself is therefore much
+lighter than the camera backbone it replaces, and the camera branch accounts for most of the
+latency of the Stage~2 model.
 
 % --- Planned sections (uncomment when the results are written up) ------------------------------
 % \section{Experiment 06 -- VoxelNeXt Backbone and Detection Pre-training}
@@ -546,7 +552,7 @@ that use the camera are reported at a reduced image resolution close to ours, as
 \end{table}
 
 Most importantly, for the agents they detect, our models predict the most accurate trajectories among all the methods listed in Table~\ref{table:comparison}. 
-However, given that our best \ac{epa} score is by 0.159 points lower than the best of all methods, the displacement metrics
+However, given that our best \ac{epa} score is 0.159 lower than the best of all methods, the displacement metrics
 could get worse by introducing more lower quality hits for \ac{epa} increase in the future.
 
 \begin{table}
@@ -581,25 +587,28 @@ the less represented classes of the dataset, especially when these objects are c
 influences all the downstream tasks, because the \ac{lidar} features are the input of the heatmap head, from whose peaks
 the reference points of the new queries are selected. An object that does not produce a peak in the heatmap 
 receives no query, so it can neither be tracked nor have its trajectory predicted and therefore the decoder,
-the tracker and the predictor \emph{receive no gradient update}.
+the tracker and the predictor \emph{receive no gradient from that object}.
+
+Compared to the best model, Li-ViP3D++, our models still have some room for improvement 
+in their \ac{fp} ratios, lowering hallucinations and therefore improving \ac{epa}.
 
 \section{Qualitative analysis and Interpretability}
 As the quantitative metrics may not be sufficient for comprehensively evaluating the model
 trajectory prediction abilities, some qualitative analysis is required for assessing 
-model's decisions in relation to the environment it is located in. First, we show two intermediate 
+the model's decisions in relation to the environment it is located in. First, we show two intermediate 
 outputs of the model, the \ac{lidar} \ac{bev} heatmap and the attention of the \ac{smca} layer.
 Second, the final tracks and predicted trajectories of the Stage~1 and Stage~2 models are 
 shown on two validation frames.
 
 \subsection{\ac{lidar} \ac{bev} Heatmap}
-Figure~\ref{fig:heatmap-example1} compares teh \ac{gt} heatmap of one frame with the heatmap 
+Figure~\ref{fig:heatmap-example1} compares the \ac{gt} heatmap of one frame with the heatmap 
 predicted by the heatmap head. The \ac{gt} contains one Gaussian per object, whose size
 follows from Section~\ref{subsec:design-heatmap}. The predicted heatmap places 
-a sharp peak on almost every car and on both truck and buses. These peaks are narower than the 
+a sharp peak on almost every car and on both the truck and the buses. These peaks are narrower than the 
 \ac{gt} Gaussians, which agrees with the selection mechanism described in Section~\ref{subsec:design-select},
-because every object produces one clear local maximum. The predestrians produce weaker peaks,
+because every object produces one clear local maximum. The pedestrians produce weaker peaks,
 but still at the right positions. The frame contains no trailers, motorcycles or bicycles. They are
-the less represented classes, which need to be augmented. 
+the less represented classes~\cite{Yan2018SECOND,Zhu2019CBGS}, which need to be augmented. 
 
 \begin{figure}[H]
     \centering
@@ -637,7 +646,7 @@ Figure~\ref{fig:interpretability} shows the output of the Stage~1 \ac{lidar} mod
 around the ego vehicle. 
 
 However, several kinds of errors appear in both models. Distant and small objects, such as 
-the pedestrian about 25m to the right of the ego vehicle in the first sample, are not detected.
+the pedestrian about 25\,m to the right of the ego vehicle in the first sample, are not detected.
 Also some stationary or slow cars receive a very long most likely mode of the trajectory. 
 In the first sample, the Stage~1 model predicts that the car just ahead of the ego vehicle drives more than 35\,m,
 while it moves only about 2\,m, and the Stage~2 model predicts a turn of the same car that leaves the
@@ -679,29 +688,49 @@ with the lower mADE and mFDE in Table~\ref{table:exp05-tracking}.
 \section{Summary}
 \label{sec:exp-summary}
 
-Main \emph{key findings} of the work based on the Experiment results
-
-1 Agents of the most represented classes get most of the gradient. Need for augmentation for less represented classes (future step).
-2 Query init. matters more than the fusion does.
-3 Camera fusion does not bring great benefit with increased latency. Camera fusion
-brings +40.3ms latency for only +0.025 EPA
-5 Reduction in number of sweeps still beats ViP3D in every metric.
-6 PointPillar LiDAR backbone is weak on detections. Next step is to try Voxel Next (higher cost)
+The experiments in this chapter first trained the \ac{lidar} model of Stage~1, then varied the sampling
+of the \ac{bev} features in decoder layer~0 and eventually added the camera with the \ac{smca}
+layer of Stage~2. The main \emph{key findings} based on their results are the following.
 
 \begin{itemize}
-    \item add ...
-    \item ...
+    \item \textbf{The guided initialisation is a powerful alternative mechanism to the random initialisation.}
+    Without any camera input, the Stage~1 model, whose queries are initialised from the peaks of the \ac{lidar}
+    heatmap, reached an \ac{epa} of 0.293 (0.305 with 3 sampling points) and an mADE of 0.96, against 0.245 and
+    1.47 for the published ViP3D (Tables~\ref{table:exp01-prediction} and~\ref{table:exp02-batch}).
+    \item \textbf{The camera fusion brings a small benefit at a high cost.} The \ac{smca} layer raised the
+    \ac{epa} by only 0.025, from 0.293 to 0.318, but added 42.8\,ms of latency, so the Stage~2 model needs
+    72.3\,ms per frame against 29.5\,ms for the Stage~1 model (Tables~\ref{table:exp05-tracking}
+    and~\ref{tab:latency}).
+    \item \textbf{The PointPillars backbone is weak at detection.} The \ac{map} of our models is at most 0.148,
+    against 0.446 for ViP3D and 0.631 for Li-ViP3D++, and they fall behind the existing methods in every class
+    except pedestrians (Tables~\ref{table:comparison} and~\ref{table:per-class-comparison}).
+    \item \textbf{The most represented classes receive most of the gradient.} In Stage~1, cars and pedestrians
+    reach an \ac{ap} of 0.433 and 0.381, while buses, trailers, motorcycles and bicycles are not detected at all,
+    with an \ac{ap} of 0.000 (Table~\ref{table:exp05-detection}).
+  
+
 \end{itemize}
 
-\emph{Discussion} about various considerations based on the experiment results (if needed).
+Discussing the results it should be emphasised that our models predict the most accurate 
+trajectories of all the compared methods (Table~\ref{table:comparison}), for the agents they detect. 
+The \ac{epa} of our best model is still second best, 0.159 below Li-ViP3D++, so the missing detections
+are the main weakness of our models. Importantly, the Stage~1 model needs only 29.5\,ms per frame, less than half of the 63.8\,ms of ViP3D,
+while reaching a higher \ac{epa}. When latency matters, the \ac{lidar} model is therefore the more practical
+choice.
 
+Regarding the \emph{limitations} of the work, the quality of all the downstream tasks still depends 
+mostly on the detection ability of the heatmap head and the quality of the \ac{lidar} backbone features.
+Improving them with a more advanced backbone that could produce better quality features could potentially
+increase the model's ability for all the downstream tasks including the trajectory prediction. 
+The limitations of the current approach can be summarised in the following list:
 
-Regarding \emph{limitations} of the work ...
-the downstream quality still depends mostly on the detection ability of the head and the lidar backbone, which needs 
-to be improved either by better model or augmentations
 \begin{itemize}
-    \item add ...
-    \item ...
-    
-    
+    \item The models were trained on the non-augmented dataset, which can have substantial impact
+     on the quality of the detections, mainly on the less represented classes, which remain undetected.
+    \item The relative simplicity (and computational efficiency) of the PointPillars backbone produces 
+    limited quality features.
+    \item Our models still have some room for improvement 
+    in their \ac{fp} ratios, lowering hallucinations and therefore improving \ac{epa}.
 \end{itemize}
+
+

@@ -101,11 +101,11 @@
 \contentsline {chapter}{\numberline {8}Conclusion}{79}{chapter.8}%
 \contentsline {section}{\numberline {8.1}Summary}{79}{section.8.1}%
 \contentsline {section}{\numberline {8.2}Future Work}{79}{section.8.2}%
-\contentsline {chapter}{Resumé}{79}{section.8.2}%
+\contentsline {chapter}{Resumé}{80}{section.8.2}%
 \contentsline {chapter}{List of Abbreviations}{81}{table.8.1}%
-\contentsline {chapter}{List of Figures}{84}{chapter*.24}%
-\contentsline {chapter}{List of Tables}{85}{chapter*.25}%
-\contentsline {chapter}{References}{89}{chapter*.27}%
+\contentsline {chapter}{List of Figures}{85}{chapter*.24}%
+\contentsline {chapter}{List of Tables}{87}{chapter*.25}%
+\contentsline {chapter}{References}{91}{chapter*.27}%
 \contentsline {chapter}{\numberline {A}Description of Digital Submission }{B-1}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Technical Documentation}{B-3}{appendix.B}%
 \contentsline {section}{\numberline {B.1}Installation Manual}{B-3}{section.B.1}%

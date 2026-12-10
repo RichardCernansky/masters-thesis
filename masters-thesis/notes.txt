@@ -1,3 +1,5 @@
+- define FP ratio
+- add mentions Heatmap on one frame (line 510) and SMCA on the cameras (line 794). Update: the evaluation chapter now has both of these from real model outputs (fig:heatmap-example1, fig:smca-example1
 - add vip3d class changes 
 - chec all the essentials for thesis fullfilled, zadanie adt..
 - check transfusion references for proper citation of the layer 0 implementation, and others
@@ -12,7 +14,7 @@
 - chcel by som si nasketchovat nejake obrazky v com to mam robit?
 - detection only on 7 classes
 - add detection metrics
-- work plan
+- work schedule 
 - clear out the template
 - go through the whole thesis and checkk for human
 - add image guided 
@@ -20,6 +22,12 @@
 - parametrize attention heads and mention
 - think about where to specify parameters, embedding widths, feature channels, number of heads
 - number sweeps
+
+Diagrams TBD:
+- block scheme of the whole architecture in design
+- internal structure of the 2 layer decoder
+- state diagram of one slot
+- reduced UML class diagram in implemenetation
 
 
 

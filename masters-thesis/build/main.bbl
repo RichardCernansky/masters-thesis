@@ -3209,6 +3209,96 @@
       \verb 10.1007/s11263-023-01784-z
       \endverb
     \endentry
+    \entry{Zhu2019CBGS}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=5f6f5b8caa6342747bbea640fd71784e}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Benjin},
+           giveni={B\bibinitperiod}}}%
+        {{hash=c0ba40c561e2b45ff78a9962142ef88d}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Zhengkai},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=56817b988a53ad3e8444afcc8403f2b1}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Xiangxin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b5e38579ccb004a77bb329602d473951}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Zeming},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=e63f0ad91019f51740425f4cf7860eca}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Gang},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{028b9102de6b3e809fd9d80efa59b200}
+      \strng{fullhash}{7c2a7ab592eb512370ff4e86bb25bb84}
+      \strng{fullhashraw}{7c2a7ab592eb512370ff4e86bb25bb84}
+      \strng{bibnamehash}{028b9102de6b3e809fd9d80efa59b200}
+      \strng{authorbibnamehash}{028b9102de6b3e809fd9d80efa59b200}
+      \strng{authornamehash}{028b9102de6b3e809fd9d80efa59b200}
+      \strng{authorfullhash}{7c2a7ab592eb512370ff4e86bb25bb84}
+      \strng{authorfullhashraw}{7c2a7ab592eb512370ff4e86bb25bb84}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1908.09492}
+      \field{title}{Class-balanced Grouping and Sampling for Point Cloud {3D} Object Detection}
+      \field{year}{2019}
+    \endentry
+    \entry{Chen2023VoxelNeXt}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=94bc01a9fbfeda305944cbc4678201a1}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yukang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=9272792964d2ff7ebc4b3d83af7a9b76}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jianhui},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5e72bc22dbcf0984c6d113d280e36990}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Xiangyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b21d751b50214e5e719eb624ac756bc0}{%
+           family={Qi},
+           familyi={Q\bibinitperiod},
+           given={Xiaojuan},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c919379669a576a7dc662e44abbbcd6c}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Jiaya},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{95278d9242a7da4ffffcbdfd421e6993}
+      \strng{fullhash}{a72d552acc3d9bf4ccb5166f16d3abbc}
+      \strng{fullhashraw}{a72d552acc3d9bf4ccb5166f16d3abbc}
+      \strng{bibnamehash}{95278d9242a7da4ffffcbdfd421e6993}
+      \strng{authorbibnamehash}{95278d9242a7da4ffffcbdfd421e6993}
+      \strng{authornamehash}{95278d9242a7da4ffffcbdfd421e6993}
+      \strng{authorfullhash}{a72d552acc3d9bf4ccb5166f16d3abbc}
+      \strng{authorfullhashraw}{a72d552acc3d9bf4ccb5166f16d3abbc}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{{VoxelNeXt}: Fully Sparse {VoxelNet} for {3D} Object Detection and Tracking}
+      \field{year}{2023}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

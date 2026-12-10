@@ -89,12 +89,12 @@ centred on the projection of the reference point of the query to the attention l
 so that a query attends only where it can geometrically be and converges considerably faster than
 unconstrained cross-attention.
 
+
 The initialisation itself operates in the \ac{bev} plane. TransFusion collapses
 the features of each image along the vertical axis, so that one image column becomes a single token, on the
 observation that a \ac{bev} location maps to a column by camera geometry and that a column rarely holds
 more than one object. The \ac{bev} cells then attend to those columns, the result is averaged over the
-cameras, and a second heatmap predicted from it is combined with the \ac{lidar} one, so that the camera
-takes part in deciding which queries are created at all. 
+cameras, and a second heatmap predicted from it is combined with the \ac{lidar} one.
 
 \section{Trajectory Decoding from Agent Features}
 \label{sec:rw-decoding}

@@ -2503,15 +2503,25 @@
     <bcf:citekey order="121" intorder="1">Malladi2022SDEScaling</bcf:citekey>
     <bcf:citekey order="122" intorder="1">Lang2019PointPillars</bcf:citekey>
     <bcf:citekey order="123" intorder="1">Wang2023MultiModalSurvey</bcf:citekey>
-    <bcf:citekey order="124" intorder="1">Bai2022TransFusion</bcf:citekey>
-    <bcf:citekey order="125" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
-    <bcf:citekey order="126" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="124" intorder="1">Wang2023MultiModalSurvey</bcf:citekey>
+    <bcf:citekey order="124" intorder="2">Bai2022TransFusion</bcf:citekey>
+    <bcf:citekey order="125" intorder="1">Bai2022TransFusion</bcf:citekey>
+    <bcf:citekey order="126" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
     <bcf:citekey order="127" intorder="1">Gu2023ViP3D</bcf:citekey>
-    <bcf:citekey order="128" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
-    <bcf:citekey order="129" intorder="1">Liang2020PnPNet</bcf:citekey>
-    <bcf:citekey order="130" intorder="1">Gu2023ViP3D</bcf:citekey>
-    <bcf:citekey order="131" intorder="1">Halinkovic2025LiViP3D</bcf:citekey>
-    <bcf:citekey order="132" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
+    <bcf:citekey order="128" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="129" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
+    <bcf:citekey order="130" intorder="1">Liang2020PnPNet</bcf:citekey>
+    <bcf:citekey order="131" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="132" intorder="1">Halinkovic2025LiViP3D</bcf:citekey>
+    <bcf:citekey order="133" intorder="1">Halinkovic2026LiViP3DPP</bcf:citekey>
+    <bcf:citekey order="134" intorder="1">Yan2018SECOND</bcf:citekey>
+    <bcf:citekey order="134" intorder="2">Zhu2019CBGS</bcf:citekey>
+    <bcf:citekey order="135" intorder="1">Gu2023ViP3D</bcf:citekey>
+    <bcf:citekey order="136" intorder="1">Chen2023VoxelNeXt</bcf:citekey>
+    <bcf:citekey order="137" intorder="1">Lang2019PointPillars</bcf:citekey>
+    <bcf:citekey order="138" intorder="1">Yan2018SECOND</bcf:citekey>
+    <bcf:citekey order="138" intorder="2">Zhu2019CBGS</bcf:citekey>
+    <bcf:citekey order="139" intorder="1">Gu2023ViP3D</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

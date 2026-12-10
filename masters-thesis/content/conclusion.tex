@@ -1,6 +1,9 @@
 \chapter{Conclusion}
 \label{chapter:conclusion}
-
+This thesis attempted to improve trajectory prediction task for autonomous systems by introducing 
+novel approach for modeling the task using \ac{e2e} \ac{dl} model. From the \ac{sota} approaches 
+in the domains of both detection and trajectory prediction we have designed our own approach 
+that builds on top of ViP3D~\cite{Gu2023ViP3D} 
 
 % Summary of the whole Thesis work
 \section{Summary}
@@ -8,10 +11,21 @@
 
 Summary of the whole work including SOTA, design, implementations, experiments, evaluations, key fingdings ... 1 page
 
+
 \section{Future Work}
 \label{sec:conclusion-future-work}
-- more layers
-- better lidar backbone for improving detections 
-- augmentations on the lidar data
+From the conducted experiments, we can infer several suggestions for future work. As stated in
+Section~\ref{sec:exp-summary}, the limitations of the model lie mainly in the detection quality,
+which depends on the \ac{lidar} features. Future work should therefore address this issue first.
+One option is to replace the \ac{lidar} backbone with a method that may be computationally heavier
+but produces better features. VoxelNeXt~\cite{Chen2023VoxelNeXt}, which works in the 3D space with
+voxels instead of pillars and processes them with sparse convolutions, could serve as the alternative
+backbone, as it performs better than PointPillars~\cite{Lang2019PointPillars} in the pure detection task.
+Another option is to augment the dataset, which is a standard way to improve the detection of the less
+represented classes~\cite{Yan2018SECOND,Zhu2019CBGS}. It could also be worth investigating an
+architecture with more decoder layers, as the single \ac{lidar} layer proved to be computationally much
+cheaper than the other methods. Additionally, it would be interesting to perform ablations on the original
+ViP3D~\cite{Gu2023ViP3D} architecture enhanced with our initialisation approach, to see how much the
+number of its transformer decoder layers could be reduced.
 
-1/2 page
+
