@@ -1,16 +1,19 @@
 \chapter{Conclusion}
 \label{chapter:conclusion}
-This thesis attempted to improve trajectory prediction task for autonomous systems by introducing 
-novel approach for modeling the task using \ac{e2e} \ac{dl} model. From the \ac{sota} approaches 
-in the domains of both detection and trajectory prediction we have designed our own approach 
-that builds on top of ViP3D~\cite{Gu2023ViP3D} 
+The thesis so far attempted to improve trajectory prediction task for autonomous systems by introducing 
+an approach for the task using a novel \ac{e2e} \ac{dl} architecture. From the \acl{sota} approaches 
+in the domains of detection and trajectory prediction it has been designed and 
+built on top of ViP3D~\cite{Gu2023ViP3D}, extending it with guided initilisation 
+of its queries which is supposed to reduce the need of the refinement layers in the decoder.
+Therefore we were able to reduce the number of the decoder layers from 6 to 2, while introducing
+new transformer decoder which combines both \ac{lidar} and camera modalities. This chapter provides a summary 
+of the work that has been done so far and the proposes future work based on the results achieved.
 
 % Summary of the whole Thesis work
 \section{Summary}
 \label{sec:conclusion-summary}
 
 Summary of the whole work including SOTA, design, implementations, experiments, evaluations, key fingdings ... 1 page
-
 
 \section{Future Work}
 \label{sec:conclusion-future-work}
