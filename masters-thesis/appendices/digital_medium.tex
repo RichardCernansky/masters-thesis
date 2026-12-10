@@ -88,6 +88,7 @@ last column names the experiment that varies a value.
 \begin{table}[H]
     \centering
     \small
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{llll}
     \toprule
     Symbol & Parameter & Value & Varied in \\
@@ -133,7 +134,7 @@ last column names the experiment that varies a value.
     $T_f$                  & future positions, 6\,s at 2\,Hz      & 12                             &         \\
     --                     & \ac{hdmap} radius and lane step      & 70\,m and 1\,m                 &         \\
     \bottomrule
-    \end{tabular}
+    \end{tabular}}
     \caption{Base configuration of the model. A value varied by an experiment is given for the base run.}
     \label{table:base-config-model}
 \end{table}
@@ -141,6 +142,7 @@ last column names the experiment that varies a value.
 \begin{table}[H]
     \centering
     \small
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{llll}
     \toprule
     Symbol & Parameter & Value & Varied in \\
@@ -166,7 +168,7 @@ last column names the experiment that varies a value.
     --                              & image backbone in stage 2            & frozen                               &         \\
     --                              & learning rate factor in stage 2, image neck and heatmap head & 0.1          &         \\
     \bottomrule
-    \end{tabular}
+    \end{tabular}}
     \caption{Base configuration of the training. A value varied by an experiment is given for the base run.}
     \label{table:base-config-train}
 \end{table}
