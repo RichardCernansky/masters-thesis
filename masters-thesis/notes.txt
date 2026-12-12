@@ -22,6 +22,7 @@
 - parametrize attention heads and mention
 - think about where to specify parameters, embedding widths, feature channels, number of heads
 - number sweeps
+- update thesis ID for final
 
 Diagrams TBD:
 - block scheme of the whole architecture in design

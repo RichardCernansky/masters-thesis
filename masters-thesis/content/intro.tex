@@ -4,16 +4,18 @@
 \pagenumbering{arabic}
 
 In recent years, deep learning and computer vision methods have made significant advancements in the analysis 
-of dynamic scenes and their applications in autonomous systems. The development of fields such as autonomous 
-vehicles and robotics depends on solving tasks like object detection, object tracking, segmentation, and 
+of dynamic scenes and their applications in autonomous systems. The development int fields such as autonomous 
+driving systems and robotics depends on solving tasks like object detection, object tracking, segmentation, and 
 trajectory prediction. Specifically, \ac{avs} revolutionize transportantion by saving drivers' time, improving safety and
-possibly mitigating congestion on the roads. Current autonomous driving systems consist of multiple sequential tasks such as perception,
+possibly mitigating congestion on the roads. 
+Current autonomous driving systems consist of multiple tasks such as perception,
 tracking, prediction, planning and control \cite{chen2024end}. Perception task is responsible for detecting and understanding
 the objects within the environment including their categorization, location and size estimation. The tracking objective
 uses the detections from perception to find the relationships between objects across the frames in scene. The prediction 
-modules then process this tracking information in order to forecast future positions. The predicted positions enter the
-planning stage that generates the most feasible and optimal path in terms of safety, energy consuption and following traffic rules.
-Last but not least, controlling task then prepares actuator commands which execute the planned motion.
+modules then process this tracking information in order to forecast future positions. The planning generates and optimal path
+adn control modules prepare actuator commands which execute the motion.
+Autonomous systems should therefore be able to perceive and predict their future behavior so that the 
+vehicle can reliably navigate the environment.
 
 \section{Motivation}
 Real traffic is highly dynamic and unpredictable: other drivers may behave erratically, and sensors provide 
@@ -103,6 +105,16 @@ computational efficiency, as accuracy alone does not make a model deployable
 
 
 \section{Thesis Outline}
-
-
+Regarding the structure of the thesis, Chapter~\ref{chapter:sota} gives an overview of trajectory
+prediction, from physics-based to learning-based methods, compares the modular and the \ac{e2e} paradigm and
+introduces the datasets and the detection, tracking and prediction metrics. Chapter~\ref{chapter:related}
+reviews the work on which the proposed model builds, namely query-based detection and tracking, \ac{lidar}
+backbones, camera fusion methods and trajectory
+decoding from agent features, and identifies the gaps that this thesis addresses.
+Chapter~\ref{chapter:objectives-and-methodology} derives the objectives from these gaps and describes the
+methodology. Chapter~\ref{chapter:design} presents the design of the proposed model together with its multi-stage training. Chapter~\ref{chapter:implementation}
+describes the implementation of the model.
+Chapter~\ref{chapter:experiments-and-evaluation} evaluates the model on nuScenes in several experiments,
+measures its latency and compares it with the existing methods. Chapter~\ref{chapter:conclusion} summarises
+the results and proposes directions for future work. 
 

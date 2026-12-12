@@ -670,8 +670,8 @@
       \strng{authornamehash}{cd09f69a04c81264e85b4cf0e20f3d02}
       \strng{authorfullhash}{cd09f69a04c81264e85b4cf0e20f3d02}
       \strng{authorfullhashraw}{cd09f69a04c81264e85b4cf0e20f3d02}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Transactions on Intelligent Vehicles}
@@ -1121,8 +1121,8 @@
       \strng{authornamehash}{46f23355dccbe318400f0706e6a6ab94}
       \strng{authorfullhash}{c98e0d7c993a3b6dbbaf5aad5225a7e2}
       \strng{authorfullhashraw}{c98e0d7c993a3b6dbbaf5aad5225a7e2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -1450,8 +1450,8 @@
       \strng{authornamehash}{314be6cfe369eaa7dd52efa4c65de664}
       \strng{authorfullhash}{b69877a9d50cadc69342dfb43ce6d05b}
       \strng{authorfullhashraw}{b69877a9d50cadc69342dfb43ce6d05b}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{International Conference on Learning Representations (ICLR)}
@@ -1746,8 +1746,8 @@
       \strng{authorfullhash}{558c06280badde279d25f7768603b581}
       \strng{authorfullhashraw}{558c06280badde279d25f7768603b581}
       \field{extraname}{2}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}
@@ -2559,8 +2559,8 @@
       \strng{authorfullhash}{c548e266fe14343cf6da9d07678f7ba6}
       \strng{authorfullhashraw}{c548e266fe14343cf6da9d07678f7ba6}
       \field{extraname}{2}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}
