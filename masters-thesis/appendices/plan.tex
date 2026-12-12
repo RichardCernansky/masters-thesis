@@ -9,94 +9,90 @@
 \renewcommand*{\thepage}{B-\arabic{page}}
 
 
-
-\section{Work Schedule for BP1/DP1}
+\section{Work Schedule for \acs{dp}1}
 \label{sec:Work-Schedule-1st-semester}
 
 \begin{table}[ht]
     \centering
-    \begin{tabular}{c|l}
+    \begin{tabular}{c|p{0.8\textwidth}}
     \toprule
         Week & Plan \\
     \midrule
-        1. - 2.     & ... \\
-        3. - 4.     & ... \\
-        5. - 6.     & ... \\
-        7. - 8.     & ... \\
-        9. - 10.    & ... \\
-        11. - 12.   & ... \\
+        1. - 2.     & Analysis of trajectory prediction methods, modular and end-to-end approaches \\
+        3. - 4.     & Review of datasets and metrics, research questions, research proposal \\
+        5. - 6.     & OpenPCDet setup on nuScenes, single-frame CenterPoint baseline with PointPillars \\
+        7. - 8.     & Recurrent temporal extension (ConvLSTM, ConvGRU) and its failure analysis \\
+        9. - 10.    & XMem-style temporal memory bank on CenterPoint, diagnosis of the attention collapse \\
+        11. - 12.   & Search for an alternative in query-based end-to-end models (ViP3D, TransFusion), \acs{dp}1 report \\
     \bottomrule
     \end{tabular}
-    % \caption{Work Schedule for BP1/DP1}
+    % \caption{Work Schedule for \acs{dp}1}
     \label{tab:dp1}
 \end{table}
 
+\acs{dp}1 work was focused mainly on analysing current detection and trajectory prediction 
+literature and conducting experiments comparing recurrent neural networks and
+transformer architectures for temporal processing. We found the XMem temporal bank was 
+unstable and hard to train, therefore we decided to research and design alternative 
+end-to-end trajectory prediction method. 
 
-Some explanation text... (if needed) ... a few sentences
-
-\paragraph{Self-Evaluation of Work Schedule for BP1/DP1:}
-Vyjadrenie k plneniu plánu: some text ... one paragraph ... self-evaluation
-
-(In the best case:) The BP/DP 1 work plan is considered satisfied and successful.
-
-
+\paragraph{Self-Evaluation of Work Schedule for \acs{dp}1:}
+Analysis and initial experiments were done exactly as planned. The work 
+provided insight into the \ac{sota} methods for trajectory prediction. Which enabled 
+to move the research focus towards other methods directly related to the work 
+done in \acs{dp}1.
 
 \newpage
-\section{Work Schedule for BP2/DP2}
+\section{Work Schedule for \acs{dp}2}
 \label{sec:Work-Schedule-2nd-semester}
 
 \begin{table}[ht]
     \centering
-    \begin{tabular}{c|l}
+    \begin{tabular}{c|p{0.8\textwidth}}
     \toprule
         Week & Plan \\
     \midrule
-        1. - 2.     & ... \\
-        3. - 4.     & ... \\
-        5. - 6.     & ... \\
-        7. - 8.     & ... \\
-        9. - 10.    & ... \\
-        11. - 12.   & ... \\
+        1. - 2.     & Analysis of query-based perception and prediction, ViP3D codebase and baseline training \\
+        3. - 4.     & Design and implementation of the LiDAR branch, heatmap head and query initialisation \\
+        5. - 6.     & Fusion decoder (BEV sampling, SMCA), staged training, preliminary experiments on Beast \\
+        7. - 8.     & Batched training on the Perun cluster, batch-size sweep \\
+        9. - 10.    & Ablations of LiDAR sweeps, sampling points and the camera layer, latency measurements \\
+        11. - 12.   & Comparison with existing methods, qualitative analysis, writing of the thesis \\
     \bottomrule
     \end{tabular}
-    % \caption{Work Schedule for BP2/DP2}
+    % \caption{Work Schedule for \acs{dp}2}
     \label{tab:dp2}
 \end{table}
+The work in \acs{dp}2 was executed as planned. The research process of analysis 
+and design cycle produced working architecture which surpasses the \ac{sota} 
+methods in both performance and latency. The information from the \ac{lidar} heatmap
+turned out to be very helpful for initialisation of the queries with prior information
+from the environment.
 
-Some explanation text... (if needed) ... a few sentences
-
-\paragraph{Self-Evaluation of Work Schedule for BP2/DP2:}
-Vyjadrenie k plneniu plánu: some text ... one paragraph ... self-evaluation
-
-(In the best case:) The BP/DP 2 work plan is considered satisfied and successful.
-
-
+\paragraph{Self-Evaluation of Work Schedule for \acs{dp}2:}
+The \acs{dp}2 work plan is considered satisfied and successful.
 
 % \newpage
-\section{Work Schedule for DP3}
+\section{Work Schedule for \acs{dp}3}
 \label{sec:Work-Schedule-3rd-semester}
 
 \begin{table}[ht]
     \centering
-    \begin{tabular}{c|l}
+    \begin{tabular}{c|p{0.8\textwidth}}
     \toprule
         Week & Plan \\
     \midrule
-        1. - 2.     & ... \\
-        3. - 4.     & ... \\
-        5. - 6.     & ... \\
-        7. - 8.     & ... \\
-        9. - 10.    & ... \\
-        11. - 12.   & ... \\
+        1. - 2.     & VoxelNeXt backbone and detection-only pre-training (Stage 0) \\
+        3. - 4.     & Data augmentation (ground-truth and class-balanced sampling) for the rare classes \\
+        5. - 6.     & Deeper decoder, our initialisation in ViP3D with fewer decoder layers \\
+        7. - 8.     & Training and evaluation of the final configuration, latency measurements \\
+        9. - 10.    & Comparison with existing methods, analysis of the results \\
+        11. - 12.   & Finalisation of the thesis text, thesis submission \\
     \bottomrule
     \end{tabular}
-    % \caption{Work Schedule for DP3}
+    % \caption{Work Schedule for \acs{dp}3}
     \label{tab:dp3}
 \end{table}
 
-Some explanation text... (if needed) ... a few sentences
-
-\paragraph{Self-Evaluation of Work Schedule for DP3:}
+\paragraph{Self-Evaluation of Work Schedule for \acs{dp}3:}
 Vyjadrenie k plneniu plánu: some text ... one paragraph ... self-evaluation
-
-(In the best case:) The DP 3 work plan is considered satisfied and successful.

@@ -477,6 +477,7 @@ Stage 2, $+$ SMCA camera, 3 offset points & 300 & 39.84 & 11.54 \\
 In the camera model, the number of trainable parameters differs from all parameters because the ResNet50 camera backbone is frozen
 as well as the \ac{lidar}.
 
+
 \begin{table}[H]
 \centering
 \caption{Per-frame latency over 1000 timed passes. The values in \textbf{bold} show the best results.}
@@ -486,27 +487,28 @@ as well as the \ac{lidar}.
 \toprule
 Model & Latency (ms) & Min (ms) & Max (ms) & $\sigma$ (ms) & FPS \\
 \midrule
-ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 63.8 & 63.5 & 64.7 & \textbf{0.15} & 15.67 \\
+ViP3D \emph{as published}~\cite{Gu2023ViP3D} (baseline) & 63.8 & 63.5 & 64.7 & 0.15 & 15.67 \\
 \midrule
-Stage 1, LiDAR, bilinear sample & 29.5 & \textbf{28.8} & \textbf{30.0} & 0.29 & 33.88 \\
-Stage 1, LiDAR, 3 offset points & \textbf{29.2} & \textbf{28.8} & 75.0 & 3.24 & \textbf{34.20} \\
+Stage 1, LiDAR, bilinear sample & \textbf{29.5} & 28.8 & \textbf{30.0} & 0.29 & \textbf{33.88} \\
+Stage 1, LiDAR, 3 offset points & 30.9 & \textbf{28.3} & 30.67 & 0.22 & 32.36 \\
 \midrule
-Stage 2, $+$ SMCA camera                  & 72.3 & -- & -- & -- & 13.83 \\
-Stage 2, $+$ SMCA camera, 3 offset points & 72.0 & 70.8 & 74.2 & 0.47 & 13.89 \\
+Stage 2, $+$ SMCA camera                  & 72.0 & 71.5 & 72.3 & \textbf{0.14} & 13.89 \\
+Stage 2, $+$ SMCA camera, 3 offset points & 71.5 & 70.6 & 72.1 & 0.41 & 13.99 \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
 
 Measuring the latency of our models against ViP3D has shown that the \ac{lidar} models are
 considerably faster. The Stage~1 model needs 29.5\,ms per frame, which is 34.3\,ms less than ViP3D
 and less than half of its latency (Table~\ref{tab:latency}). Neither the sampling points of layer~0
 nor the number of aggregated sweeps changes this noticeably, since the model with 3 offset points
-runs in 29.2\,ms and doubling the number of sweeps from 5 to 10 adds only 0.7\,ms
+runs in 30.9\,ms and doubling the number of sweeps from 5 to 10 adds only 0.7\,ms
 (Table~\ref{table:exp04-sweeps}). The Stage~2 model, on the other hand, keeps the complete
 \ac{lidar} branch and adds the camera branch on top of it: the same ResNet-50 and FPN backbone
 that forms the feature extractor of ViP3D, and the \ac{smca} attention that projects every
 query into the six camera views. The two branches are computed in sequence, so their
-costs add up: 42.8\,ms more than the Stage~1 model and 72.3\,ms in total, which is 8.5\,ms
+costs add up: 42.5\,ms more than the Stage~1 model and 72.0\,ms in total, which is 8.2\,ms
 more than ViP3D ($1.13\times$ its latency). The \ac{lidar} network itself is therefore much
 lighter than the camera backbone it replaces, and the camera branch accounts for most of the
 latency of the Stage~2 model.
@@ -700,8 +702,8 @@ layer of Stage~2. The main \emph{key findings} based on their results are the fo
     heatmap, reached an \ac{epa} of 0.293 (0.305 with 3 sampling points) and an mADE of 0.96, against 0.245 and
     1.47 for the published ViP3D (Tables~\ref{table:exp01-prediction} and~\ref{table:exp02-batch}).
     \item \textbf{The camera fusion brings a small benefit at a high cost.} The \ac{smca} layer raised the
-    \ac{epa} by only 0.025, from 0.293 to 0.318, but added 42.8\,ms of latency, so the Stage~2 model needs
-    72.3\,ms per frame against 29.5\,ms for the Stage~1 model (Tables~\ref{table:exp05-tracking}
+    \ac{epa} by only 0.025, from 0.293 to 0.318, but added 42.5\,ms of latency, so the Stage~2 model needs
+    72.0\,ms per frame against 29.5\,ms for the Stage~1 model (Tables~\ref{table:exp05-tracking}
     and~\ref{tab:latency}).
     \item \textbf{The PointPillars backbone is weak at detection.} The \ac{map} of our models is at most 0.148,
     against 0.446 for ViP3D and 0.631 for Li-ViP3D++, and they fall behind the existing methods in every class

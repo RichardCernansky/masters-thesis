@@ -39,9 +39,22 @@ Thesis Supervisor: \mySupervisor
 \end{minipage}
 
 \bigskip{}
-\lipsum[3]
+Trajectory prediction is one of the key capabilities of autonomous vehicles. End-to-end models detect, track and predict
+the future motion of traffic agents directly from sensor data through the concept of agent queries. 
+The existing methods initialise the queries of newly appearing objects from learned embeddings, which are, however, identical in every scene.
+This thesis proposes a model whose agent queries originate in the LiDAR point cloud instead. A LiDAR backbone 
+encodes the point cloud into a bird's-eye view (BEV) feature map, from which a heatmap head predicts the centres of the objects, 
+and its strongest peaks away from the existing tracks become the new queries.
+We hypothesise that a more accurate initialisation of the queries enables a reduced 
+number of decoder layers compared to the state-of-the-art (SOTA) methods. The first layer of
+our decoder reads the BEV features at the position of each query, and the second layer 
+attends to the camera images with spatially modulated co-attention (SMCA). The model is trained 
+in separate stages to assess the benefit of each layer for the predicted trajectories. Experiments 
+on the nuScenes dataset show that the LiDAR model surpasses the end-to-end prediction accuracy 
+(EPA) of  SOTA methods with substantial latency improvements.
 
-\textbf{Keywords:} 3-5 keywords
+\textbf{Keywords:} trajectory prediction, end-to-end perception and prediction, LiDAR, query initialisation,
+camera-LiDAR fusion
 
 \newpage{}
 \thispagestyle{empty}
@@ -76,9 +89,22 @@ Vedúci diplomového projektu: \mySupervisor
 \end{minipage}
 
 \bigskip{}
-\lipsum[3]
+Predikcia trajektórií je jednou z kľúčových schopností autonómnych vozidiel. End-to-end modely detegujú,
+sledujú a predikujú budúci pohyb účastníkov cestnej premávky priamo zo senzorických dát pomocou konceptu
+dotazov agentov (angl. agent queries). Existujúce metódy inicializujú dotazy novo sa objavujúcich objektov
+z naučených embeddings, ktoré sú však v každej scéne rovnaké. Táto práca navrhuje model,
+ktorého dotazy agentov namiesto toho vychádzajú z mračna bodov (angl. point cloud) LiDARu. LiDARová základná sieť (angl.
+backbone) kóduje point cloud do mapy príznakov z vtáčej perspektívy (BEV), z ktorej hlava (angl. Heatmap head) 
+predikuje stredy objektov, a najsilnejšie vrcholy hlavy mimo už sledovaných objektov sa stávajú
+novými dotazmi. Predpokladáme, že presnejšia inicializácia dotazov umožňuje znížiť počet vrstiev dekodéra
+v porovnaní s najmodernejšími metódami (SOTA). Prvá vrstva nášho dekodéra číta príznaky BEV v polohe
+každého dotazu a druhá vrstva pristupuje k obrazom z kamier pomocou angl. spatially modulated co-attention, SMCA. Model sa trénuje v samostatných fázach, aby bolo
+možné posúdiť prínos jednotlivých vrstiev pre predikované trajektórie. Experimenty na dátovej množine
+nuScenes ukazujú, že model využívajúci iba LiDAR zlepšuje presnosť end-to-end predikcií (EPA) 
+základných modelov a výrazne zlepšuje latenciu oproti existujúcim metódam.
 
-\textbf{Oblasť problematiky:} 3-5 kľúčových slov
+\textbf{Oblasť problematiky:} predikcia trajektórií, end-to-end vnímanie a predikcia, LiDAR,
+inicializácia reprezentácií objektov, fúzia kamery a LiDARu
 
 \newpage{}
 \thispagestyle{empty}\medskip{}
@@ -91,10 +117,10 @@ Vedúci diplomového projektu: \mySupervisor
 
 \newpage
 \thispagestyle{empty}
-{\center{BP2, DP3: sem vložte finalne a podpisane zadanie: PDF z AISu}}\\
-{\center{BP1, DP1, DP2: sem vložte navrh zadania: PDF z YonBanu}}
+% {\center{BP2, DP3: sem vložte finalne a podpisane zadanie: PDF z AISu}}\\
+% {\center{BP1, DP1, DP2: sem vložte navrh zadania: PDF z YonBanu}}
 
-% \includepdf[pages=-]{assets/zadanie.pdf}
+\includepdf[pages=-]{assets/zadanie.pdf}
 
 
 \newpage
