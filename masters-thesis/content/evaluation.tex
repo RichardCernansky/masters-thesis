@@ -616,9 +616,9 @@ the less represented classes~\cite{Yan2018SECOND,Zhu2019CBGS}, which need to be 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figure/evaluation/example1/heatmap-gt.png}
+    \includegraphics[width=\linewidth]{assets/figures/evaluation/example1/heatmap-gt.png}
     \par\smallskip
-    \includegraphics[width=\linewidth]{figure/evaluation/example1/heatmap.png}
+    \includegraphics[width=\linewidth]{assets/figures/evaluation/example1/heatmap.png}
     \caption{LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower
              image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}
     \label{fig:heatmap-example1}
@@ -636,9 +636,9 @@ features it reads within this region as intended by the design.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figure/evaluation/example1/smca-gt.png}
+    \includegraphics[width=\linewidth]{assets/figures/evaluation/example1/smca-gt.png}
     \par\smallskip
-    \includegraphics[width=\linewidth]{figure/evaluation/example1/smca.png}
+    \includegraphics[width=\linewidth]{assets/figures/evaluation/example1/smca.png}
     \caption{SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The
              lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}
     \label{fig:smca-example1}
@@ -671,17 +671,17 @@ with the lower mADE and mFDE in Table~\ref{table:exp05-tracking}.
         & \multicolumn{1}{c}{\small\textbf{Stage 1, LiDAR}}
         & \multicolumn{1}{c}{\small\textbf{Stage 2, + SMCA camera}} \\
         \rotatebox{90}{\footnotesize Sample 1}
-        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0563-f24_gt.pdf}
-        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0563-f24_s1.pdf}
-        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0563-f24_s2.pdf} \\
+        & \includegraphics[width=\linewidth]{assets/figures/evaluation/scene-0563-f24_gt.pdf}
+        & \includegraphics[width=\linewidth]{assets/figures/evaluation/scene-0563-f24_s1.pdf}
+        & \includegraphics[width=\linewidth]{assets/figures/evaluation/scene-0563-f24_s2.pdf} \\
         \rotatebox{90}{\footnotesize Sample 2}
-        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0782-f29_gt.pdf}
-        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0782-f29_s1.pdf}
-        & \includegraphics[width=\linewidth]{figure/evaluation/scene-0782-f29_s2.pdf} \\
+        & \includegraphics[width=\linewidth]{assets/figures/evaluation/scene-0782-f29_gt.pdf}
+        & \includegraphics[width=\linewidth]{assets/figures/evaluation/scene-0782-f29_s1.pdf}
+        & \includegraphics[width=\linewidth]{assets/figures/evaluation/scene-0782-f29_s2.pdf} \\
     \end{tabular}
 
     \par\smallskip
-    \includegraphics[width=0.95\linewidth]{figure/evaluation/legend.pdf}
+    \includegraphics[width=0.95\linewidth]{assets/figures/evaluation/legend.pdf}
     \caption{Bird's-eye view of two validation frames with the ground truth and the tracks and predicted trajectories of the Stage~1 LiDAR
              and the Stage~2 + SMCA models.}
     \label{fig:interpretability}

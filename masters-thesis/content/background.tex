@@ -17,11 +17,18 @@ systematic classification, such as the modality and the representation of the in
 produced output, or the paradigm by which prediction is integrated with perception. Here the modeling
 methods are classified according to the categorization presented in \cite{madjid2025survey}.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{assets/figures/tp-methods.png}
+    \caption{TODO}
+    \label{fig:sota-taxonomy}
+\end{figure}
+
 \subsection{Physics-Based Methods}
 \label{subsec:sota-physics}
 
 These rely on kinematic or dynamic models of motion, using physical equations to extrapolate
-future positions and not accounting for uncertainty. They are the oldest family in the field, resting on
+future positions and not accounting for uncertainty. They are the oldest family in the field, built up on
 estimators formulated between the 1960s and the 2000s. Examples include constant-velocity and
 constant-acceleration models (Single-Trajectory simulation), applied to vehicle path prediction and to
 collision warning in the early 2000s \cite{Lin2000VehicleDynamics,Miller2002Collision}.
@@ -67,15 +74,14 @@ recovers it from expert demonstrations and uses it to regularise the predictor \
 trajectories \cite{Qi2020Imitative}, both lines reaching trajectory prediction around 2020.
 \Ac{rl}-based predictors can naturally handle multi-agent interactions by
 modeling how agents might react to each other, and can ensure physically feasible outputs through learned
-policy constraints. However, \ac{rl} methods can be data-hungry, harder to train and stabilize, and
+policy constraints. However, \ac{rl} methods can require large amount of data, are harder to train and stabilize, and
 historically have been more common in planning than in pure trajectory forecasting. They are
 an active research area for capturing game-theoretic interactions and long-horizon planning in
 prediction.
 
-TODO: add citation game-theoretic
+% TODO: add citation game-theoretic
 
 \subsubsection{Deep Learning Methods}
-TODO: add equations and figures to important parts
 
 \label{subsec:sota-dl}
 Various Deep Learning methods perform successfully in learning motion dynamics and now dominate trajectory
@@ -97,7 +103,7 @@ long-range temporal dependencies \cite{Liu2021DLSurvey}.
 \textbf{Convolutional Neural Networks}
 
 \Acp{cnn} have already succeeded in many tasks, most notably in computer vision
-\cite{Krizhevsky2012AlexNet}. They suit trajectory prediction because trajectories possess a strong
+\cite{Krizhevsky2012AlexNet}. They suit trajectory prediction because trajectories possess a 
 spatio-temporal continuity, and because they operate on any input that can be arranged as a grid, which
 makes them applicable to the camera, the \ac{lidar} and the \ac{hdmap} modalities alike. In every case they
 are responsible for feature extraction, capturing the positions of the objects and the environmental
@@ -109,6 +115,13 @@ clouds the points are grouped into vertical pillars and flattened into a pseudo-
 geometry and traffic rules reach the network through the same convolutions as the sensor data
 \cite{CoverNet2020}.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{assets/figures/pillars-cnn.png}
+    \caption{TODO}
+    \label{fig:sota-pillars-cnn}
+\end{figure}
+
 \Acp{tcn} are able to model temporal dependencies through the
 causal convolution layers that preserve the temporal order \cite{Nikhil2019CNN}. They extract spatial
 features from image-like inputs such as \ac{bev} or rasterised maps efficiently and enable for fast inference, 
@@ -117,7 +130,7 @@ expensive than a vectorised encoding of the same scene \cite{Liu2021DLSurvey}.
 
 \textbf{Graph Neural Networks}
 
-TODO: add graphnn from vip3d
+% TODO: add graphnn from vip3d
 
 \Acp{gnn} represent the scene as a graph whose nodes are the agents and map elements
 and whose edges encode the relations between them, which makes them a natural fit for
@@ -128,7 +141,7 @@ and therefore inherit the errors of the tracker \cite{madjid2025survey}.
 
 \textbf{Transformers}
 
-Transformers replace recurrence with self-attention, which relates every agent and every map element to
+Transformers replace recurrence with attention~\cite{Vaswani2017Attention}, which relates every agent and every map element to
 all the others in a single step and thus captures long-range dependencies without having to propagate
 information through a hidden state \cite{Liu2021mmTransformer}. Since attending over all agents, time steps
 and map elements at once is expensive, practical models factorise the attention along these axes and decode
@@ -162,8 +175,6 @@ Even though this sequential decomposition is intuitive and each module can be de
 separately, the stages are optimised in isolation which causes errors to propagate 
 across modules and results in suboptimal performance due to the lack of end-to-end optimization \cite{hu2025survey}.
 
-TODO: add picture 
-
 \subsection{Joint Learning (End-to-End Perception \& Prediction)}
 \label{subsec:sota-e2e}
 Joint learning methods treat detection and motion forecasting as a single optimization problem instead of two independent stages.
@@ -183,9 +194,12 @@ The price of this coupling is that task boundaries blur, which makes poor perfor
 specific component, and the iterative refinement of queries adds computational overhead that complicates
 real-time deployment in dense scenes \cite{madjid2025survey}.
 
-TODO: add picture
-
-TODO: add tree of the methods 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{assets/figures/joint-learning.png}
+    \caption{TODO}
+    \label{fig:sota-paradigms}
+\end{figure}
 
 % TODO: Maybe add if enough space and time
 % \section{Scene Representation and Sensor Fusion}

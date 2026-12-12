@@ -506,6 +506,7 @@ where $\hat{\mathbf{P}} = \sigma(\hat{\mathbf{Y}})$, $N_{\mathrm{pos}}$ is the n
 $Y_{k,i,j} = 1$, and $\alpha$ and $\beta$ are focusing exponents. The factor $(1 - Y)^{\beta}$ lowers the penalty on cells
 close to a centre, so the head is not punished for a peak that lands off near the center cell. Normalising by
 $N_{\mathrm{pos}}$ makes the loss an average over objects for scenes with different numbers of objects.
+An example of the target and the predicted heatmap of one frame is shown in Figure~\ref{fig:heatmap-example1}.
 
 %figure: Visualisation of the heatmap on one frame: the BEV feature map, the predicted heatmap (maximum over
 % classes) and the target Gaussians side by side, with the selected peaks marked and the ground-truth boxes
@@ -763,7 +764,8 @@ produced by a small \ac{mlp}.
 
 A \emph{query visible to no camera receives nothing from this layer}, since its whole output is replaced by the output of layer 0. 
 Objects outside the field of view of every camera are therefore described by the \ac{lidar} alone. The computation process is summarised in
-Algorithm~\ref{alg:design-smca}.
+Algorithm~\ref{alg:design-smca}. The Gaussians of this layer and the resulting attention on one frame are
+shown in Figure~\ref{fig:smca-example1}.
 
 \begin{algorithm}[htbp]
     \caption{Spatially modulated cross-attention of decoder layer 1}
