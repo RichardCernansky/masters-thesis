@@ -710,6 +710,15 @@ def match_for_single_frame(self, track_instances, dec_lvl, if_step=False):
 
 % TODO: \section{Evaluation and Analysis Tools}
 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{assets/figures/implementation/class-diagram.pdf}
+    \caption{UML class diagram of the main classes of the implementation. Only the key attributes and
+    methods are shown.}
+    \label{fig:impl-classes}
+\end{figure}
+
 \section{Summary of the Implementation}
 
 In this chapter, the implementation of the crucial components of the architecture was described. It
@@ -732,7 +741,9 @@ its object.
 
 After every decoder layer of every frame, \texttt{ClipMatcher} matches the predictions to the annotated
 objects and computes the classification and box losses. Together with the heatmap loss of each frame and
-the prediction loss of the clip, they are collected in one dictionary. In the next chapter, experiments with various configurations of the model are conducted to
+the prediction loss of the clip, they are collected in one dictionary. The UML class diagram of the main components 
+of the codebase can be seen in the Figure~\ref{fig:impl-classes}.
+In the next chapter, experiments with various configurations of the model are conducted to
 evaluate its overall performance and the contribution of each of its components.
 
 

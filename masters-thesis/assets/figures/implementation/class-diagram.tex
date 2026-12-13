@@ -39,11 +39,15 @@
 \coordinate (lx) at (\Lx,0);
 
 % =========================== middle column: model ============================
-\node[ed=\Mw, anchor=north] (vip) at (\Mx,0) {\cname[DETECTORS]{ViP3D}
+\node[ex=\Mw, anchor=north] (mvx) at (\Mx,0) {\cname[DETECTORS]{MVXTwoStageDetector}(from MMDetection3D)
+     \nodepart{two} pts\_voxel\_encoder\\pts\_middle\_encoder\\pts\_backbone, pts\_neck\\img\_backbone, img\_neck
+     \nodepart{three} extract\_feat()};
+
+\node[ed=\Mw, below=6mm of mvx] (vip) {\cname[DETECTORS]{ViP3D}
      \nodepart{two} lidar\_bev\_proj : Linear\\category\_embeds : Embedding
      \nodepart{three} forward\_train()\\\_forward\_single()\\\_generate\_empty\_tracks()\\\hspace*{1.5em}: Instances\\select\_topk\_from\_heatmap()\\\_fill\_empty\_slots()\\\_heatmap\_loss()\\\_generate\_gt\_heatmap()};
 
-\node[ed=\Mw, below=6mm of vip] (hm) {\cname[HEADS]{LiViPHeatmapHead}
+\node[ed=\Mw, below=6mm of vip] (hm) {\cname[HEADS]{HeatmapHead}
      \nodepart{two} shared\_conv : Sequential\\task\_heads : ModuleList
      \nodepart{three} forward(bev\_feat)};
 
@@ -53,15 +57,15 @@
 
 % ========================== left column: detection ===========================
 % the decoder is placed level with the SMCA layer it owns, the rest is stacked around it
-\node[ed=\Lw] (dec) at (lx |- smca.center) {\cname[TRANSFORMER\_LAYER\_SEQUENCE]{TransFusionTransformerDecoder}
+\node[ed=\Lw] (dec) at (lx |- smca.center) {\cname[TRANSFORMER\_LAYER\_SEQUENCE]{TransformerDecoder}
      \nodepart{two} sa0, sa1 : MultiheadAttention\\ff0, ff1 : Sequential\\use\_smca : bool
      \nodepart{three} forward()\\\_update\_ref()};
 
-\node[ed=\Lw, above=6mm of dec] (tft) {\cname[TRANSFORMER]{TransFusionTransformer}
+\node[ed=\Lw, above=6mm of dec] (tft) {\cname[TRANSFORMER]{Transformer}
      \nodepart{two} embed\_dims : int\\num\_cams : int\\num\_feature\_levels : int
      \nodepart{three} forward()};
 
-\node[ed=\Lw, above=6mm of tft] (det) {\cname[HEADS]{TransFusionDetHead}
+\node[ed=\Lw, above=6mm of tft] (det) {\cname[HEADS]{DetectionHead}
      \nodepart{two}
      \nodepart{three} forward()};
 
@@ -88,6 +92,7 @@
 
 % ================================ relations =================================
 \draw[inh] (det.north) -- (raw.south);
+\draw[inh] (vip.north) -- (mvx.south);
 
 % ViP3D owns the detection head (left) and the heatmap head (below)
 \draw[comp] (vip.west |- det.east) -- (det.east);
@@ -109,15 +114,15 @@
 \begin{scope}[shift={(10.75,-8.6)}, every node/.style={note}]
     \node[key, draw=newdraw, path picture={\fill[newfill] (path picture bounding box.north west)
           rectangle ($(path picture bounding box.east)+(0,0.03)$);}] (k1) at (0.2,0) {};
-    \node[anchor=west] at (k1.east) {added or modified};
-    \node[key, draw=olddraw, path picture={\fill[oldfill] (path picture bounding box.north west)
-          rectangle ($(path picture bounding box.east)+(0,0.03)$);}] (k2) at (0.2,-0.4) {};
-    \node[anchor=west] at (k2.east) {reused from ViP3D};
-    \draw[comp] (0,-0.8) -- (0.45,-0.8);
-    \node[anchor=west] at (0.45,-0.8) {owns};
-    \draw[inh] (0,-1.2) -- (0.45,-1.2);
-    \node[anchor=west] at (0.45,-1.2) {extends};
-    \node[anchor=west] at (-0.05,-1.6) {{\ttfamily\guillemotleft NAME\guillemotright} OpenMMLab registry};
+    \node[anchor=west] at (k1.east) {modification};
+    \draw[comp] (0,-0.4) -- (0.45,-0.4);
+    \node[anchor=west] at (0.45,-0.4) {composition};
+    \draw[inh] (0,-0.8) -- (0.45,-0.8);
+    \node[anchor=west] at (0.45,-0.8) {extends};
+    \node[anchor=west] at (-0.05,-1.2) {{\ttfamily\guillemotleft NAME\guillemotright} OpenMMLab registry};
 \end{scope}
 \end{tikzpicture}
 \end{document}
+
+
+

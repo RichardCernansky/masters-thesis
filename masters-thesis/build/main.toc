@@ -80,7 +80,7 @@
 \contentsline {subsection}{\numberline {6.5.1}Layer 0, \acs {lidar} Only}{59}{subsection.6.5.1}%
 \contentsline {subsection}{\numberline {6.5.2}Layer 1, \acs {smca}}{60}{subsection.6.5.2}%
 \contentsline {section}{\numberline {6.6}Loss Computation and Accumulation}{62}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Summary of the Implementation}{62}{section.6.7}%
+\contentsline {section}{\numberline {6.7}Summary of the Implementation}{63}{section.6.7}%
 \contentsline {chapter}{\numberline {7}Experiments and Evaluation}{65}{chapter.7}%
 \contentsline {section}{\numberline {7.1}Setup}{65}{section.7.1}%
 \contentsline {section}{\numberline {7.2}Base configuration}{66}{section.7.2}%

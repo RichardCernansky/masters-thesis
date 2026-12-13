@@ -12,6 +12,7 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {5.1}{\ignorespaces Architecture of our model\xspace }}{44}{figure.5.1}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces UML class diagram of the main classes of the implementation. Only the key attributes and methods are shown.}}{63}{figure.6.1}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {7.1}{\ignorespaces LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}}{76}{figure.7.1}%
 \contentsline {figure}{\numberline {7.2}{\ignorespaces SMCA in the first example. The upper image shows the Gaussian masks in three of the camera views. The lower image shows the heatmap with the 20 highest-scoring queries and their attention in the same views.}}{77}{figure.7.2}%

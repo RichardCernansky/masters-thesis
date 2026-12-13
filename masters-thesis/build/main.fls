@@ -833,6 +833,11 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy7.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr7.tfm
+INPUT ./assets/figures/implementation/class-diagram.pdf
+INPUT ./assets/figures/implementation/class-diagram.pdf
+INPUT ./assets/figures/implementation/class-diagram.pdf
+INPUT ./assets/figures/implementation/class-diagram.pdf
+INPUT ./assets/figures/implementation/class-diagram.pdf
 INPUT ./content/evaluation.tex
 INPUT ./content/evaluation.tex
 INPUT ./content/evaluation.tex
@@ -950,6 +955,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm1
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxsys.pfb
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xbtt.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb

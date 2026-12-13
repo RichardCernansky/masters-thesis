@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.9)  13 DEC 2026 17:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.9)  13 DEC 2026 18:59
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2619,6 +2619,11 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 687--709
 $[]$ 
  []
 
+<assets/figures/implementation/class-diagram.pdf, id=1711, 414.43933pt x 447.15657pt>
+File: assets/figures/implementation/class-diagram.pdf Graphic file (type pdf)
+<use assets/figures/implementation/class-diagram.pdf>
+Package pdftex.def Info: assets/figures/implementation/class-diagram.pdf  used on input line 716.
+(pdftex.def)             Requested size: 310.82872pt x 335.3666pt.
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2626,7 +2631,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[62]) (./content/evaluation.tex
+[62]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2634,7 +2639,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[63]
+[63 <./assets/figures/implementation/class-diagram.pdf>]) (./content/evaluation.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2642,11 +2647,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[64
+[64]
+Chapter 7.
+[65
 
 ]
-Chapter 7.
-[65]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -2723,12 +2728,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [74]
-<assets/figures/evaluation/example1/heatmap-gt.png, id=1854, 1204.5pt x 602.25pt>
+<assets/figures/evaluation/example1/heatmap-gt.png, id=1874, 1204.5pt x 602.25pt>
 File: assets/figures/evaluation/example1/heatmap-gt.png Graphic file (type png)
 <use assets/figures/evaluation/example1/heatmap-gt.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/heatmap-gt.png  used on input line 619.
 (pdftex.def)             Requested size: 418.25368pt x 209.12733pt.
-<assets/figures/evaluation/example1/heatmap.png, id=1855, 1204.5pt x 602.25pt>
+<assets/figures/evaluation/example1/heatmap.png, id=1875, 1204.5pt x 602.25pt>
 File: assets/figures/evaluation/example1/heatmap.png Graphic file (type png)
 <use assets/figures/evaluation/example1/heatmap.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/heatmap.png  used on input line 621.
@@ -2750,12 +2755,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [76 <./assets/figures/evaluation/example1/heatmap-gt.png (PNG copy)> <./assets/figures/evaluation/example1/heatmap.png (PNG copy)>]
-<assets/figures/evaluation/example1/smca-gt.png, id=1866, 1806.75pt x 602.25pt>
+<assets/figures/evaluation/example1/smca-gt.png, id=1886, 1806.75pt x 602.25pt>
 File: assets/figures/evaluation/example1/smca-gt.png Graphic file (type png)
 <use assets/figures/evaluation/example1/smca-gt.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/smca-gt.png  used on input line 639.
 (pdftex.def)             Requested size: 418.25368pt x 139.41516pt.
-<assets/figures/evaluation/example1/smca.png, id=1867, 2409.0pt x 1204.5pt>
+<assets/figures/evaluation/example1/smca.png, id=1887, 2409.0pt x 1204.5pt>
 File: assets/figures/evaluation/example1/smca.png Graphic file (type png)
 <use assets/figures/evaluation/example1/smca.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/smca.png  used on input line 641.
@@ -2769,37 +2774,37 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [77 <./assets/figures/evaluation/example1/smca-gt.png (PNG copy)> <./assets/figures/evaluation/example1/smca.png (PNG copy)>]
-<assets/figures/evaluation/scene-0563-f24_gt.pdf, id=1875, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0563-f24_gt.pdf, id=1896, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0563-f24_gt.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0563-f24_gt.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0563-f24_gt.pdf  used on input line 674.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0563-f24_s1.pdf, id=1876, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0563-f24_s1.pdf, id=1897, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0563-f24_s1.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0563-f24_s1.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0563-f24_s1.pdf  used on input line 675.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0563-f24_s2.pdf, id=1877, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0563-f24_s2.pdf, id=1898, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0563-f24_s2.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0563-f24_s2.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0563-f24_s2.pdf  used on input line 676.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0782-f29_gt.pdf, id=1878, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0782-f29_gt.pdf, id=1899, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0782-f29_gt.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0782-f29_gt.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0782-f29_gt.pdf  used on input line 678.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0782-f29_s1.pdf, id=1879, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0782-f29_s1.pdf, id=1900, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0782-f29_s1.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0782-f29_s1.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0782-f29_s1.pdf  used on input line 679.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0782-f29_s2.pdf, id=1880, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0782-f29_s2.pdf, id=1901, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0782-f29_s2.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0782-f29_s2.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0782-f29_s2.pdf  used on input line 680.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/legend.pdf, id=1881, 523.47382pt x 60.1102pt>
+<assets/figures/evaluation/legend.pdf, id=1902, 523.47382pt x 60.1102pt>
 File: assets/figures/evaluation/legend.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/legend.pdf>
 Package pdftex.def Info: assets/figures/evaluation/legend.pdf  used on input line 684.
@@ -3078,18 +3083,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 49688 strings out of 467525
- 1054361 string characters out of 5418983
- 2145594 words of memory out of 5000000
- 77004 multiletter control sequences out of 15000+600000
+ 49697 strings out of 467525
+ 1054790 string characters out of 5418983
+ 2145838 words of memory out of 5000000
+ 77012 multiletter control sequences out of 15000+600000
  771238 words of font info for 270 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  104i,17n,111p,1252b,3175s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplr.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplri.pfb>
-Output written on build/main.pdf (126 pages, 3215213 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xbtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplr.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplri.pfb>
+Output written on build/main.pdf (126 pages, 3230180 bytes).
 PDF statistics:
- 2496 PDF objects out of 2984 (max. 8388607)
- 2204 compressed objects within 23 object streams
- 813 named destinations out of 1000 (max. 500000)
- 902 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2518 PDF objects out of 2984 (max. 8388607)
+ 2221 compressed objects within 23 object streams
+ 814 named destinations out of 1000 (max. 500000)
+ 907 words of extra memory for PDF output out of 10000 (max. 10000000)
 
