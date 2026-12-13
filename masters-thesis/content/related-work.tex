@@ -82,15 +82,6 @@ the position of that cell, so that the decoder begins from a hypothesis that dep
 and not from merely a constant embedding. \emph{This is the mechanism that replaces the
 learned query embedding of ViP3D in the present work.}
 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{assets/figures/related/transfusion.png}
-    \caption{Overview of TransFusion~\cite{Bai2022TransFusion} pipeline. The model relies on standard 3D and 2D backbones to extract LiDAR BEV feature map and
-    image feature map. The detection head consists of two sequential transformer decoder layers.}
-\end{figure}
-
-
 \section{Attention-Based Camera-LiDAR Fusion}
 \label{sec:rw-fusion}
 
@@ -112,6 +103,13 @@ the features of each image along the vertical axis, so that one image column bec
 observation that a \ac{bev} location maps to a column by camera geometry and that a column rarely holds
 more than one object. The \ac{bev} cells then attend to those columns, the result is averaged over the
 cameras, and a second heatmap predicted from it is combined with the \ac{lidar} one.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{assets/figures/related/transfusion.png}
+    \caption{Overview of TransFusion~\cite{Bai2022TransFusion} pipeline. The model relies on standard 3D and 2D backbones to extract LiDAR BEV feature map and
+    image feature map. The detection head consists of two sequential transformer decoder layers.}
+\end{figure}
 
 \section{Trajectory Decoding from Agent Features}
 \label{sec:rw-decoding}

@@ -843,15 +843,6 @@ The camera layer is, however, more expensive than a layer of ViP3D.
     \end{tabular}
 \end{table}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics{assets/figures/design/overview.pdf}
-    \caption[Architecture of \modelname]{Architecture of \modelname following the design
-    presented in this chapter.}
-    \label{fig:design-overview}
-\end{figure}
-
-
 
 % ============================================================================
 \subsection{Training methodology}
@@ -946,4 +937,12 @@ Our model uses the strongest peaks of a class-wise heatmap predicted from the \a
 This approach ensures that the initialization is based on the current frame's data, possibly allowing for more efficient detection, tracking, and prediction of trajectories.
 The design ensures that only new objects are initialized, with suppression around active tracks. The six camera layers of ViP3D are replaced by two types of layers:
 one that reads the \ac{bev} map at the reference point and attends the queries to those features and another that attends the queries to the cameras through spatially modulated attention. 
-The model is trained in multiple stages, starting with the \ac{lidar} model and then training the camera layer on top of the frozen \ac{lidar} feature extractor.
+The design is sumamrized by the diagram~\ref{fig:design-overview}. The model is trained in multiple stages, starting with the \ac{lidar} model and then training the camera layer on top of the frozen \ac{lidar} feature extractor.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{assets/figures/design/overview.pdf}
+    \caption[Architecture of \modelname]{Architecture of \modelname}
+    \label{fig:design-overview}
+\end{figure}
