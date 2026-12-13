@@ -2,12 +2,15 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces TODO}}{6}{figure.2.1}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces TODO}}{8}{figure.2.2}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces TODO}}{10}{figure.2.3}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Pillar-based \ac {cnn} encoder that turns a point cloud into \ac {bev} feature maps.}}{8}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Taxonomy of modeling methods for trajectory prediction.}}{9}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Comparison of the modular pipeline (a) with end-to-end perception and prediction (b), where tracking runs inside or outside the loop.}}{10}{figure.2.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Overview of DETR3D~\blx@tocontentsinit {0}\cite {Wang2021DETR3D} method. The inputs to the model are a set of multi-view images, which are encoded by a ResNet and a FPN. Then, the model operates on a set of sparse object queries in which each query is decoded to a 3D reference point. 2D features are transformed to refine the object queries by projecting the 3D reference point into the image space.}}{18}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Overview of TransFusion~\blx@tocontentsinit {0}\cite {Bai2022TransFusion} pipeline. The model relies on standard 3D and 2D backbones to extract LiDAR BEV feature map and image feature map. The detection head consists of two sequential transformer decoder layers.}}{19}{figure.3.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Architecture of our model\xspace }}{41}{figure.5.1}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {7.1}{\ignorespaces LiDAR BEV heatmap of the first example. The upper image shows the ground-truth heatmap and the lower image the predicted heatmap, each as the maximum over the classes followed by the seven class channels.}}{76}{figure.7.1}%

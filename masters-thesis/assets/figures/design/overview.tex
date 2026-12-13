@@ -1,0 +1,73 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}   % same text font as the thesis
+\usepackage{eulerpx}     % same math font as the thesis
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,calc}
+
+\definecolor{newfill}{RGB}{222,235,247}
+\definecolor{newdraw}{RGB}{33,113,181}
+\definecolor{oldfill}{RGB}{240,240,240}
+\definecolor{olddraw}{RGB}{115,115,115}
+
+% title and grey subtitle of a block
+\newcommand{\blk}[2]{#1\\[-1pt]{\footnotesize\color{black!65}#2}}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    blk/.style={draw, rounded corners=2pt, align=center, minimum width=4.4cm,
+                minimum height=1.0cm, inner sep=2pt, line width=0.6pt},
+    new/.style={blk, fill=newfill, draw=newdraw},
+    old/.style={blk, fill=oldfill, draw=olddraw},
+    arr/.style={-{Stealth[length=2mm,width=1.6mm]}, line width=0.6pt, draw=black!75},
+    lbl/.style={font=\footnotesize, inner sep=1.5pt, text=black!75},
+    key/.style={minimum width=5mm, minimum height=3mm, inner sep=0pt},
+]
+
+% ---- main column -----------------------------------------------------------
+\node[new] (lidar) at (0, 0)     {\blk{LiDAR branch}{BEV feature map $\mathbf{F}$}};
+\node[new] (init)  at (0,-1.4)   {\blk{Query initialisation}{class-wise heatmap peaks}};
+\node[new] (l0)    at (0,-3.05)  {\blk{Decoder layer 0}{reads the BEV map $\mathbf{F}$}};
+\node[new] (l1)    at (0,-4.35)  {\blk{Decoder layer 1}{SMCA camera attention}};
+\node[old] (track) at (0,-5.95)  {\blk{Tracking update}{memory bank and QIM}};
+\node[old] (pred)  at (0,-7.45)   {\blk{Trajectory predictor}{$M$ trajectories per agent}};
+
+% ---- camera column and inputs ----------------------------------------------
+\node[old, dashed, minimum width=3.6cm] (cam) at (6.3,0) {\blk{ResNet-50 and FPN}{image features}};
+\node (pc)  at (0,1.15)   {Point cloud, $N_{\mathrm{sw}}$ sweeps};
+\node (img) at (6.3,1.15) {6 camera images};
+\node (map) at (6.3,-7.45) {HD-map lanes};
+
+% ---- decoder group ---------------------------------------------------------
+\node[draw=newdraw!70, rounded corners=4pt, inner sep=5pt, fit=(l0)(l1)] (dec) {};
+\node[lbl, anchor=west, align=left] at ($(dec.east)+(0.05,0)$) {fusion\\decoder};
+
+% ---- data flow -------------------------------------------------------------
+\draw[arr] (pc) -- (lidar);
+\draw[arr, dashed] (img) -- (cam);
+\draw[arr] (lidar) -- (init);
+\draw[arr] (init) -- node[lbl, right, pos=0.3] {$N_q$ slots} (l0);
+\draw[arr] (l0) -- (l1);
+\draw[arr] (l1) -- (track);
+\draw[arr] (track) -- node[lbl, right] {tracked agents} (pred);
+\draw[arr] (map) -- (pred);
+
+% BEV map to layer 0
+\draw[arr] (lidar.east) -- ++(0.7,0) |- node[lbl, right, pos=0.25] {$\mathbf{F}$} (l0.east);
+% image features to layer 1
+\draw[arr, dashed] (cam.south) |- (l1.east);
+% surviving tracks return as track queries in the next frame
+\draw[arr] (track.west) -- ++(-0.7,0) |- (l0.west);
+\node[lbl, rotate=90, anchor=south] at (-2.9,-4.5) {tracks into frame $t{+}1$};
+
+% ---- legend ----------------------------------------------------------------
+\node[new, key] (k1) at (4.4,-5.2) {};
+\node[lbl, anchor=west] at (k1.east) {added};
+\node[old, key] (k2) at (4.4,-5.7) {};
+\node[lbl, anchor=west] at (k2.east) {reused from ViP3D};
+\draw[arr, dashed] (4.15,-6.2) -- (4.65,-6.2);
+\node[lbl, anchor=west] at (4.65,-6.2) {camera added in Stage 2};
+\end{tikzpicture}
+\end{document}

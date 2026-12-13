@@ -2575,8 +2575,8 @@
       \strng{authornamehash}{6c286c716314f9dbb7be535d147998c2}
       \strng{authorfullhash}{96bcf03130862701311aac53431ab64b}
       \strng{authorfullhashraw}{96bcf03130862701311aac53431ab64b}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2697,8 +2697,8 @@
       \strng{authornamehash}{608c4e21fc480b883fcbc3db2257e406}
       \strng{authorfullhash}{52591f4ce637f9d70fddafdf168f83e6}
       \strng{authorfullhashraw}{52591f4ce637f9d70fddafdf168f83e6}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eprintclass}{cs.CV}
@@ -2881,8 +2881,8 @@
       \strng{authorfullhash}{4ccabcfdf9c34f3d9a88fdca5bb95dd5}
       \strng{authorfullhashraw}{4ccabcfdf9c34f3d9a88fdca5bb95dd5}
       \field{extraname}{2}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE International Conference on Computer Vision (ICCV)}
@@ -2907,8 +2907,8 @@
       \strng{authornamehash}{9ed32c5059c74c243ab6d851d2010faf}
       \strng{authorfullhash}{9ed32c5059c74c243ab6d851d2010faf}
       \strng{authorfullhashraw}{9ed32c5059c74c243ab6d851d2010faf}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Naval Research Logistics Quarterly}

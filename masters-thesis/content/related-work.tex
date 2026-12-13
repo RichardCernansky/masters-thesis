@@ -14,12 +14,11 @@ that the model inherits, continues with the components introduced by the \ac{lid
 the two works that preceded this thesis in taking ViP3D as the base model and extending it with the
 \ac{lidar} modality.
 
-
 \section{Query-Based Detection and Tracking}
 \label{sec:rw-queries}
 
 % DETR -> Deformable DETR -> DETR3D -> MOTR, ending at ViP3D as the baseline this work extends
-The architecture studied here descends from a line of work that removed many hand-designed components
+The architecture proposed in this work descends from a line of work that removed many hand-designed components
 like \ac{nms} procedure or anchor generation. DETR \cite{Carion2020DETR} formulates detection as the 
 direct prediction of a fixed-size set of object, in which a small number of learned queries attend to 
 the image features and a Hungarian matching assigns every query to at most one annotated object.  
@@ -36,6 +35,16 @@ outperforms the single-stage one \cite{Zhu2021DeformableDETR}.
 DETR3D carried the formulation into three dimensions by placing the reference point of each query in 3D space and projecting
 it into the available camera views, so that multi-view images are consumed without an intermediate dense
 depth estimate \cite{Wang2021DETR3D}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{assets/figures/related/detr3d.png}
+    \caption{Overview of DETR3D~\cite{Wang2021DETR3D} method. The inputs to the model are a set of multi-view images, which
+    are encoded by a ResNet and a FPN. Then, the model operates on a set of sparse object queries
+    in which each query is decoded to a 3D reference point. 2D features are transformed to refine
+    the object queries by projecting the 3D reference point into the image space.}
+    \label{fig:rw-detr3d}
+\end{figure}
 
 The step from detection to tracking was taken by MOTR, which keeps a query alive across frames instead
 of detecting the same object independently in each one. The identity of an object is then carried by the
@@ -55,7 +64,7 @@ camera images to the predicted trajectories and that contains no thresholded int
 % PointPillars, SECOND, CenterPoint, and the first stage of TransFusion (heatmap -> queries)
 %TODO: add other lidar backbones 
 
-ViP3D perceives the scene through cameras alone, so its queries are initialised from a fixed learned
+ViP3D perceives the scene only through cameras, so its queries are initialised from a fixed learned
 embedding that is identical in every frame regardless of what the scene contains. Replacing that embedding
 requires a representation of the point cloud and a way of reading object hypotheses out of it.
 
@@ -72,6 +81,14 @@ object queries whose content is sampled from the \ac{bev} feature} at the peak a
 the position of that cell, so that the decoder begins from a hypothesis that depends on the input
 and not from merely a constant embedding. \emph{This is the mechanism that replaces the
 learned query embedding of ViP3D in the present work.}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{assets/figures/related/transfusion.png}
+    \caption{Overview of TransFusion~\cite{Bai2022TransFusion} pipeline. The model relies on standard 3D and 2D backbones to extract LiDAR BEV feature map and
+    image feature map. The detection head consists of two sequential transformer decoder layers.}
+\end{figure}
 
 
 \section{Attention-Based Camera-LiDAR Fusion}

@@ -17,13 +17,6 @@ systematic classification, such as the modality and the representation of the in
 produced output, or the paradigm by which prediction is integrated with perception. Here the modeling
 methods are classified according to the categorization presented in \cite{madjid2025survey}.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{assets/figures/tp-methods.png}
-    \caption{TODO}
-    \label{fig:sota-taxonomy}
-\end{figure}
-
 \subsection{Physics-Based Methods}
 \label{subsec:sota-physics}
 
@@ -85,10 +78,10 @@ prediction.
 
 \label{subsec:sota-dl}
 Various Deep Learning methods perform successfully in learning motion dynamics and now dominate trajectory
-prediction. The field moved through recurrent architectures around 2018, convolutional and graph-based
-ones between 2019 and 2021, and attention-based ones from 2021 onwards, each family addressing a
-limitation of the previous one. Their strengths and limitations differ mainly according to their
-architectural design.
+prediction. Recurrent architectures were introduced around 2018, convolutional and graph-based
+ones between 2019 and 2021, and attention-based ones from 2021 onwards. Their strengths and limitations differ mainly according to their
+architectural design, so they are used often orchestrated together so that together 
+they can improve the abilities of the model.
 
 \textbf{Recurrent Neural Networks}
 
@@ -117,8 +110,8 @@ geometry and traffic rules reach the network through the same convolutions as th
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\linewidth]{assets/figures/pillars-cnn.png}
-    \caption{TODO}
+    \includegraphics[width=0.6\linewidth]{assets/figures/background/pillars-cnn.png}
+    \caption{Pillar-based \ac{cnn} encoder that turns a point cloud into \ac{bev} feature maps.}
     \label{fig:sota-pillars-cnn}
 \end{figure}
 
@@ -151,6 +144,13 @@ long-horizon prediction, but they are highly sensitive to training stability
 and demand extensive tuning and warm-up \cite{madjid2025survey}.
 Transformer systems pair a strong scene encoder with multi-modal decoders and explicit
 interaction and map context \cite{Liu2021mmTransformer,Ngiam2021SceneTransformer}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{assets/figures/background/tp-methods.png}
+    \caption{Taxonomy of modeling methods for trajectory prediction.}
+    \label{fig:sota-taxonomy}
+\end{figure}
 
 \section{Prediction Paradigms}
 \label{sec:sota-paradigms}
@@ -196,15 +196,17 @@ real-time deployment in dense scenes \cite{madjid2025survey}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{assets/figures/joint-learning.png}
-    \caption{TODO}
+    \includegraphics[width=\linewidth]{assets/figures/background/joint-learning.png}
+    \caption{Comparison of the modular pipeline (a) with end-to-end perception and prediction (b), where tracking runs inside or outside the loop.}
     \label{fig:sota-paradigms}
 \end{figure}
+
+Tracking out of the loop runs after the network on its outputs, so the predictor does not see a track history.
+Tracking in the loop runs inside the network, so the predictor has the tracked history of each object at its disposal.
 
 % TODO: Maybe add if enough space and time
 % \section{Scene Representation and Sensor Fusion}
 % \label{sec:sota-fusion}
-
 
 \section{Datasets}
 \label{sec:sota-datasets}
@@ -249,13 +251,13 @@ NuScenes defines an official prediction benchmark on exactly the
 sequences it annotates, and it is the dataset on which the end-to-end models discussed in
 Section~\ref{sec:sota-paradigms} report their results.
 
-TODO: add table with datasets if training on multiple datasets, and also edit metrics if needed
+% TODO: add table with datasets if training on multiple datasets, and also edit metrics if needed
 
 
 \section{Evaluation Metrics}
 \label{sec:sota-metrics}
 
-A jointly trained model has to be judged on every task it solves, so three families of metrics are
+A jointly trained model has to be evaluated on every task it is trying to solve, so three families of metrics are
 reported. The detection metrics measure how well the objects present in the scene are identified, the
 tracking metrics measure how reliably their identities are maintained over time, and the trajectory
 prediction metrics measure how well their future motion is anticipated. All three families are built on a

@@ -37,16 +37,6 @@ The \ac{lidar} part of stage 1 is
 added, stage 2 replaces the learned query embedding of ViP3D, and stage 3 replaces its six-layer camera
 decoder. The stages 4 and 5 follow ViP3D implementation.
 
-%figure: Block scheme of the complete \modelname architecture. Two input branches at the top: the point cloud
-% passes the LiDAR branch and becomes the BEV feature map, the six camera images pass ResNet-50 and the FPN and
-% become multi-level image features. The BEV map feeds the class-wise heatmap head, whose strongest peaks become
-% the queries of the empty slots, joined by the track queries carried from the previous frame. All queries pass
-% decoder layer 0 (BEV read) and decoder layer 1 (SMCA camera attention), each followed by its prediction branches.
-% The output goes to the memory bank and the query interaction module, which return the track queries for the
-% next frame, and the embeddings of tracked agents go with the HD-map lanes to the trajectory predictor.
-% Mark the parts added by this thesis (heatmap head, query initialisation, two-layer decoder) in a distinct colour.
-% The figure presentation/figures/initvip_architecture.png can serve as a starting point.
-
 The symbols used throughout the chapter are listed in Table~\ref{tab:design-notation}. The values they take
 in the experiments are given in Tables~\ref{table:base-config-model} and~\ref{table:base-config-train}.
 
@@ -852,6 +842,14 @@ The camera layer is, however, more expensive than a layer of ViP3D.
         \bottomrule
     \end{tabular}
 \end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics{assets/figures/design/overview.pdf}
+    \caption[Architecture of \modelname]{Architecture of \modelname following the design
+    presented in this chapter.}
+    \label{fig:design-overview}
+\end{figure}
 
 
 
