@@ -1,32 +1,31 @@
 \chapter{Conclusion}
 \label{chapter:conclusion}
-The thesis so far attempted to improve trajectory prediction task for autonomous systems by introducing 
-an approach for the task using a novel \ac{e2e} \ac{dl} architecture. This chapter provides a summary 
-of the work that has been done so far and the proposes future work based on the results achieved.
+This thesis set out to improve trajectory prediction for autonomous systems by introducing 
+an approach for the task using a novel \ac{e2e} \ac{dl} architecture. This final part provides a summary 
+of the work that has been done so far and proposes future work based on the results achieved.
 
 % Summary of the whole Thesis work
 \section{Summary}
 \label{sec:conclusion-summary}
-We began the work with an introduction into the problem of trajectory predictioon, the motivation 
+We began the work with an introduction to the problem of trajectory prediction, the motivation 
 and the goal of the task. Chapter~\ref{chapter:sota} gave an overview of trajectory prediction methods,
-from physics-based to learning-based ones, and compared the modular detect, track, predict paradigm with
+from physics-based to learning-based ones, and compared the modular detect-track-predict paradigm with
 the \ac{e2e} paradigm, in which perception and prediction are learned jointly. It also described the 
 common datasets available and the detection, tracking and trajectory prediction metrics. 
-Chapter~\ref{chapter:related} reviewed the directly related work to this thesis including query-based
-detection and tracking literature, \ac{lidar} backbones, existing initialisation approaches 
-fusion mechanism and trajectory decoding from the agent features. Several gaps followed from the analysis,
-mainly the inexistence of the initialisation of the queries from the input instead of random learned positions
-same for all scenes. 
+Chapter~\ref{chapter:related} reviewed the work directly related to this thesis, including query-based
+detection and tracking literature, \ac{lidar} backbones, existing initialisation approaches, 
+fusion mechanisms and trajectory decoding from the agent features. Several gaps followed from the analysis,
+mainly that end-to-end models do not initialise their queries from the input but from learned embeddings
+that are the same for all scenes. 
 
-Our model builds around ViP3d \cite{Gu2023ViP3D} and its codebase with our extentions added into it.
+Our model builds on ViP3D \cite{Gu2023ViP3D} and its codebase with our extensions added into it.
 A PointPillars backbone~\cite{Lang2019PointPillars}
 encodes the point cloud into a \ac{bev} feature map, and a heatmap head predicts one heatmap channel per class
 from it. The strongest peaks away from the active tracks give the new queries both their reference points and
 their content. The six camera layers of ViP3D are replaced by a two-layer decoder. The first layer reads the
-\ac{bev} map at the reference point and additional offsets if enabled. The second layer attends to the six
-camera views with \ac{smca}. The model is trained in 2 stages. Stage~1 trains the \ac{lidar} model, and Stage~2 freezes its \ac{lidar} feature extractor and trains
+\ac{bev} map at the reference point and, if enabled, at additional offset points. The second layer attends to the six
+camera views with \ac{smca}. The model is trained in two stages. Stage~1 trains the \ac{lidar} model, and Stage~2 freezes its \ac{lidar} feature extractor and trains
 the camera layer on top of it.
-
 
 The experiments on nuScenes (Chapter~\ref{chapter:experiments-and-evaluation}) varied the batch size, the
 number of aggregated sweeps, the number of sampling points and the camera layer. With respect to Objective~1,
@@ -39,7 +38,7 @@ respect to Objective~3, a decoder of two layers instead of six was enough to out
 prediction. The Stage~1 model has 7.24\,M parameters against the 39.46\,M of ViP3D and needs 29.5\,ms per
 frame, less than half of its 63.8\,ms, while the camera branch adds 42.5\,ms and brings the Stage~2 model to
 72.0\,ms. Compared with the existing methods, our models predict the most accurate trajectories for the agents
-they detect, and the Stage~2 model reaches the second best \ac{epa}. Their main weakness is the detection, as
+they detect, and the Stage~2 model reaches the second-best \ac{epa}. Their main weakness is the detection, as
 their \ac{map} of at most 0.148 stays far below the 0.446 of ViP3D and the 0.631 of Li-ViP3D++, and the less
 represented classes are hardly detected at all.
 
@@ -47,7 +46,7 @@ In conclusion, initialising the agent queries from the point cloud is a viable a
 learned queries in \ac{e2e} trajectory prediction. A lightweight \ac{lidar} model predicts more accurate
 trajectories than the camera-based ViP3D at less than half of its latency, while the camera adds a moderate
 improvement at a high computational cost. The remaining limitations lie mainly in the quality of the \ac{lidar}
-features and therefore in the detection. It will be addressed in the future work.
+features and therefore in the detection. These will be addressed in future work.
 
 \section{Future Work}
 \label{sec:conclusion-future-work}

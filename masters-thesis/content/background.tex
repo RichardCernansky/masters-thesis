@@ -3,10 +3,10 @@
 \label{chapter:sota}
 
 Trajectory prediction has a rich history of methods. The early approaches described the motion of traffic agents with 
-physical laws extrapolating their current state into the future. As the scenes to be handled grew mre complex and large
+physical laws extrapolating their current state into the future. As the scenes to be handled grew more complex and large
 amounts of recorded driving data became available, the focus gradually moved to \ac{ml} methods that learn the motion patterns, 
-the intentions of the agents and their interactions directly from data~\cite{huang2022survey}. Today, prediction is becoming 
-inclined towards learning jointly with perception in \ac{e2e} models. This chapter gives an overview of this development,
+the intentions of the agents and their interactions directly from data~\cite{huang2022survey}. Today, prediction is increasingly 
+learned jointly with perception in \ac{e2e} models. This chapter gives an overview of this development,
 together with the datasets and the metrics by which the methods are evaluated. 
 
 \section{Taxonomy of Trajectory Prediction Methods}
@@ -21,13 +21,13 @@ methods are classified according to the categorization presented in \cite{madjid
 \label{subsec:sota-physics}
 
 These rely on kinematic or dynamic models of motion, using physical equations to extrapolate
-future positions and not accounting for uncertainty. They are the oldest family in the field, built up on
+future positions and not accounting for uncertainty. They are the oldest family in the field, built on
 estimators formulated between the 1960s and the 2000s. Examples include constant-velocity and
 constant-acceleration models (Single-Trajectory simulation), applied to vehicle path prediction and to
 collision warning in the early 2000s \cite{Lin2000VehicleDynamics,Miller2002Collision}.
 The Kalman filter, formulated in 1960 \cite{Kalman1960}, addresses the uncertainty limitation of the
 previous models by modeling the vehicle's state as a Gaussian distribution. It predicts trajectories as a
-two step process of filtering (denoising current state from noisy measurements) and forecasting. Monte Carlo
+two-step process of filtering (estimating the current state from noisy measurements) and forecasting. Monte Carlo
 methods, and in particular the particle filter introduced in 1993 \cite{Gordon1993Bootstrap}, drop the
 linearity and Gaussianity assumptions of the Kalman filter by approximating the state distribution with a
 set of weighted samples propagated through the motion model, which permits arbitrarily shaped and multimodal
@@ -36,10 +36,10 @@ but they struggle with complex maneuvers or sudden behavior changes since they l
 understanding. Some variants combine multiple motion models to handle different maneuvers
 (Multiple-Model methods), a family surveyed comprehensively in 2005 \cite{Li2005MultipleModel}.
 
-\subsection{Learning-based methods}
+\subsection{Learning-Based Methods}
 \label{subsec:sota-learning}
 
-Unlike physics-based, learning-based methods learn the motion dynamics from data.
+Unlike physics-based methods, learning-based ones learn the motion dynamics from data.
 Here, three groups of approaches are mentioned. 
 
 \subsubsection{Classical Machine Learning Methods}
@@ -54,7 +54,7 @@ trajectory prediction in 2012 \cite{Wiest2012GMM}, followed by \acp{hmm} for man
 uncertainty to a degree (e.g., an \ac{hmm} can model discrete maneuver states, \acp{gp}
 provide a distribution over trajectories). However, their
 capacity to model very complex, high-dimensional scenarios is limited compared to modern
-deep nets.
+deep neural networks.
 
 \subsubsection{Reinforcement Learning Methods}
 \label{subsec:sota-rl}
@@ -67,7 +67,7 @@ recovers it from expert demonstrations and uses it to regularise the predictor \
 trajectories \cite{Qi2020Imitative}, both lines reaching trajectory prediction around 2020.
 \Ac{rl}-based predictors can naturally handle multi-agent interactions by
 modeling how agents might react to each other, and can ensure physically feasible outputs through learned
-policy constraints. However, \ac{rl} methods can require large amount of data, are harder to train and stabilize, and
+policy constraints. However, \ac{rl} methods can require a large amount of data, are harder to train and stabilize, and
 historically have been more common in planning than in pure trajectory forecasting. They are
 an active research area for capturing game-theoretic interactions and long-horizon planning in
 prediction.
@@ -77,18 +77,17 @@ prediction.
 \subsubsection{Deep Learning Methods}
 
 \label{subsec:sota-dl}
-Various Deep Learning methods perform successfully in learning motion dynamics and now dominate trajectory
+Various \ac{dl} methods perform successfully in learning motion dynamics and now dominate trajectory
 prediction. Recurrent architectures were introduced around 2018, convolutional and graph-based
 ones between 2019 and 2021, and attention-based ones from 2021 onwards. Their strengths and limitations differ mainly according to their
-architectural design, so they are used often orchestrated together so that together 
-they can improve the abilities of the model.
+architectural design, so they are often combined to complement each other.
 
 \textbf{Recurrent Neural Networks}
 
 \Acp{rnn} and \ac{lstm} capture temporal history via hidden states updated across timesteps. They are able
-to effectively capture temporal patterns for trajectory prediction task. Historically, single recurrent
-models were used to map past trajectories to future paths \cite{Hoy2018Pedestrian}, however recent works
-facilitate groups or stacks of multiple models \cite{Xin2018DualLSTM} or employ them for one of the subtasks
+to effectively capture temporal patterns for the trajectory prediction task. Historically, single recurrent
+models were used to map past trajectories to future paths \cite{Hoy2018Pedestrian}, while recent works
+combine several models into groups or stacks \cite{Xin2018DualLSTM} or employ them for one of the subtasks
 like detection \cite{Shao2023ReasonNet}. They converge reliably and can be trained autoregressively, in the
 same mode in which they are later run at inference, but they lack spatial reasoning and struggle with
 long-range temporal dependencies \cite{Liu2021DLSurvey}.
@@ -117,7 +116,7 @@ geometry and traffic rules reach the network through the same convolutions as th
 
 \Acp{tcn} are able to model temporal dependencies through the
 causal convolution layers that preserve the temporal order \cite{Nikhil2019CNN}. They extract spatial
-features from image-like inputs such as \ac{bev} or rasterised maps efficiently and enable for fast inference, 
+features from image-like inputs such as \ac{bev} or rasterised maps efficiently and enable fast inference, 
 although the fixed grid on which they operate represents the individual agents only implicitly and is more
 expensive than a vectorised encoding of the same scene \cite{Liu2021DLSurvey}.
 
@@ -140,7 +139,7 @@ information through a hidden state \cite{Liu2021mmTransformer}. Since attending 
 and map elements at once is expensive, practical models factorise the attention along these axes and decode
 the future with a set of learned queries that produce several trajectories in parallel
 \cite{Wayformer2022}. Their capacity for long-term dependencies makes them particularly promising for
-long-horizon prediction, but they are highly sensitive to training stability
+long-horizon prediction, but they are prone to unstable training
 and demand extensive tuning and warm-up \cite{madjid2025survey}.
 Transformer systems pair a strong scene encoder with multi-modal decoders and explicit
 interaction and map context \cite{Liu2021mmTransformer,Ngiam2021SceneTransformer}.
@@ -162,9 +161,9 @@ largely follow from this choice.
 
 \subsection{Modular (Detect-Track-Predict)}
 \label{subsec:sota-modular}
-This approach has been of the most common so far implemented in the literature. The paradigm consists 
-of sequential steps of detection, tracking and prediction, which were independently under an extensive research. First, the sensor data is captured and
-detector localizes the objects present in the scene, usually as a set of bounding boxes with the
+This has so far been the most common approach in the literature. The paradigm consists 
+of sequential steps of detection, tracking and prediction, each of which has been studied extensively on its own. First, the sensor data are captured and
+a detector localises the objects present in the scene, usually as a set of bounding boxes with the
 corresponding class labels, either from \ac{lidar} point clouds \cite{Yin2021CenterPoint} or from camera
 images \cite{Wang2021DETR3D}. The tracking module then associates these detections across consecutive
 frames \cite{Kalman1960}, opening a tracklet for every newly observed object and preserving its identity as
@@ -172,7 +171,7 @@ the scene evolves. Finally, the prediction module consumes the active tracklets 
 positions of the corresponding agents \cite{madjid2025survey}, commonly by encoding them together with the
 map in a vectorised form \cite{VectorNet2020,Liang2020LaneGCN}.
 Even though this sequential decomposition is intuitive and each module can be developed and debugged
-separately, the stages are optimised in isolation which causes errors to propagate 
+separately, the stages are optimised in isolation, which causes errors to propagate 
 across modules and results in suboptimal performance due to the lack of end-to-end optimization \cite{hu2025survey}.
 
 \subsection{Joint Learning (End-to-End Perception \& Prediction)}
@@ -244,7 +243,7 @@ their annotations support perception, forecasting, or both.
 \end{itemize}
 
 
-NuScenes is mainly used for experiments reported in this thesis. A jointly trained perception and prediction
+NuScenes is used in this work. A jointly trained perception and prediction
 model needs synchronized raw \ac{lidar} and camera data, 3D boxes, object identities that persist across
 frames so that tracking can be supervised, and future trajectories, all annotated on the same sequences.
 NuScenes defines an official prediction benchmark on exactly the
@@ -270,15 +269,14 @@ in different ways.
 The protocol used throughout this thesis is the one defined with nuScenes \cite{Caesar2020nuScenes} and 
 summarized in \cite{Valverde2025Detection}. A
 predicted box is matched to a ground-truth box of the same class when the distance between their centres on
-the ground plane is below a threshold \(d\). Unlike intersection over union, it avoids penalising small objects disproportionately. Matching is \emph{greedy} over
+the ground plane is below a threshold \(d\). Unlike intersection over union, the centre distance does not penalise small objects disproportionately. Matching is \emph{greedy} over
 predictions sorted by decreasing confidence, and every ground-truth box can be matched at most once. The
 outcome of this assignment defines the counts:
 
 \begin{itemize}
     \item a \emph{true positive} is a prediction matched to a ground-truth box within threshold \(d\),
     \item a \emph{false positive} is a prediction that finds no such match, either because nothing is there
-    or because the object was already claimed by a higher scoring prediction,
-    \item a \emph{true negative} is a correctly reported negative, absence of any detection. 
+    or because the object was already claimed by a higher-scoring prediction,
     \item a \emph{false negative} is a ground-truth box left without any matching prediction.
 \end{itemize}
 
@@ -338,7 +336,7 @@ Based on these, the following performance metrics are defined:
 
 \label{subsec:sota-metrics-track}
 
-Tracking is as well evaluated with the protocol of the nuScenes tracking benchmark \cite{Caesar2020nuScenes}.
+Tracking is likewise evaluated with the protocol of the nuScenes tracking benchmark \cite{Caesar2020nuScenes}.
 Predictions are matched to ground-truth objects frame by frame with the same centre distance criterion as
 in detection, but the assignment now also has to be consistent in time, because a tracker is required to
 keep the same identity attached to the same object. The matching therefore proceeds in two stages: a
@@ -352,7 +350,6 @@ matching on the centre distance. What is understood as a \emph{true positive} th
     \item a \emph{false positive} is a track that is matched to no ground-truth object, so the tracker is
     following something that does not exist,
     \item a \emph{false negative} is a ground-truth object that no track reached in this frame,
-    \item a \emph{true negative} is a correctly reported negative, absence of any detection. 
     \item an \emph{\acf{ids}} is a ground-truth object matched to a track whose identity differs from the one it
     carried before. A track that
     is lost and later recovered under a new identity therefore produces an \acs{ids} even though every
@@ -408,7 +405,7 @@ an identity through occlusions that the sensor itself did not observe. The track
         N_{\mathrm{traj}} = \mathrm{MT} + \mathrm{PT} + \mathrm{ML},
         \label{eq:traj-partition}
     \end{equation}
-    where each count refers to whole trajectories and \(N_{\mathrm{traj}}\) are all annotated trajectories that survive the evaluation filters.
+    where each count refers to whole trajectories and \(N_{\mathrm{traj}}\) is the number of annotated trajectories that survive the evaluation filters.
 
      A \textbf{fragmentation} is counted 
     whenever a correctly followed trajectory is interrupted and later resumed. The

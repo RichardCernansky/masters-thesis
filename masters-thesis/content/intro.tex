@@ -3,18 +3,18 @@
 
 \pagenumbering{arabic}
 
-In recent years, deep learning and computer vision methods have made significant advancements in the analysis 
-of dynamic scenes and their applications in autonomous systems. The development int fields such as autonomous 
+In recent years, \ac{dl} and computer vision methods have made significant advancements in the analysis 
+of dynamic scenes and their applications in autonomous systems. The development in fields such as autonomous 
 driving systems and robotics depends on solving tasks like object detection, object tracking, segmentation, and 
-trajectory prediction. Specifically, \ac{avs} revolutionize transportantion by saving drivers' time, improving safety and
+trajectory prediction. Specifically, \ac{avs} revolutionize transportation by saving drivers' time, improving safety and
 possibly mitigating congestion on the roads. 
 Current autonomous driving systems consist of multiple tasks such as perception,
-tracking, prediction, planning and control \cite{chen2024end}. Perception task is responsible for detecting and understanding
+tracking, prediction, planning and control \cite{chen2024end}. The perception task is responsible for detecting and understanding
 the objects within the environment including their categorization, location and size estimation. The tracking objective
-uses the detections from perception to find the relationships between objects across the frames in scene. The prediction 
-modules then process this tracking information in order to forecast future positions. The planning generates and optimal path
-and control modules prepare actuator commands which execute the motion.
-Autonomous systems should therefore be able to perceive and predict their future behavior so that the 
+uses the detections from perception to find the relationships between objects across the frames of a scene. The prediction 
+modules then process this tracking information in order to forecast future positions. The planning module generates an optimal path,
+and the control module prepares actuator commands which execute the motion.
+Autonomous systems should therefore be able to perceive other traffic participants and predict their future behaviour so that the
 vehicle can reliably navigate the environment.
 
 \section{Motivation}
@@ -27,7 +27,7 @@ for driving in real-life scenarios. Industry recognizes the need for fast execut
 in prediction models to ensure robust operation in varied conditions \cite{Ettinger2021WOMD,Wayformer2022,ISO21448}. 
 Reliable trajectory prediction is therefore critical for safe autonomous driving and motivates intensive 
 research into methods that can forecast the multi-agent future with practical efficiency. For these reasons, this 
-thesis focuses on trajectory prediction, exploring how current state-of-the-art models could be modified or extended
+thesis focuses on trajectory prediction, exploring how current state-of-the-art models could be modified and extended
 to achieve better performance and efficiency.
 
 
@@ -36,7 +36,7 @@ Trajectory prediction is the task of forecasting the future motion of the traffi
 the ego vehicle. Its input is not a trajectory in the purely geometric sense, but rather the past states of
 these participants as they are captured in the environmental information collected by sensors,
 such as camera images, LiDAR point clouds, radar returns or HD maps providing lane geometry and traffic-rule
-priors. However, in this thesis only camera and LiDAR is employed. A model that relies on a single source 
+priors. This thesis uses camera, LiDAR and HD-map data. A model that relies on a single source 
 is unimodal, whereas a model that exploits several of them at
 once is considered multi-modal. In the latter case the measurements are heterogeneous in dimensionality,
 sampling rate and coordinate frame, so the features extracted from the individual sources have to be fused
@@ -74,26 +74,26 @@ challenges that this formulation raises.
 \subsection{Data Fusion}
 The information describing the scene comes from sources that are complementary but incompatible. Cameras
 provide dense semantic detail without depth and degrade at night, in glare or in poor lighting
-conditions, LiDAR provides accurate geometry but suffers in rain etc.
+conditions, while LiDAR provides accurate geometry but degrades in rain, snow or fog.
 These sources can be combined at the level of raw measurements (early), of learned features (intermediate) or of the individual predictions (late).
-Since every added modality costs latency and introduces noise the network is prone to overloading with parameters or can overspecialize 
+Every added modality costs latency and introduces noise, and the network may overspecialise
 on the most informative source and lose accuracy once the weather or illumination degrades it \cite{madjid2025survey}.
 
 \subsection{Dynamic Environments}
 Traffic is nonstationary, as density, weather, illumination and road layout change, so that the conditions
 met during deployment need not resemble those seen during development. The future is moreover not unique,
 since the same observed history is usually compatible with several maneuvers, and this aleatoric uncertainty
-originated in the erratic decisions of other drivers does not diminish with additional
+originating in the erratic decisions of other drivers does not diminish with additional
 data. Therefore the task requires a set of socially compliant
 trajectories produced in time for the planning stage \cite{madjid2025survey}.
 
 \subsection{Interaction Modeling}
 The motions of traffic participants are not independent and traffic signals constrain all of them, so that the joint
-future does not split into separate per-agent distributions. Capturing the agent to agent and the agent
-to map relations requires representations able to operate on a variable and unordered number of entities,
+future does not split into separate per-agent distributions. Capturing the agent-to-agent and agent-to-map
+relations requires representations able to operate on a variable and unordered number of entities,
 which is why structured formulations such as graphs and attention mechanisms prevail. Where these relations
 are modelled poorly, forecasts that appear plausible for each agent in isolation become inconsistent at the
-level of the scene comprising of multiple entities \cite{huang2022survey}.
+level of the scene consisting of multiple entities \cite{huang2022survey}.
 
 \subsection{Real-World Constraints}
 Prediction is one stage of a control loop closing at a fixed rate, which leaves it a budget of tens of
@@ -106,7 +106,7 @@ computational efficiency, as accuracy alone does not make a model deployable
 
 \section{Thesis Outline}
 Regarding the structure of the thesis, Chapter~\ref{chapter:sota} gives an overview of trajectory
-prediction, from physics-based to learning-based methods, compares the modular and the \ac{e2e} paradigm and
+prediction, from physics-based to learning-based methods, compares the modular and the \ac{e2e} paradigms and
 introduces the datasets and the detection, tracking and prediction metrics. Chapter~\ref{chapter:related}
 reviews the work on which the proposed model builds, namely query-based detection and tracking, \ac{lidar}
 backbones, camera fusion methods and trajectory

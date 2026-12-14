@@ -6,8 +6,7 @@ level of its components, the data that passes between them and the algorithms ex
 realisation in code is left to Chapter~\ref{chapter:implementation}. \modelname extends
 ViP3D \cite{Gu2023ViP3D} and reuses most of its pipeline, so the chapter first describes the parts of ViP3D
 that it reuses and then the parts that this thesis replaces or adds, which follow from the starting points of
-Section~\ref{sec:summary}. The chapter closes with the training methodology and an estimate of the time and memory
-complexity of every stage.
+Section~\ref{sec:summary}. The chapter ends with the training methodology.
 
 
 % ============================================================================
@@ -57,7 +56,7 @@ in the experiments are given in Tables~\ref{table:base-config-model} and~\ref{ta
         $H \times W$ & \ac{bev} grid \\
         $s$ & \ac{bev} cell size \\
         $C_{\mathrm{BEV}}$ & channels of the \ac{bev} feature map \\
-        $N_{\mathrm{sw}}$ & accumulated \ac{lidar} sweeps, the current one included \\
+        $N_{\mathrm{sw}}$ & preceding \ac{lidar} sweeps accumulated with the current one \\
         $P$ & sampling points per head in decoder layer 0 \\
         $N_{\mathrm{cam}}$ & cameras \\
         $h \times w$ & camera feature map read by the fusion layer \\
@@ -71,14 +70,14 @@ in the experiments are given in Tables~\ref{table:base-config-model} and~\ref{ta
 
 
 % ============================================================================
-\section{ViP3D pipeline components}
+\section{ViP3D Pipeline Components}
 \label{sec:design-vip3d}
 % ============================================================================
 
 This section describes the parts of ViP3D that \modelname reuses, namely the agent queries, the camera
 feature extraction, the prediction branches, the tracking modules and the trajectory predictor. The general
-idea of ViP3D was introduced in Section~\ref{chapter:related}, so the focus here is on how these parts
-operate and exchange data as it is important for understanding the changes that \modelname introduces.
+idea of ViP3D was introduced in Chapter~\ref{chapter:related}, so the focus here is on how these parts
+operate and exchange data, as this is important for understanding the changes that \modelname introduces.
 
 \subsection{Agent Queries and Track State}
 \label{subsec:design-state}
@@ -96,7 +95,7 @@ number of tracks alive at that moment. Each slot $i$ holds a state
 \end{equation}
 
 where $\mathbf{p}_i \in \mathbb{R}^D$ and $\mathbf{c}_i \in \mathbb{R}^D$ are the positional and the content
-half of the query, $\mathbf{r}_i \in \mathbb{R}^3$ is its reference point, $\mathbf{z}_i \in \mathbb{R}^3$ is
+halves of the query, $\mathbf{r}_i \in \mathbb{R}^3$ is its reference point, $\mathbf{z}_i \in \mathbb{R}^3$ is
 the logarithm of the width, length and height of its box, $\mathbf{h}_i \in \mathbb{R}^D$ is the output
 embedding of the last decoder layer, $\mathrm{id}_i$ is the identity of the object the slot follows or $-1$
 for an empty slot, $s_i$ is its score, and $\mathbf{B}_i \in \mathbb{R}^{L \times D}$ is a memory bank entry of its
@@ -165,7 +164,7 @@ with the weights $\lambda_{\mathrm{cls}}$ and $\lambda_{\mathrm{box}}$. Which ob
 predict, if any, is decided by the identity assignment of Algorithm~\ref{alg:design-assign}. With
 $\mathcal{S}$ the set of all slots of the frame, the tracks and the empty slots, $\mathcal{A} \subseteq \mathcal{S}$
 the slots that receive a target in this assignment and $\mathcal{P} \subseteq \mathcal{A}$
-those whose target $g_i$ is an annotated object ($\mathcal{P}$ is a subset because of situations where objects annotations are missing, such as occlusion), the two terms are
+those whose target $g_i$ is an annotated object ($\mathcal{P}$ is a subset because of situations where object annotations are missing, such as occlusion), the two terms are
 
 \begin{equation}
     \begin{aligned}
@@ -275,7 +274,7 @@ they are inherited from ViP3D unchanged.
 Every track keeps its last $L$ stored embeddings in $\mathbf{B}_i$. Once a track has at least one stored
 entry, its current output embedding $\mathbf{h}_i$ attends to them with multi-head attention, followed by a
 residual connection, layer normalisation and an \ac{ffn}, so that the embedding of a track is refined by its
-own history. A projection of the refined embedding is then appended to the bank as \acs{fifo} queue over the most 
+own history. A projection of the refined embedding is then appended to the bank as a \acs{fifo} queue over the most 
 recent history of the track.
 During training every frame is stored, while at inference a track stores an entry only every few frames,
 so at test time the bank spans a longer stretch of the past than it does in training.
@@ -351,13 +350,13 @@ their mean. Only tracks matched to an annotated agent with a valid future are su
 
 This section describes how the concept of ViP3D was changed in this thesis and delineates the methods employed
 in the replaced and added parts. It first states the requirements on these parts and then describes the \ac{lidar} branch,
-the query initialisation, the decoder, the camera visibility masks and the training.
+the query initialisation, the decoder and the training.
 
 \subsection{Requirements}
 \label{sec:design-requirements}
 % ============================================================================
 
-The following requirements apply to the parts that are replaced or added, and how these parts
+The following requirements apply to the parts that are replaced or added, and to how these parts
 are joined with the components reused from ViP3D. They follow from the gaps and the starting points of
 Section~\ref{sec:summary}.
 
@@ -404,8 +403,8 @@ These non-functional requirements constrain how the model has to be implemented.
 \label{sec:design-lidar}
 % ============================================================================
 
-The point cloud of the current frame is accumulated with the $N_{\mathrm{sw}} - 1$ preceding sweeps, so that
-$N_{\mathrm{sw}}$ sweeps enter the branch, and every point carries 5 features, its three coordinates,
+The point cloud of the current frame is accumulated with the $N_{\mathrm{sw}}$ preceding sweeps, so that
+$N_{\mathrm{sw}} + 1$ sweeps enter the branch, and every point carries 5 features, its three coordinates,
 its intensity and its time offset from the current sweep. Only the points within a fixed range around the
 vehicle are kept. Every \ac{lidar} branch turns this input into a \ac{bev}
 feature map
@@ -465,7 +464,7 @@ order of the model, which gives the logits $\hat{\mathbf{Y}} \in \mathbb{R}^{N_{
 
 The target heatmap is built from the annotated boxes. An object $n$ of class $k_n$ with centre $(x_n, y_n)$
 and rectangle of size $w_n \times l_n$ falls into the cell $(i_n, j_n)$ with $j_n = \lfloor (x_n - x_{\min}) / s
-\rfloor$ and $i_n = \lfloor (y_n - y_{\min}) / s \rfloor$ ($s$ being the cell size), and is marked by a Gaussian centered on that cell,
+\rfloor$ and $i_n = \lfloor (y_n - y_{\min}) / s \rfloor$ ($s$ being the cell size), and is marked by a Gaussian centred on that cell,
 whose radius is derived from the size of the rectangle. If two objects overlap in the same cell,
 the larger value is kept. The target heatmap is then 
 
@@ -494,7 +493,7 @@ Gaussian focal loss of CornerNet \cite{Law2018CornerNet},
 
 where $\hat{\mathbf{P}} = \sigma(\hat{\mathbf{Y}})$, $N_{\mathrm{pos}}$ is the number of cells with
 $Y_{k,i,j} = 1$, and $\alpha$ and $\beta$ are focusing exponents. The factor $(1 - Y)^{\beta}$ lowers the penalty on cells
-close to a centre, so the head is not punished for a peak that lands off near the center cell. Normalising by
+close to a centre, so the head is not punished for a peak that lands next to the centre cell. Normalising by
 $N_{\mathrm{pos}}$ makes the loss an average over objects for scenes with different numbers of objects.
 An example of the target and the predicted heatmap of one frame is shown in Figure~\ref{fig:heatmap-example1}.
 
@@ -507,11 +506,11 @@ An example of the target and the predicted heatmap of one frame is shown in Figu
 
 The empty slots of a frame are filled by Algorithm~\ref{alg:design-init}. The heatmap probabilities are
 first detached from the computation graph, since the selection of a cell is a discrete choice through which
-no gradient shall pass. Cells around every active track are then set to zero within a window of
+no gradient can pass. Cells around every active track are then set to zero within a window of
 $(2r_{\mathrm{s}} + 1) \times (2r_{\mathrm{s}} + 1)$ cells, so that a new query cannot be born on an object
 that a track already follows. A max-pooling with a small window keeps only the local maxima of every class, which acts as a cheap
 non-maximum suppression. It is skipped for bicycles and pedestrians, whose footprints are smaller than the
-pooling window and which often stand closer to each other than one window, so that suppression would potentially remove
+pooling window and which often stand closer to each other than one window, where suppression could remove
 real objects. The strongest cells are finally selected jointly over all classes and all positions, so that all
 the classes compete for the slots according to their scores.
 
@@ -537,7 +536,7 @@ embedding of the class,
 \end{equation}
 
 where $\mathbf{W}_{\mathrm{bev}} \in \mathbb{R}^{D \times C}$ and $\mathbf{e}_k \in \mathbb{R}^{D}$. The
-positional half is set equal to the content half at birth but the two halves diverge as soon as the \ac{qim} updates them and gives each
+positional half is set equal to the content half at birth, but the two halves diverge as soon as the \ac{qim} updates them and gives each
 its own update path.
 
 \begin{algorithm}[H]
@@ -574,12 +573,12 @@ its own update path.
 \paragraph{Integration with the tracker}
 \label{subsec:design-integration}
 
-The initialisation is inserted into ViP3D at the single place where an empty slot used to receive learned embedding. 
+The initialisation is inserted into ViP3D at the single place where an empty slot used to receive the learned embedding. 
 The properties of the integration can be summarized as follows:
 
 \begin{itemize}
     \item \textbf{Only empty slots are filled:} A slot with an identity keeps the query and the reference
-    point it carried from the previous frame preserving the history of the tracked object.
+    point it carried from the previous frame, preserving the history of the tracked object.
     \item \textbf{Birth is still decided by the tracker:} Placing a query on a peak does not create a track.
     In training the slot must still win the matching of Algorithm~\ref{alg:design-assign}, and at inference
     its score must still reach $\tau_{\mathrm{new}}$ in Algorithm~\ref{alg:design-lifecycle}. A weak peak
@@ -606,7 +605,7 @@ is described in the following pseudocode.
         $\{\mathbf{F}^m\} \gets \Call{CameraBranch}{\{I^m_t\}}$
         \State $\hat{\mathbf{Y}} \gets \Call{HeatmapHead}{\mathbf{F}}$
         \State \Call{InitQueries}{$\hat{\mathbf{Y}}, \mathbf{F}, \mathcal{S}$} \Comment{Algorithm~\ref{alg:design-init}}
-        \State decode all slots of $\mathcal{S}$ using multilayer transformer decoder \Comment{Section~\ref{sec:design-decoder}}
+        \State decode all slots of $\mathcal{S}$ with the fusion decoder \Comment{Section~\ref{sec:design-decoder}}
         \State update scores and identities \Comment{Algorithm~\ref{alg:design-lifecycle}}
         \State refine the embeddings of the slots with the memory bank
         \State $\mathcal{T}_t \gets$ the slots with $\mathrm{id} \geq 0$, their queries updated by the \ac{qim}
@@ -621,7 +620,7 @@ is described in the following pseudocode.
 % ============================================================================
 
 This subsection describes the shallower decoder of Starting point~2. It replaces the six
-camera layers of ViP3D with only up to two layers of different kinds. The first reads the \ac{bev} map and the second
+camera layers of ViP3D with at most two layers of different kinds. The first reads the \ac{bev} map and the second
 attends to the camera features, which follows the decoder of TransFusion \cite{Bai2022TransFusion} described
 in Section~\ref{sec:rw-fusion}. Both layers share the structure of a transformer decoder layer, namely
 self-attention among all queries, cross-attention to a sensor, and an \ac{ffn},
@@ -695,7 +694,7 @@ interpolation is differentiable with respect to the sampling position, the offse
 detection loss alone, and since each query reads a fixed number of points, the cost of the layer does not
 depend on the size of the \ac{bev} grid.
 
-\textbf{Sigle-point read} \\
+\textbf{Single-point read} \\
 With the offsets disabled, all points coincide with the reference point, so $\mathbf{c}_i = \mathbf{v}_i$
 and, because both $A_{ihp}$ and the gate weights sum to one, the layer reduces to a single bilinear read,
 
@@ -707,7 +706,7 @@ and, because both $A_{ihp}$ and the gate weights sum to one, the layer reduces t
 The single read relies on the reference point already lying on the object, since a new query is born on a
 heatmap peak and a track has just been moved onto its predicted position. The offsets, additionally, can reach the
 visible surfaces of the object, where more of its LiDAR points lie, when the cell under the box centre holds little
-evidence in a sparse map. Both the \emph{single-point read} and the \emph{multi-point read} version of the layer are evaluated in this thesis.
+evidence in a sparse map. Both the \emph{single-point read} and the \emph{multi-point read} versions of the layer are evaluated in this thesis.
 
 
 \paragraph{Layer 1, spatially modulated camera attention}
@@ -716,8 +715,8 @@ evidence in a sparse map. Both the \emph{single-point read} and the \emph{multi-
 The second layer reintroduces the camera through \ac{smca} \cite{Gao2021SMCA}, as proposed in Starting
 point~2. It is a multi-head attention with $H_{\mathrm{h}}$ heads, each attending with its own $D/H_{\mathrm{h}}$ channels. Unlike the
 projective cross-attention of ViP3D, which reads one point per camera, it attends to every position of a camera
-feature map. Gaussian centred on the projection of the reference point decides
-how much each position may contribute. It reads the pyramid level of the highest resolution (stride 8) whose map has
+feature map. A Gaussian centred on the projection of the reference point decides
+how much each position may contribute. It reads the pyramid level of the highest resolution (stride 8), whose map has
 $h \times w$ positions per camera.
 
 For each camera $m$, the reference point is projected into the image, which gives its position
@@ -737,7 +736,7 @@ cover on the feature map is measured, and
 where $\Delta u_m$ and $\Delta v_m$ are the horizontal and vertical extent in feature-map positions,
 measured only with the points in front of the camera, and $\varsigma_{\min}$ and $\varsigma_{\max}$ bound
 the width. A nearby car
-covers many positions and receives a wide Gaussian, a distant one a narrow Gaussian. The attention of each
+covers many positions and receives a wide Gaussian, while a distant one receives a narrow one. The attention of each
 head adds the logarithm of the Gaussian to the logits before the softmax,
 
 \begin{equation}
@@ -749,7 +748,7 @@ head adds the logarithm of the Gaussian to the logits before the softmax,
 
 where $\mathbf{Q}$ is projected from the queries, $\mathbf{K}_m$ and $\mathbf{V}_m$ from the features of
 camera $m$, and $d_h = D / H_{\mathrm{h}}$. The outputs are averaged
-over the cameras that see the query projected, and added to the query together with an encoding of the three-dimensional reference point
+over the cameras in which the query is visible, and added to the query together with an encoding of the three-dimensional reference point
 produced by a small \ac{mlp}. 
 
 A \emph{query visible to no camera receives nothing from this layer}, since its whole output is replaced by the output of layer 0. 
@@ -811,14 +810,14 @@ where $\tilde{\mathbf{r}}^{(l)} \in [0, 1]^3$ is the normalised reference point 
 offset is added in inverse-sigmoid space. The centre $\hat{\mathbf{r}}^{(l)}$ and the size
 $\hat{\mathbf{z}}^{(l)}$ form the box that the detection loss of Eq.~\eqref{eq:design-detloss} compares with
 the assigned object. The stop-gradient keeps each layer responsible for its own prediction. 
-The starting values are constant for the gradient, the loss of a layer trains only on the correction as in DeformableDETR \cite{Zhu2021DeformableDETR}. 
+The starting values are treated as constants, so the loss of a layer trains only its correction, as in Deformable DETR \cite{Zhu2021DeformableDETR}. 
 The reference point produced by the last layer is the one that is propagated into the next frame.
 
 \paragraph{Comparison with the decoder of ViP3D}
 \label{subsec:design-compare}
-In table~\ref{tab:design-compare}, the decoder of ViP3D is compared with the decoder of \modelname. 
+In Table~\ref{tab:design-compare}, the decoder of ViP3D is compared with the decoder of \modelname. 
 The reduction from six layers to two is possible because the queries no longer start from input-independent learned embeddings, 
-and the heatmap head provides a prior information about the position of the objects. The decoder of \modelname can be therefore more efficient. 
+and the heatmap head provides prior information about the position of the objects. The decoder of \modelname can therefore be more efficient. 
 The camera layer is, however, more expensive than a layer of ViP3D. 
 
 \begin{table}[htbp]
@@ -845,18 +844,18 @@ The camera layer is, however, more expensive than a layer of ViP3D.
 
 
 % ============================================================================
-\subsection{Training methodology}
+\subsection{Training Methodology}
 \label{sec:design-training}
 % ============================================================================
 
 \paragraph{Loss}
 \label{subsec:design-loss}
 
-The model is trained on clips of $T$ consecutive frames with identities propagating from frame to frame. 
+The model is trained on clips of $T_h$ consecutive frames with identities propagating from frame to frame. 
 The loss of a clip is
 
 \begin{equation}
-    \mathcal{L} = \sum_{t=1}^{T} \left( \left[ \sum_{l=0}^{1} \mathcal{L}_{\mathrm{det}}^{t,l} \right] +
+    \mathcal{L} = \sum_{t=1}^{T_h} \left( \left[ \sum_{l=0}^{1} \mathcal{L}_{\mathrm{det}}^{t,l} \right] +
     \lambda_{\mathrm{hm}}\, \mathcal{L}_{\mathrm{hm}}^{t} \right) + \mathcal{L}_{\mathrm{pred}},
     \label{eq:design-loss}
 \end{equation}
@@ -872,16 +871,16 @@ a crowded frame does not outweigh a sparse frame.
 \label{subsec:design-schedule}
 
 % TODO: add described in cha:experiments and eval
-Training is based around the two-stage recipe of TransFusion \cite{Bai2022TransFusion}, however with TransFusion being a single-frame detector,
-the staging of the training process can be adapted to be more suitable for our multi-frame trajectory prediction model. The stages are summarised as follows:
+Training follows the two-stage recipe of TransFusion \cite{Bai2022TransFusion}. Since TransFusion is a single-frame detector,
+the stages are adapted to the multi-frame model. The stages are summarised as follows:
 
 \begin{itemize}
     \item \textbf{Stage 0, detection-only pretraining.} The \ac{lidar} feature backbone, the heatmap head, layer 0 and all the other components except the predictor are jointly pretrained on the detection 
     task with the same loss of Eq.~\eqref{eq:design-loss} but omitting the prediction term as the trajectory predictions are not executed. This stage is optional, but it is found to improve the convergence of the model (see Chapter~\ref{chapter:experiments-and-evaluation}).
-    \item \textbf{Stage 1, \ac{lidar}.} The camera input is absent. Layer 1 is bypassed and everything else is trained on the detection and prediction tasks. If the stage 0 pretraining is performed, the \ac{lidar} backbone is trained on lower learning rate than the other components.
+    \item \textbf{Stage 1, \ac{lidar}.} The camera input is absent. Layer 1 is bypassed and everything else is trained on the detection and prediction tasks. If the stage 0 pretraining is performed, the \ac{lidar} backbone is trained with a lower learning rate than the other components.
     \item \textbf{Stage 2, camera fusion.} Starting from the end of stage 1, the \ac{lidar} feature extractor
     is frozen and the camera layer is trained from its initialisation. The image backbone, pretrained for
-    detection, is frozen as well, and the image neck is fine-tuned at a 1/10th of the learning rate. The
+    detection, is frozen as well, and the image neck is fine-tuned at a tenth of the learning rate. The
     heatmap head is fine-tuned at a tenth of the learning rate, while layer 0, the prediction branches, the
     tracking modules and the predictor continue to train at the full rate.
 \end{itemize}
@@ -895,11 +894,11 @@ formed. Algorithm~\ref{alg:design-train} summarises the processing of one traini
     \caption{Training on one clip}
     \label{alg:design-train}
     \begin{algorithmic}[1]
-        \Require clip of $T$ frames with sensor data, annotated boxes with identities and future
+        \Require clip of $T_h$ frames with sensor data, annotated boxes with identities and future
         trajectories, stage $\in \{1, 2\}$
         \Ensure loss $\mathcal{L}$ of the clip
         \State $\mathcal{S} \gets N_q$ empty slots
-        \For{$t = 1, \dots, T$}
+        \For{$t = 1, \dots, T_h$}
             \State extract $\mathbf{F}$, and the camera features in stage 2
             \State $\hat{\mathbf{Y}} \gets \Call{HeatmapHead}{\mathbf{F}}$, \quad add $\lambda_{\mathrm{hm}} \mathcal{L}^{t}_{\mathrm{hm}}$ \Comment{Eq.~\eqref{eq:design-hmloss}}
             \State \Call{InitQueries}{$\hat{\mathbf{Y}}, \mathbf{F}, \mathcal{S}$} \Comment{Algorithm~\ref{alg:design-init}}
@@ -910,7 +909,7 @@ formed. Algorithm~\ref{alg:design-train} summarises the processing of one traini
             \EndFor
             \State keep the identities assigned on layer 1
             \State memory bank, then \ac{qim} with random drop and false-positive insertion
-            \If{$t < T$}
+            \If{$t < T_h$}
                 \State move the reference points into frame $t+1$ \Comment{Eq.~\eqref{eq:design-propagate}}
             \EndIf
             \State $\mathcal{S} \gets$ surviving tracks $\cup \{ N_q \text{ empty slots} \}$
@@ -927,17 +926,17 @@ formed. Algorithm~\ref{alg:design-train} summarises the processing of one traini
 % SMCA layer newly trained (highlighted), layer 0, branches, tracking and predictor trainable.
 
 % ============================================================================
-\section{Summary of the design}
+\section{Summary of the Design}
 \label{sec:design-summary}
 % ============================================================================
 
-Our model is based on the ViP3D architecture, which is a multi-sensor 3D object detection and tracking model.
+Our model is based on the ViP3D architecture, which is a multi-sensor 3D object detection, tracking and trajectory predcition model.
 It retains the agent queries, tracking modules, and trajectory predictor of ViP3D, but modifies the query initialization and refinement process.
 Our model uses the strongest peaks of a class-wise heatmap predicted from the \ac{lidar} \ac{bev} map to fill empty slots not relying on universal learned embeddings. 
 This approach ensures that the initialization is based on the current frame's data, possibly allowing for more efficient detection, tracking, and prediction of trajectories.
 The design ensures that only new objects are initialized, with suppression around active tracks. The six camera layers of ViP3D are replaced by two types of layers:
 one that reads the \ac{bev} map at the reference point and attends the queries to those features and another that attends the queries to the cameras through spatially modulated attention. 
-The design is sumamrized by the diagram~\ref{fig:design-overview}. The model is trained in multiple stages, starting with the \ac{lidar} model and then training the camera layer on top of the frozen \ac{lidar} feature extractor.
+The design is summarised in Figure~\ref{fig:design-overview}. The model is trained in multiple stages, starting with the \ac{lidar} model and then training the camera layer on top of the frozen \ac{lidar} feature extractor.
 
 
 \begin{figure}[H]

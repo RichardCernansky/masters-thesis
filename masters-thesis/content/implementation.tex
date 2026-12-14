@@ -71,7 +71,7 @@ metadata for every keyframe of nuScenes:
     \item the ego poses,
     \item the annotated boxes with their instance identities.
 \end{itemize}  
-One training sample is a clip of $T = 3$ consecutive keyframes of one scene. For every frame,
+One training sample is a clip of $T_h = 3$ consecutive keyframes of one scene. For every frame,
 \texttt{get\_data\_info} collects its entries into a dictionary and the per-frame pipeline loads and 
 transforms its data. The frames are then gathered into lists, the data for the trajectory predictor is added
 (the past and future trajectories of the annotated agents and the lanes of the HD map),
@@ -121,14 +121,14 @@ returns single frames, which the model processes online one after another.
     \normalfont\textbf{Key} & \textbf{Content} & \textbf{Format per clip} \\
     \midrule
     img                    & images of the six cameras, only in Stage 2               & tensor $T \times 6 \times 3 \times 544 \times 960$ \\
-    points                 & \ac{lidar} points with five channels                     & $T$ tensors $N_t \times 5$ \\
-    gt\_bboxes\_3d         & annotated boxes with centre, size, yaw and velocity      & $T$ box sets $M_t \times 9$ \\
-    gt\_labels\_3d         & classes of the boxes                                     & $T$ tensors $M_t$ \\
-    instance\_inds         & instance identities of the boxes                         & $T$ tensors $M_t$ \\
+    points                 & \ac{lidar} points with five channels                     & $T_h$ tensors $N_t \times 5$ \\
+    gt\_bboxes\_3d         & annotated boxes with centre, size, yaw and velocity      & $T_h$ box sets $M_t \times 9$ \\
+    gt\_labels\_3d         & classes of the boxes                                     & $T_h$ tensors $M_t$ \\
+    instance\_inds         & instance identities of the boxes                         & $T_h$ tensors $M_t$ \\
     l2g\_r\_mat            & rotation from the \ac{lidar} frame to the global frame   & tensor $T \times 3 \times 3$ \\
     l2g\_t                 & translation from the \ac{lidar} frame to the global frame & tensor $T \times 3$ \\
-    timestamp              & timestamps of the frames                                 & $T$ values \\
-    img\_metas             & projection matrices, image shapes and scale factors      & dictionary of lists over $T$ \\
+    timestamp              & timestamps of the frames                                 & $T_h$ values \\
+    img\_metas             & projection matrices, image shapes and scale factors      & dictionary of lists over $T_h$ \\
     \midrule
     pred\_matrix           & vectors of the lanes of the HD map                       & matrix $V \times 128$ \\
     polyline\_spans        & ranges of the vectors that belong to one lane            & list of slices \\
@@ -136,7 +136,7 @@ returns single frames, which the model processes online one after another.
     instance\_idx\_2\_labels & past and future trajectories of every annotated agent  & dictionary per agent \\
     \bottomrule
     \end{tabularx}
-    \caption{Entries of the dictionary that the dataset returns for one clip of $T$ frames. The lower part is
+    \caption{Entries of the dictionary that the dataset returns for one clip of $T_h$ frames. The lower part is
     the data for the trajectory predictor. $N_t$ is the number of points and $M_t$ the number of annotated
     boxes in frame $t$, and $V$ is the number of lane vectors.}
     \label{table:clip-format}
@@ -212,13 +212,13 @@ class ResizeMultiViewKeepRatio(object):
 
 \section{Training}
 In the original ViP3D code base, the main component of the training pipeline is the class \texttt{ViP3D}
-with its method \texttt{forward\_train}. It receives a clip of $T$ consecutive frames and calls the method
+with its method \texttt{forward\_train}. It receives a clip of $T_h$ consecutive frames and calls the method
 \texttt{\_forward\_single} for each frame in turn. In this work, the method was extended to process more
 than one clip per \ac{gpu}. The backbones run batched over all
 clips, while tracking and prediction run clip by clip.
 
 For every clip, the method \texttt{\_forward\_train\_single} calls \texttt{\_forward\_single} for each of
-the $T$ frames. This method is the main place where the new components are inserted.
+the $T_h$ frames. This method is the main place where the new components are inserted.
 Listing~\ref{lst:forward-single} shows a shortened version of it.
 
 \noindent\begin{minipage}{\linewidth}
@@ -286,7 +286,7 @@ the heatmap into new queries for the empty slots of the tracker.
 \label{sec:imp-lidar}
 As there are multiple kinds of state-of-the-art \ac{lidar} branches available, 
 more than one should be experimented with to assess the performance benefits according 
-to the computational complexity. Second type of branch will be added in future work.
+to the computational complexity. A second type of branch will be added in future work.
 
 \paragraph{Pillar-based branch}
 
@@ -304,7 +304,7 @@ then turn the pillars into the \ac{bev} map $\mathbf{F}$.
     \item \texttt{PointPillarsScatter}~\cite{Lang2019PointPillars} scatters the pillar features back to the positions of their pillars,
           which gives a pseudo-image of $512 \times 512$ cells with 64 channels.
     \item \texttt{SECOND}~\cite{Yan2018SECOND} is the two-dimensional backbone. Each of its two stages starts with a convolution
-          of stride 2, followed by 3 and 5 further convolutional layers respectively. The stages output
+          of stride 2, followed by 3 and 5 further convolutional layers, respectively. The stages output
           $256 \times 256$ cells with 128 channels and $128 \times 128$ cells with 256 channels.
     \item \texttt{SECONDFPN}~\cite{Yan2018SECOND} is the neck. It upsamples both outputs and concatenates them.
 \end{itemize}
@@ -562,7 +562,7 @@ In the following subsections, the specific cross-attention implementations are d
 At a high level, the cross-attention to the \ac{lidar} spatial features can be described in two steps.
 First, the offsets of the moved points are predicted for each query and head, and the features are
 sampled bilinearly at the reference point and at the $P-1$ moved points. Within each head, the \ac{mlp}
-then scores each moved point from its sampled feature, the query head and its offset. A softmax over
+then scores each moved point from its sampled feature, the query channels of the head and its offset. A softmax over
 those $P-1$ scores gives weights that sum to 1, and the weighted sum of the sampled features is the
 context feature. The centre point is left out of this step.
 
@@ -617,8 +617,8 @@ def forward(self, query, query_pos, bev_feat, reference_points, **kwargs):
 
 \subsection{Layer 1, \acs{smca}}
 As described in Section~\ref{subsec:design-layer1}, the second stage 
-of the training adds camera fusion layer on top of the lidar layer from previous section.
-The implementation is based on the equations stated in the design section. The following 
+of the training adds the camera fusion layer on top of the \ac{lidar} layer from the previous section.
+The implementation is based on the equations stated in Section~\ref{subsec:design-layer1}. The following 
 code snippet highlights the most important steps of the layer, which accumulates 
 the camera information for each query from multiple camera views and adds the accumulator as a standard transformer residual.
 
@@ -664,19 +664,19 @@ def forward(self, query, key=None, value=None, residual=None,
 \end{minipage}
 
 First, the Gaussian mask is built using the dynamically computed sigma. Then the 
-code loops over all camera images. For one image, attention map between the 
+code loops over all camera images. For one image, the attention map between the 
 objects' queries and the image's features is computed and biased
-with additive log-Gaussian. Then standard matrix multiplication between
-the map and the values = image features is applied and only the context vectors of
+with an additive log-Gaussian. Then standard matrix multiplication between
+the map and the values (the image features) is applied and only the context vectors of
 objects visible in the camera are added into the accumulator. When all the camera images 
-are processed, each accumulator entry is normalised by the count of cameras the query object 
+are processed, each accumulator entry is normalised by the number of cameras the query object 
 appeared in and finally projected via one linear layer.
 
 \section{Loss Computation and Accumulation}
-The losses are collected at two levels except the batching: per frame, per clip.
+Apart from batching, the losses are collected at two levels except the batching: per frame, per clip.
 After every decoder layer, \texttt{match\_for\_single\_frame} (Listing~\ref{lst:match-loss}) of the criterion class \texttt{ClipMatcher}
 assigns the predictions of the query slots to the annotated objects of the frame. Slots that already track
-an object keep it, and the empty slots are matched to the not-tracked objects with the Hungarian assignment.
+an object keep it, and the empty slots are matched to the untracked objects with the Hungarian assignment.
 The criterion then computes the classification loss and the box loss of the layer as described in Eqs.~\eqref{eq:design-detloss} and~\eqref{eq:design-detterms} 
 and stores them in the dictionary \texttt{losses\_dict} under a key with the frame and the layer, such as
 \texttt{frame\_1\_loss\_cls\_0}.
@@ -723,9 +723,9 @@ def match_for_single_frame(self, track_instances, dec_lvl, if_step=False):
 
 In this chapter, the implementation of the crucial components of the architecture was described. It
 started by introducing the code base of ViP3D and its software stack. The dataset assembles clips of
-$T = 3$ consecutive keyframes and adds the trajectories of the agents and the lanes of the HD maps for
+$T_h = 3$ consecutive keyframes and adds the trajectories of the agents and the lanes of the HD maps for
 the trajectory predictor. The per-frame pipeline loads the \ac{lidar} keyframe with its sweeps and, in
-the second stage, the six camera images resized. The
+the second stage, the six resized camera images. The
 training was extended to more than one clip per \ac{gpu}, with the backbones running batched while
 tracking and prediction run clip by clip.
 
@@ -742,7 +742,7 @@ its object.
 After every decoder layer of every frame, \texttt{ClipMatcher} matches the predictions to the annotated
 objects and computes the classification and box losses. Together with the heatmap loss of each frame and
 the prediction loss of the clip, they are collected in one dictionary. The UML class diagram of the main components 
-of the codebase can be seen in the Figure~\ref{fig:impl-classes}.
+of the codebase can be seen in Figure~\ref{fig:impl-classes}.
 In the next chapter, experiments with various configurations of the model are conducted to
 evaluate its overall performance and the contribution of each of its components.
 

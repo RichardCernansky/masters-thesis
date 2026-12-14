@@ -80,3 +80,5 @@ augmnetovat aj images aj ked Transfusion neaugmentuje po Stage 1?
 add figure in intro - stages of autonomous driving systems
 taxonomy diagram
 finalize metrics, update with equations
+
+

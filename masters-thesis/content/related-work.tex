@@ -29,7 +29,7 @@ point and thereby reduces both the cost and the number of epochs required for tr
 point of a query is obtained by a linear projection of the positional part of its embedding, followed by
 a sigmoid that maps it into normalised coordinates.
 In the same work the authors introduce a two-stage variant that initialises the reference points from the
-centres of the highest scoring region proposals generated on top of the encoder output, so that the decoder
+centres of the highest-scoring region proposals generated on top of the encoder output, so that the decoder
 starts from positions determined by the input rather than by a learned constant, and this variant
 outperforms the single-stage one \cite{Zhu2021DeformableDETR}.
 DETR3D carried the formulation into three dimensions by placing the reference point of each query in 3D space and projecting
@@ -48,7 +48,7 @@ depth estimate \cite{Wang2021DETR3D}.
 
 The step from detection to tracking was taken by MOTR, which keeps a query alive across frames instead
 of detecting the same object independently in each one. The identity of an object is then carried by the
-query\cite{Zeng2022MOTR}. How reliably
+query~\cite{Zeng2022MOTR}. How reliably
 that identity survives across frames is what the tracking metrics of
 Section~\ref{subsec:sota-metrics-track} measure. ViP3D
 combines the two ideas and extends them to forecasting. Agent queries are initialised in the DETR3D
@@ -76,7 +76,7 @@ with sparse convolutions that skip the empty regions of the grid \cite{Yan2018SE
 
 The hypotheses come from CenterPoint, which abandons anchors and instead predicts a class-wise heatmap over
 the \ac{bev} grid, where every peak marks the centre of an object \cite{Yin2021CenterPoint}. TransFusion \cite{Bai2022TransFusion}
-turned this into the initialisation of a transformer decoder. \emph{The highest scoring heatmap peaks become
+turned this into the initialisation of a transformer decoder. \emph{The highest-scoring heatmap peaks become
 object queries whose content is sampled from the \ac{bev} feature} at the peak and whose reference point is
 the position of that cell, so that the decoder begins from a hypothesis that depends on the input
 and not from merely a constant embedding. \emph{This is the mechanism that replaces the
@@ -87,7 +87,7 @@ learned query embedding of ViP3D in the present work.}
 
 % TransFusion second stage, SMCA, and Lift-Splat-Shoot as the opposite projection direction
 
-After the queries originate from the point cloud \ref{sec:rw-lidar}, the camera modality may be introduced
+After the queries originate from the point cloud (Section~\ref{sec:rw-lidar}), the camera modality may be introduced
 to supply the colour and texture that the point cloud does not contain. TransFusion \cite{Bai2022TransFusion} 
 performs this both in the initialization procedure and by adding a second decoder layer that cross-attends to the image features by projecting the queries' 
 location into image plane like \cite{Zhu2021DeformableDETR}. It trains that layer on top of a frozen \ac{lidar} model,
@@ -131,7 +131,7 @@ the visual evidence that a bounding box would have discarded \cite{Gu2023ViP3D}.
 
 % Li-ViP3D, Li-ViP3D++, and the gap this thesis addresses
 
-The idea of giving ViP3D a \ac{lidar} branch has alredy been investigated. Li-ViP3D \cite{Halinkovic2025LiViP3D} addresses limited capability of exploitation of the complementarity
+The idea of giving ViP3D a \ac{lidar} branch has already been investigated. Li-ViP3D \cite{Halinkovic2025LiViP3D} addresses limited capability of exploitation of the complementarity
 between camera and \ac{lidar} data in the current \ac{pnp}
 solutions by extending ViP3D query-based camera-only pipeline with camera-\ac{lidar} fusion and reports improved
 end-to-end perception and prediction on nuScenes. Li-ViP3D++ \cite{Halinkovic2026LiViP3DPP} develops the
@@ -140,15 +140,15 @@ in deformable manner. Both of these works treat the addition of \ac{lidar} as a 
 modalities are combined for queries that are still generated the way ViP3D generates them from a learned embedding 
 that never depends on any particular scene. 
 
-The present work proposes a alternative initialisation method of the queries, both their location and feature descriptions. 
-As mentioned in \ref{sec:rw-queries}, Deformable DETR \cite{Zhu2021DeformableDETR} indroduced a two-stage variant 
-initialises the reference points from the centres of the highest scoring region proposals generated
+The present work proposes an alternative initialisation method of the queries, both their location and feature descriptions. 
+As mentioned in Section~\ref{sec:rw-queries}, Deformable DETR \cite{Zhu2021DeformableDETR} introduced a two-stage variant 
+initialises the reference points from the centres of the highest-scoring region proposals generated
 on top of the encoder output, so that the decoder starts from positions determined by
 the input. This variant outperformed the single-stage one, which is evidence that reference points derived from the data
-are prefereable. 
+are preferable. 
 
 In this thesis, the grounding principle is applied in the \ac{bev} plane. The proposal generator is a class-wise heatmap
-predicted from the \ac{lidar} feature map, and its highest scoring peaks supply the query with both the 
+predicted from the \ac{lidar} feature map, and its highest-scoring peaks supply the query with both the 
 reference point from the position of the peak and the content from the feature sampled at that cell.
 
 % TODO: state explicitly what this thesis adds beyond the two works above, for example the
