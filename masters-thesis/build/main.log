@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.9)  14 DEC 2026 11:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.9)  14 DEC 2026 11:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1812,12 +1812,12 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 73--90
  []
 
 [8]
-<assets/zadanie.pdf, id=438, 597.23125pt x 845.1575pt>
+<assets/zadanie.pdf, id=426, 597.23125pt x 845.1575pt>
 File: assets/zadanie.pdf Graphic file (type pdf)
 <use assets/zadanie.pdf>
 Package pdftex.def Info: assets/zadanie.pdf  used on input line 123.
 (pdftex.def)             Requested size: 597.22978pt x 845.15544pt.
-<assets/zadanie.pdf, id=440, page=1, 597.23125pt x 845.1575pt>
+<assets/zadanie.pdf, id=428, page=1, 597.23125pt x 845.1575pt>
 File: assets/zadanie.pdf Graphic file (type pdf)
 <use assets/zadanie.pdf, page 1>
 Package pdftex.def Info: assets/zadanie.pdf , page1 used on input line 123.
@@ -1841,7 +1841,7 @@ Package pdftex.def Info: assets/zadanie.pdf , page1 used on input line 123.
  [9
 
  <./assets/zadanie.pdf>]
-<assets/zadanie.pdf, id=467, page=2, 597.23125pt x 845.1575pt>
+<assets/zadanie.pdf, id=455, page=2, 597.23125pt x 845.1575pt>
 File: assets/zadanie.pdf Graphic file (type pdf)
 <use assets/zadanie.pdf, page 2>
 Package pdftex.def Info: assets/zadanie.pdf , page2 used on input line 123.
@@ -1970,15 +1970,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[16]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 13.59999pt, for example:
-(fancyhdr)                \setlength{\headheight}{13.59999pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
-
-[17])
+[16])
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
@@ -1992,13 +1984,21 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[18]
+[17]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[18
+
+]
 Chapter 1.
 LaTeX Font Info:    Font shape `T1/zpltlf/b/n' will be
 (Font)              scaled to size 20.74pt on input line 1.
-[1
-
-]
+[1]
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 8.0pt on input line 61.
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
@@ -2045,7 +2045,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [6]
-<assets/figures/background/pillars-cnn.png, id=706, 799.98875pt x 321.2pt>
+<assets/figures/background/pillars-cnn.png, id=691, 799.98875pt x 321.2pt>
 File: assets/figures/background/pillars-cnn.png Graphic file (type png)
 <use assets/figures/background/pillars-cnn.png>
 Package pdftex.def Info: assets/figures/background/pillars-cnn.png  used on input line 112.
@@ -2059,7 +2059,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [7]
-<assets/figures/background/tp-methods.png, id=732, 1318.9275pt x 725.71124pt>
+<assets/figures/background/tp-methods.png, id=717, 1318.9275pt x 725.71124pt>
 File: assets/figures/background/tp-methods.png Graphic file (type png)
 <use assets/figures/background/tp-methods.png>
 Package pdftex.def Info: assets/figures/background/tp-methods.png  used on input line 149.
@@ -2081,7 +2081,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [9 <./assets/figures/background/tp-methods.png>]
-<assets/figures/background/joint-learning.png, id=769, 1544.77126pt x 394.47375pt>
+<assets/figures/background/joint-learning.png, id=754, 1544.77126pt x 394.47375pt>
 File: assets/figures/background/joint-learning.png Graphic file (type png)
 <use assets/figures/background/joint-learning.png>
 Package pdftex.def Info: assets/figures/background/joint-learning.png  used on input line 198.
@@ -2167,7 +2167,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [16]
 Chapter 3.
-<assets/figures/related/detr3d.png, id=866, 1445.4pt x 553.06625pt>
+<assets/figures/related/detr3d.png, id=851, 1445.4pt x 553.06625pt>
 File: assets/figures/related/detr3d.png Graphic file (type png)
 <use assets/figures/related/detr3d.png>
 Package pdftex.def Info: assets/figures/related/detr3d.png  used on input line 41.
@@ -2183,7 +2183,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [18 <./assets/figures/related/detr3d.png>]
-<assets/figures/related/transfusion.png, id=894, 1210.5225pt x 483.8075pt>
+<assets/figures/related/transfusion.png, id=879, 1210.5225pt x 483.8075pt>
 File: assets/figures/related/transfusion.png Graphic file (type png)
 <use assets/figures/related/transfusion.png>
 Package pdftex.def Info: assets/figures/related/transfusion.png  used on input line 109.
@@ -2394,7 +2394,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [42]
-<assets/figures/design/overview.pdf, id=1173, 328.44307pt x 271.93394pt>
+<assets/figures/design/overview.pdf, id=1158, 328.44307pt x 271.93394pt>
 File: assets/figures/design/overview.pdf Graphic file (type pdf)
 <use assets/figures/design/overview.pdf>
 Package pdftex.def Info: assets/figures/design/overview.pdf  used on input line 944.
@@ -2620,7 +2620,7 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 687--709
 $[]$ 
  []
 
-<assets/figures/implementation/class-diagram.pdf, id=1712, 414.43933pt x 447.15657pt>
+<assets/figures/implementation/class-diagram.pdf, id=1697, 414.43933pt x 447.15657pt>
 File: assets/figures/implementation/class-diagram.pdf Graphic file (type pdf)
 <use assets/figures/implementation/class-diagram.pdf>
 Package pdftex.def Info: assets/figures/implementation/class-diagram.pdf  used on input line 716.
@@ -2729,12 +2729,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [74]
-<assets/figures/evaluation/example1/heatmap-gt.png, id=1876, 1204.5pt x 602.25pt>
+<assets/figures/evaluation/example1/heatmap-gt.png, id=1861, 1204.5pt x 602.25pt>
 File: assets/figures/evaluation/example1/heatmap-gt.png Graphic file (type png)
 <use assets/figures/evaluation/example1/heatmap-gt.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/heatmap-gt.png  used on input line 618.
 (pdftex.def)             Requested size: 418.25368pt x 209.12733pt.
-<assets/figures/evaluation/example1/heatmap.png, id=1877, 1204.5pt x 602.25pt>
+<assets/figures/evaluation/example1/heatmap.png, id=1862, 1204.5pt x 602.25pt>
 File: assets/figures/evaluation/example1/heatmap.png Graphic file (type png)
 <use assets/figures/evaluation/example1/heatmap.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/heatmap.png  used on input line 620.
@@ -2756,12 +2756,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [76 <./assets/figures/evaluation/example1/heatmap-gt.png (PNG copy)> <./assets/figures/evaluation/example1/heatmap.png (PNG copy)>]
-<assets/figures/evaluation/example1/smca-gt.png, id=1888, 1806.75pt x 602.25pt>
+<assets/figures/evaluation/example1/smca-gt.png, id=1873, 1806.75pt x 602.25pt>
 File: assets/figures/evaluation/example1/smca-gt.png Graphic file (type png)
 <use assets/figures/evaluation/example1/smca-gt.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/smca-gt.png  used on input line 638.
 (pdftex.def)             Requested size: 418.25368pt x 139.41516pt.
-<assets/figures/evaluation/example1/smca.png, id=1889, 2409.0pt x 1204.5pt>
+<assets/figures/evaluation/example1/smca.png, id=1874, 2409.0pt x 1204.5pt>
 File: assets/figures/evaluation/example1/smca.png Graphic file (type png)
 <use assets/figures/evaluation/example1/smca.png>
 Package pdftex.def Info: assets/figures/evaluation/example1/smca.png  used on input line 640.
@@ -2775,37 +2775,37 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [77 <./assets/figures/evaluation/example1/smca-gt.png (PNG copy)> <./assets/figures/evaluation/example1/smca.png (PNG copy)>]
-<assets/figures/evaluation/scene-0563-f24_gt.pdf, id=1898, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0563-f24_gt.pdf, id=1882, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0563-f24_gt.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0563-f24_gt.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0563-f24_gt.pdf  used on input line 673.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0563-f24_s1.pdf, id=1899, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0563-f24_s1.pdf, id=1883, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0563-f24_s1.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0563-f24_s1.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0563-f24_s1.pdf  used on input line 674.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0563-f24_s2.pdf, id=1900, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0563-f24_s2.pdf, id=1884, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0563-f24_s2.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0563-f24_s2.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0563-f24_s2.pdf  used on input line 675.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0782-f29_gt.pdf, id=1901, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0782-f29_gt.pdf, id=1885, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0782-f29_gt.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0782-f29_gt.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0782-f29_gt.pdf  used on input line 677.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0782-f29_s1.pdf, id=1902, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0782-f29_s1.pdf, id=1886, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0782-f29_s1.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0782-f29_s1.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0782-f29_s1.pdf  used on input line 678.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/scene-0782-f29_s2.pdf, id=1903, 168.3891pt x 168.3891pt>
+<assets/figures/evaluation/scene-0782-f29_s2.pdf, id=1887, 168.3891pt x 168.3891pt>
 File: assets/figures/evaluation/scene-0782-f29_s2.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/scene-0782-f29_s2.pdf>
 Package pdftex.def Info: assets/figures/evaluation/scene-0782-f29_s2.pdf  used on input line 679.
 (pdftex.def)             Requested size: 129.65761pt x 129.6677pt.
-<assets/figures/evaluation/legend.pdf, id=1904, 523.47382pt x 60.1102pt>
+<assets/figures/evaluation/legend.pdf, id=1888, 523.47382pt x 60.1102pt>
 File: assets/figures/evaluation/legend.pdf Graphic file (type pdf)
 <use assets/figures/evaluation/legend.pdf>
 Package pdftex.def Info: assets/figures/evaluation/legend.pdf  used on input line 683.
@@ -3025,10 +3025,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 ]
 Appendix B.
-[3]
 LaTeX Font Info:    Font shape `T1/zpltlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 137.
-)
+[3])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -3078,24 +3077,24 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 09A9D4BDA02D7FAEBAC1F8B33C8A7BA5;17894.
+(rerunfilecheck)             Checksum: F4BB4A6D44919297956173E2011F3A0E;17335.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 49697 strings out of 467525
- 1054804 string characters out of 5418983
- 2148113 words of memory out of 5000000
- 77012 multiletter control sequences out of 15000+600000
+ 49679 strings out of 467525
+ 1054554 string characters out of 5418983
+ 2146369 words of memory out of 5000000
+ 77004 multiletter control sequences out of 15000+600000
  771238 words of font info for 270 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  104i,17n,111p,1252b,3175s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/NewPXMI_gnu.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/euex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/euler/eurm7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxmiaX.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/pxsys.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xbtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplr.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newpx/zplri.pfb>
-Output written on build/main.pdf (126 pages, 3229807 bytes).
+Output written on build/main.pdf (126 pages, 3226296 bytes).
 PDF statistics:
- 2520 PDF objects out of 2984 (max. 8388607)
- 2223 compressed objects within 23 object streams
- 814 named destinations out of 1000 (max. 500000)
- 907 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2494 PDF objects out of 2984 (max. 8388607)
+ 2198 compressed objects within 22 object streams
+ 804 named destinations out of 1000 (max. 500000)
+ 883 words of extra memory for PDF output out of 10000 (max. 10000000)
 
