@@ -7,17 +7,6 @@ of the work that has been done so far and proposes future work based on the resu
 % Summary of the whole Thesis work
 \section{Summary}
 \label{sec:conclusion-summary}
-We began the work with an introduction to the problem of trajectory prediction, the motivation 
-and the goal of the task. Chapter~\ref{chapter:sota} gave an overview of trajectory prediction methods,
-from physics-based to learning-based ones, and compared the modular detect-track-predict paradigm with
-the \ac{e2e} paradigm, in which perception and prediction are learned jointly. It also described the 
-common datasets available and the detection, tracking and trajectory prediction metrics. 
-Chapter~\ref{chapter:related} reviewed the work directly related to this thesis, including query-based
-detection and tracking literature, \ac{lidar} backbones, existing initialisation approaches, 
-fusion mechanisms and trajectory decoding from the agent features. Several gaps followed from the analysis,
-mainly that end-to-end models do not initialise their queries from the input but from learned embeddings
-that are the same for all scenes. 
-
 Our model builds on ViP3D \cite{Gu2023ViP3D} and its codebase with our extensions added into it.
 A PointPillars backbone~\cite{Lang2019PointPillars}
 encodes the point cloud into a \ac{bev} feature map, and a heatmap head predicts one heatmap channel per class

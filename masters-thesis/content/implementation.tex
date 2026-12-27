@@ -1,6 +1,7 @@
 \chapter{Implementation of the Proposed Model}
 \label{chapter:implementation}
 %DONE
+
 The previous chapter described the methods and the design of the proposed model. This chapter lists and
 explains the implementation of the parts that were added or changed. It first introduces the code base and
 its software stack, the data pipeline and the training. It then describes the \ac{lidar} branch with the
@@ -15,6 +16,7 @@ medium described in Appendix~\ref{cha:cdrom}. The model modules can be found in 
 the configuration files of all experiments in \path{project/plugin/vip3d/configs} and the evaluation tools
 in \path{project/tools}.
 
+
 \section{Code Base and Software Stack}
 %DONE
 The implementation builds on the official code base of ViP3D~\cite{Gu2023ViP3D}. It is written in Python
@@ -28,7 +30,6 @@ Every new module, such as the heatmap head or the \ac{smca} layer, is registered
 decorator in one of the registries of the OpenMMLab libraries. The configuration files then select the
 modules by their registered names and set their hyperparameters, as Listing~\ref{lst:registration} shows.
 Each experiment is therefore fully described by its configuration file.
-
 
 
 \noindent\begin{minipage}{\linewidth}
