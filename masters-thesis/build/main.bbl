@@ -1417,8 +1417,8 @@
       \strng{authorfullhash}{51746e533c13e85fe999e5dbd6a67f7d}
       \strng{authorfullhashraw}{51746e533c13e85fe999e5dbd6a67f7d}
       \field{extraname}{2}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -1742,8 +1742,8 @@
       \strng{authornamehash}{4082c92371d33cbb4c932af5587da588}
       \strng{authorfullhash}{4082c92371d33cbb4c932af5587da588}
       \strng{authorfullhashraw}{4082c92371d33cbb4c932af5587da588}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2019,8 +2019,8 @@
       \strng{authornamehash}{627edf12ee4004074265a942326edc30}
       \strng{authorfullhash}{627edf12ee4004074265a942326edc30}
       \strng{authorfullhashraw}{627edf12ee4004074265a942326edc30}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2071,8 +2071,8 @@
       \strng{authorfullhash}{1df4bed3b8e516b611f4b8961979ec4c}
       \strng{authorfullhashraw}{1df4bed3b8e516b611f4b8961979ec4c}
       \field{extraname}{2}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)}
@@ -2115,8 +2115,8 @@
       \strng{authornamehash}{ce6b56092d97f16fd85da732d9b7b9c8}
       \strng{authorfullhash}{afb8f049a6418881f0aa68794386fb6e}
       \strng{authorfullhashraw}{afb8f049a6418881f0aa68794386fb6e}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proc. of the IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)}
@@ -2184,8 +2184,8 @@
       \strng{authornamehash}{2c328f527cb71bd917b1f85566566eee}
       \strng{authorfullhash}{91d902a41838b390ef9c26ffe8ec7e74}
       \strng{authorfullhashraw}{91d902a41838b390ef9c26ffe8ec7e74}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2215,8 +2215,8 @@
       \strng{authornamehash}{9facecdc04e17fba391837714ce13347}
       \strng{authorfullhash}{9facecdc04e17fba391837714ce13347}
       \strng{authorfullhashraw}{9facecdc04e17fba391837714ce13347}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks}
@@ -2418,8 +2418,8 @@
       \strng{authornamehash}{4963c2a11ef1b07108a62832acac80e9}
       \strng{authorfullhash}{53851df57e601a457251e3876b7dab6a}
       \strng{authorfullhashraw}{53851df57e601a457251e3876b7dab6a}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{European Conference on Computer Vision (ECCV)}
@@ -2519,8 +2519,8 @@
       \strng{authornamehash}{4ae1961643c21745d5fd5b775b371b2d}
       \strng{authorfullhash}{17ce128338fbf996699d7f06ce5540f7}
       \strng{authorfullhashraw}{17ce128338fbf996699d7f06ce5540f7}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{European Conference on Computer Vision (ECCV)}
@@ -2656,8 +2656,8 @@
       \strng{authornamehash}{e06a1073ba2c266976c44f16ce134112}
       \strng{authorfullhash}{e06a1073ba2c266976c44f16ce134112}
       \strng{authorfullhashraw}{e06a1073ba2c266976c44f16ce134112}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2025 IEEE International Automated Vehicle Validation Conference (IAVVC)}
@@ -2740,8 +2740,8 @@
       \strng{authornamehash}{6edb98fe38401d2fe4a026f5ce6e8451}
       \strng{authorfullhash}{42c4b52dc3a62cebabbc11c73e1afb53}
       \strng{authorfullhashraw}{42c4b52dc3a62cebabbc11c73e1afb53}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2782,8 +2782,8 @@
       \strng{authorfullhash}{a5dc3a1711694df5dec34fecb887d51a}
       \strng{authorfullhashraw}{a5dc3a1711694df5dec34fecb887d51a}
       \field{extraname}{2}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2834,8 +2834,8 @@
       \strng{authorfullhash}{407b643cc48d7ba78686be05e508bfa5}
       \strng{authorfullhashraw}{407b643cc48d7ba78686be05e508bfa5}
       \field{extraname}{1}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2890,34 +2890,6 @@
       \field{year}{2017}
       \field{pages}{2980\bibrangedash 2988}
       \range{pages}{9}
-    \endentry
-    \entry{Kuhn1955Hungarian}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=9ed32c5059c74c243ab6d851d2010faf}{%
-           family={Kuhn},
-           familyi={K\bibinitperiod},
-           given={Harold\bibnamedelima W.},
-           giveni={H\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
-      }
-      \strng{namehash}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{fullhash}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{fullhashraw}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{bibnamehash}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{authorbibnamehash}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{authornamehash}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{authorfullhash}{9ed32c5059c74c243ab6d851d2010faf}
-      \strng{authorfullhashraw}{9ed32c5059c74c243ab6d851d2010faf}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Naval Research Logistics Quarterly}
-      \field{number}{1--2}
-      \field{title}{The {H}ungarian Method for the Assignment Problem}
-      \field{volume}{2}
-      \field{year}{1955}
-      \field{pages}{83\bibrangedash 97}
-      \range{pages}{15}
     \endentry
     \entry{Qi2017PointNet}{inproceedings}{}{}
       \name{author}{4}{}{%

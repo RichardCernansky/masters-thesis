@@ -2,15 +2,18 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Pillar-based \ac {cnn} encoder that turns a point cloud into \ac {bev} feature maps.}}{8}{figure.2.1}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Taxonomy of modeling methods for trajectory prediction.}}{9}{figure.2.2}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Comparison of the modular pipeline (a) with end-to-end perception and prediction (b), where tracking runs inside or outside the loop.}}{10}{figure.2.3}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Pillar-based \ac {cnn} encoder that turns a point cloud into \ac {bev} feature maps \blx@tocontentsinit {0}\cite {hu2025survey}.}}{8}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Taxonomy of modeling methods for trajectory prediction \blx@tocontentsinit {0}\cite {madjid2025survey}.}}{9}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Comparison of the modular pipeline (a) with end-to-end perception and prediction (b), where tracking runs inside or outside the loop. Adapted from~\blx@tocontentsinit {0}\cite {hu2025survey}.}}{10}{figure.2.3}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Overview of DETR3D~\blx@tocontentsinit {0}\cite {Wang2021DETR3D} method. The inputs to the model are a set of multi-view images, which are encoded by a ResNet and a FPN. Then, the model operates on a set of sparse object queries in which each query is decoded to a 3D reference point. 2D features are transformed to refine the object queries by projecting the 3D reference point into the image space.}}{18}{figure.3.1}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Overview of TransFusion~\blx@tocontentsinit {0}\cite {Bai2022TransFusion} pipeline. The model relies on standard 3D and 2D backbones to extract LiDAR BEV feature map and image feature map. The detection head consists of two sequential transformer decoder layers.}}{20}{figure.3.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Architecture of our model\xspace }}{44}{figure.5.1}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces State diagram of one query slot at inference}}{30}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Sampling points of layer 0 on one frame. Left, the predicted heatmap with the reference points of the 20 strongest queries. Right, four of these queries enlarged to $\pm 6$ \ac {bev} cells, with the points moved by the predicted sampling offsets for each of the heads.}}{38}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Sampling points of layer 0 projected into three of the six camera images. The cyan dots are the reference points of the queries and the circles the points moved by the offsets of the heads.}}{39}{figure.5.3}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Architecture of our model\xspace }}{44}{figure.5.4}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {6.1}{\ignorespaces UML class diagram of the main classes of the implementation. Only the key attributes and methods are shown.}}{63}{figure.6.1}%
 \addvspace {10\p@ }

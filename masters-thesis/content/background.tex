@@ -103,14 +103,14 @@ context around them. On camera images a convolutional backbone produces per-view
 into the \ac{bev} plane through a predicted depth distribution \cite{Philion2020LSS}. On \ac{lidar} point
 clouds the points are grouped into vertical pillars and flattened into a pseudo-image
 \cite{Lang2019PointPillars}, from which a sparse convolutional backbone forms the \ac{bev} feature map
-\cite{Yan2018SECOND}. \Acp{hdmap} are rasterised into additional channels of that same grid, so that lane
+\cite{Yan2018SECOND} as in Figure~\ref{fig:sota-pillars-cnn}. \Acp{hdmap} are rasterised into additional channels of that same grid, so that lane
 geometry and traffic rules reach the network through the same convolutions as the sensor data
 \cite{CoverNet2020}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\linewidth]{assets/figures/background/pillars-cnn.png}
-    \caption{Pillar-based \ac{cnn} encoder that turns a point cloud into \ac{bev} feature maps.}
+    \caption{Pillar-based \ac{cnn} encoder that turns a point cloud into \ac{bev} feature maps \cite{hu2025survey}.}
     \label{fig:sota-pillars-cnn}
 \end{figure}
 
@@ -144,10 +144,12 @@ and demand extensive tuning and warm-up \cite{madjid2025survey}.
 Transformer systems pair a strong scene encoder with multi-modal decoders and explicit
 interaction and map context \cite{Liu2021mmTransformer,Ngiam2021SceneTransformer}.
 
+The categorization of the methods presented is shown in the following Figure~\ref{fig:sota-taxonomy}.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{assets/figures/background/tp-methods.png}
-    \caption{Taxonomy of modeling methods for trajectory prediction.}
+    \caption{Taxonomy of modeling methods for trajectory prediction \cite{madjid2025survey}.}
     \label{fig:sota-taxonomy}
 \end{figure}
 
@@ -191,12 +193,14 @@ while attending to scene and map features, so that detection, tracking and forec
 \cite{Gu2023ViP3D,Casas2024DeTra}.
 The price of this coupling is that task boundaries blur, which makes poor performance hard to attribute to a
 specific component, and the iterative refinement of queries adds computational overhead that complicates
-real-time deployment in dense scenes \cite{madjid2025survey}.
+real-time deployment in dense scenes \cite{madjid2025survey}. The pipelines of both approaches are shown next to each other 
+in the Figure~\ref{fig:sota-paradigms}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{assets/figures/background/joint-learning.png}
-    \caption{Comparison of the modular pipeline (a) with end-to-end perception and prediction (b), where tracking runs inside or outside the loop.}
+    \caption{Comparison of the modular pipeline (a) with end-to-end perception and prediction (b), where tracking runs inside or outside the loop.
+    Adapted from~\cite{hu2025survey}.}
     \label{fig:sota-paradigms}
 \end{figure}
 

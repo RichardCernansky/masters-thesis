@@ -1,0 +1,99 @@
+% UML state diagram of one query slot at inference, compile on its own with pdflatex.
+% Follows Algorithm alg:design-lifecycle (RuntimeTrackerBase.update in vip3d.py).
+\documentclass[11pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}   % same text font as the thesis
+\usepackage{eulerpx}     % same math font as the thesis
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,fit,backgrounds,shapes.geometric}
+
+\definecolor{oldfill}{RGB}{232,232,232}
+\definecolor{olddraw}{RGB}{115,115,115}
+
+\newcommand{\tn}{\tau_{\mathrm{new}}}
+\newcommand{\tk}{\tau_{\mathrm{keep}}}
+
+% \umlstate[text width]{id}{position of the name}{name}{internal compartment}
+\newcommand{\umlstate}[5][2.3cm]{%
+  \node[stname, text width=#1] (#2n) at #3 {#4};
+  \node[stbody, text width=#1, anchor=north] (#2b) at (#2n.south) {#5};
+  \node[fit=(#2n)(#2b), inner sep=0pt] (#2) {};
+  \begin{scope}[on background layer]
+    \fill[white, rounded corners=5pt] (#2.south west) rectangle (#2.north east);
+    \begin{scope}
+      \clip[rounded corners=5pt] (#2.south west) rectangle (#2.north east);
+      \fill[oldfill] (#2.north west) rectangle (#2n.south -| #2.east);
+    \end{scope}
+  \end{scope}
+  \draw[olddraw, line width=0.6pt, rounded corners=5pt] (#2.south west) rectangle (#2.north east);
+  \draw[olddraw, line width=0.5pt] (#2n.south -| #2.west) -- (#2n.south -| #2.east);
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\footnotesize,
+    stname/.style={align=center, inner xsep=1mm, inner ysep=1.2mm, font=\small},
+    stbody/.style={align=left, inner xsep=1mm, inner ysep=1.2mm},
+    tr/.style={-{Straight Barb[length=1.6mm,width=2.4mm]}, line width=0.5pt, draw=black!80},
+    lbl/.style={inner sep=1.5pt, align=center},
+    grey/.style={inner sep=1.5pt, text=black!55, font=\footnotesize\itshape},
+    init/.style={circle, fill=black, minimum size=2.6mm, inner sep=0pt},
+    final/.style={circle, draw=black, line width=0.6pt, minimum size=3.6mm, inner sep=0pt,
+                  path picture={\fill (path picture bounding box.center) circle (1.05mm);}},
+    choice/.style={diamond, draw=black!80, fill=white, line width=0.5pt, minimum size=3.8mm, inner sep=0pt},
+    notetext/.style={align=left, inner sep=2mm, text width=3.5cm},
+]
+\coordinate (y0) at (0,-0.55);   % height of the arrows between the states
+
+% ---------------------------------- states ----------------------------------
+\umlstate[2.8cm]{E}{(0.2,0)}{Empty}{$\mathrm{id} = -1$\\ entry / query from a heatmap peak}
+\umlstate{A}{(5.55,0)}{Active}{$\mathrm{id} \geq 0,\ m = 0$}
+\umlstate{M}{(10.55,0)}{Missing}{$\mathrm{id} \geq 0,\ m \geq 1$}
+
+% ------------------------- pseudostates and finals --------------------------
+\node[init] (i) at (-1.95,-0.55) {};
+\node[final] (fe) at (0.2,-2.95) {};
+\node[choice] (c) at (9.95,-2.3) {};
+\node[final] (fd) at (9.95,-3.55) {};
+
+% -------------------------------- transitions -------------------------------
+% a new slot is appended in every frame
+\draw[tr] (i) -- (E.west |- y0);
+
+% track birth
+\draw[tr] (E.east |- y0) -- node[lbl, above] {$[s \geq \tn]$\\ $/\ $new id$,\ m \gets 0$}
+                            node[grey, below] {track birth} (A.west |- y0);
+% an empty slot that is not born is not carried into the next frame
+\draw[tr] (E.south) -- node[lbl, right] {$[s < \tn]$} (fe.north);
+\node[grey, right] at (fe.east) {slot dropped};
+
+% confident track
+\draw[tr] ([xshift=-3mm]A.north) to[out=105, in=75, looseness=5]
+          node[lbl, above] {$[s \geq \tk]$} ([xshift=3mm]A.north);
+
+% a miss, from either track state, ends in the choice
+\draw[tr] ([xshift=6mm]A.south) |- node[lbl, above, pos=0.75] {$[s < \tk]\ /\ m \gets m + 1$} (c.west);
+\draw[tr] ([xshift=7.5mm]M.south) |- (c.east);
+\node[lbl, anchor=north west] at ($(c.east)+(0.12,-0.06)$) {$[s < \tk]$\\ $/\ m \gets m + 1$};
+
+\draw[tr] (c.north) -- node[lbl, left] {$[m < m_{\max}]$} (c.north |- M.south);
+\draw[tr] (c.south) -- node[lbl, left] {$[m \geq m_{\max}]$\\ $/\ \mathrm{id} \gets -1$} (fd.north);
+\node[grey, right] at (fd.east) {track death};
+
+% uncertain track, the counter is neither reset nor raised
+\draw[tr] ([xshift=-3mm]M.north) to[out=105, in=75, looseness=5]
+          node[lbl, above] {$[\tk \leq s < \tn]$} ([xshift=3mm]M.north);
+
+% recovery
+\draw[tr] (M.west |- y0) -- node[lbl, above] {$[s \geq \tn]$\\ $/\ m \gets 0$} (A.east |- y0);
+
+% ----------------------------------- note -----------------------------------
+\node[notetext] (nt) at (4.3,-3.2) {A track is reported in the output in every frame with $s \geq \tk$.};
+\begin{scope}[on background layer]
+  \draw[olddraw, line width=0.5pt, fill=white] (nt.north west) -- ($(nt.north east)+(-2mm,0)$)
+       -- ($(nt.north east)+(0,-2mm)$) -- (nt.south east) -- (nt.south west) -- cycle;
+  \draw[olddraw, line width=0.5pt] ($(nt.north east)+(-2mm,0)$) |- ($(nt.north east)+(0,-2mm)$);
+\end{scope}
+\end{tikzpicture}
+\end{document}

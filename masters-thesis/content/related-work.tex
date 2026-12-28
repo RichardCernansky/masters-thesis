@@ -8,11 +8,10 @@
 % Chapter~\ref{chapter:sota} surveys the field, this chapter covers only the components used here
 % and the systems this work is compared against.
 
-Chapter~\ref{chapter:sota} described the field as a whole. This chapter covers only the
-works which directly correspond to the model studied in this thesis. It begins with the query-based formulation
-that the model inherits, continues with the components introduced by the \ac{lidar} branch, and closes with
-the two works that preceded this thesis in taking ViP3D as the base model and extending it with the
-\ac{lidar} modality.
+Chapter~\ref{chapter:sota} described the field as a whole. This chapter first describes in detail the works
+on which the proposed model builds, from query-based detection and tracking and ViP3D to the \ac{lidar}
+backbones, the camera fusion and the trajectory decoding. It then surveys the other streams of research in \ac{e2e} perception and prediction with their advantages and
+drawbacks, and closes by positioning this work and summarising the gaps it addresses.
 
 \section{Query-Based Detection and Tracking}
 \label{sec:rw-queries}
@@ -34,7 +33,8 @@ starts from positions determined by the input rather than by a learned constant,
 outperforms the single-stage one \cite{Zhu2021DeformableDETR}.
 DETR3D carried the formulation into three dimensions by placing the reference point of each query in 3D space and projecting
 it into the available camera views, so that multi-view images are consumed without an intermediate dense
-depth estimate \cite{Wang2021DETR3D}.
+depth estimate \cite{Wang2021DETR3D}. The method of DETR3D can be summarized in the Figure~\ref{fig:rw-detr3d}.
+
 
 \begin{figure}[H]
     \centering
@@ -102,13 +102,15 @@ The initialisation itself operates in the \ac{bev} plane. TransFusion collapses
 the features of each image along the vertical axis, so that one image column becomes a single token, on the
 observation that a \ac{bev} location maps to a column by camera geometry and that a column rarely holds
 more than one object. The \ac{bev} cells then attend to those columns, the result is averaged over the
-cameras, and a second heatmap predicted from it is combined with the \ac{lidar} one.
+cameras, and a second heatmap predicted from it is combined with the \ac{lidar} one.  
+The complete TransFusion pipeline is shown in Figure~\ref{fig:rw-transfusion}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{assets/figures/related/transfusion.png}
     \caption{Overview of TransFusion~\cite{Bai2022TransFusion} pipeline. The model relies on standard 3D and 2D backbones to extract LiDAR BEV feature map and
     image feature map. The detection head consists of two sequential transformer decoder layers.}
+    \label{fig:rw-transfusion}
 \end{figure}
 
 \section{Trajectory Decoding from Agent Features}

@@ -76,16 +76,15 @@ in the experiments are given in Tables~\ref{table:base-config-model} and~\ref{ta
 
 This section describes the parts of ViP3D that \modelname reuses, namely the agent queries, the camera
 feature extraction, the prediction branches, the tracking modules and the trajectory predictor. The general
-idea of ViP3D was introduced in Chapter~\ref{chapter:related}, so the focus here is on how these parts
+idea of ViP3D was introduced in Section~\ref{sec:rw-vip3d}, so the focus here is on how these parts
 operate and exchange data, as this is important for understanding the changes that \modelname introduces.
 
 \subsection{Agent Queries and Track State}
 \label{subsec:design-state}
 
-The central object of ViP3D is the agent query. Following MOTR \cite{Zeng2022MOTR}, a frame is processed
-with two kinds of queries. Track queries are carried over from the previous frame and follow objects that
-have already been found, while a fixed number $N_q$ of empty slots is appended in every frame to find
-objects that are new. The decoder therefore processes $N_Q = N_q + N_a$ queries in a frame, where $N_a$ is the
+The central object of ViP3D is the agent query. Following MOTR (Section~\ref{sec:rw-tracking}), a frame is
+processed with the track queries carried over from the previous frame and a fixed number $N_q$ of empty
+slots appended in every frame. The decoder therefore processes $N_Q = N_q + N_a$ queries in a frame, where $N_a$ is the
 number of tracks alive at that moment. Each slot $i$ holds a state
 
 \begin{equation}
@@ -181,21 +180,8 @@ $y_{i,k} = 1$ if slot $i$ is assigned to an object of
 class $k$ and $0$ otherwise, and $b_{g_i,j}$ is the $j$-th component of the box code of the assigned object.
 The two velocity components receive a lower weight $\omega_j$ than the first eight
 components. A slot whose object has left the scene belongs to $\mathcal{A}$ but not to $\mathcal{P}$, so it
-is trained as background and receives no box target. The classification term uses the sigmoid focal loss
-\cite{Lin2017Focal},
-
-\begin{equation}
-    \operatorname{FL}(p, y) =
-    \begin{cases}
-        -\alpha_{\mathrm{f}} \left( 1 - p \right)^{\gamma} \log p, & y = 1, \\[0.4em]
-        -\left( 1 - \alpha_{\mathrm{f}} \right) p^{\gamma} \log \left( 1 - p \right), & y = 0,
-    \end{cases}
-    \label{eq:design-focal}
-\end{equation}
-
-with the focusing parameter $\gamma$ and the balancing factor $\alpha_{\mathrm{f}}$. The factor $(1 - p)^{\gamma}$, or $p^{\gamma}$ for a
-negative, lowers the loss of slots that are already classified correctly, so that the many empty slots that are
-easy background do not outweigh the few slots that hold an object.
+is trained as background and receives no box target. The classification term uses the sigmoid focal loss of Eq.~\eqref{eq:design-focal} \cite{Lin2017Focal},
+described in Section~\ref{sec:rw-detection}.
 
 \subsection{Tracking}
 \label{subsec:design-tracking}
@@ -204,9 +190,8 @@ Tracking decides which slot follows which object, keeps the embedding of a follo
 its past, and moves its query into the next frame. It is realised differently in training and at inference.
 
 \paragraph{Identity assignment in training}
-During training the identity of a slot is taken from the \ac{gt}, as in MOTR \cite{Zeng2022MOTR}. 
-A slot that follows an object keeps it as long as the object is annotated, and only the empty slots compete for objects that no slot
-follows yet. The competition is resolved by the Hungarian method \cite{Kuhn1955Hungarian}.
+During training the identity of a slot is taken from the \ac{gt} with the label assignment of MOTR described
+in Section~\ref{sec:rw-tracking}.
 
 The procedure is given in
 Algorithm~\ref{alg:design-assign}. It is run for \emph{each decoder layer separately} to supervise that layer, but
@@ -265,29 +250,25 @@ they are inherited from ViP3D unchanged.
     \end{algorithmic}
 \end{algorithm}
 
-%figure: Event (state) diagram of one slot at inference. States: empty, active, missing, ended. Transitions:
-% empty to active when s >= 0.4 (birth), active to missing when s < 0.35, missing back to active when s >= 0.4,
-% missing stays missing while 0.35 <= s < 0.4, missing to ended after 5 consecutive misses. A note that only
-% slots with s >= 0.35 are reported.
+The resulting life cycle of one slot is shown in the following Figure~\ref{fig:design-slot-states}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{assets/figures/design/slot-states.pdf}
+    \caption[State diagram of one query slot at inference]{State diagram of one query slot at inference,
+    following Algorithm~\ref{alg:design-lifecycle}.}
+    \label{fig:design-slot-states}
+\end{figure}
 
 \paragraph{Memory bank}
-Every track keeps its last $L$ stored embeddings in $\mathbf{B}_i$. Once a track has at least one stored
-entry, its current output embedding $\mathbf{h}_i$ attends to them with multi-head attention, followed by a
-residual connection, layer normalisation and an \ac{ffn}, so that the embedding of a track is refined by its
-own history. A projection of the refined embedding is then appended to the bank as a \acs{fifo} queue over the most 
-recent history of the track.
+Every track keeps its last $L$ stored embeddings in $\mathbf{B}_i$, which refine its output embedding
+$\mathbf{h}_i$ as described in Section~\ref{sec:rw-vip3d}.
 During training every frame is stored, while at inference a track stores an entry only every few frames,
 so at test time the bank spans a longer stretch of the past than it does in training.
 
 \paragraph{Query interaction module}
-The \ac{qim} updates the queries of the tracks that survive into the next frame. The active tracks attend to
-each other through self-attention, with the sum of their positional half and output embedding as queries
-and keys and their output embedding as values, followed by an \ac{ffn}. Two further \acp{ffn} map the result
-to updates of the positional half and of the content half of the query, each added with a residual
-connection and normalised. The query of a track thus carries what the decoder saw of it in this frame into
-the next one. During training the module also drops each active track with a fixed probability and adds,
-for each active track with another fixed probability, one of the empty slots with the highest score, so that the model
-learns to recover a lost track and to reject a false one.
+The \ac{qim} described in Section~\ref{sec:rw-vip3d} updates the queries of the tracks that survive into the
+next frame, so that the query of a track carries what the decoder saw of it in this frame into the next one.
 
 \paragraph{Propagation into the next frame}
 Before a track is decoded in the next frame, its reference point is moved by its own predicted velocity and
@@ -309,7 +290,7 @@ $[0, 1]$\,s, as happens at the start of a new scene, only the ego transformation
 \label{subsec:design-prediction}
 
 Trajectory prediction follows VectorNet \cite{VectorNet2020} with the agent and lane interaction of LaneGCN
-\cite{Liang2020LaneGCN}. The lanes and lane connectors of the \ac{hdmap} within a fixed radius of the ego vehicle are
+\cite{Liang2020LaneGCN}, both described in Section~\ref{sec:rw-decoding}. The lanes and lane connectors of the \ac{hdmap} within a fixed radius of the ego vehicle are
 discretised at a fixed step, each becomes a polyline of vectors, and a polyline subgraph of self-attention layers and
 max-pooling encodes each polyline into one vector.
 
@@ -321,7 +302,7 @@ working width of the predictor. The lanes attend to the lanes and the agents, a 
 relates all agents and lanes to each other, and a decoder outputs for every agent $M$ trajectories of $T_f$
 positions in the coordinate frame of the agent, together with a probability $\pi_m$ for each of them.
 
-The predictor is trained with a variety loss. For an agent $a$ whose last valid future position is at step
+The predictor is trained with the variety loss described in Section~\ref{sec:rw-decoding}. For an agent $a$ whose last valid future position is at step
 $\tau_a$, only the winner mode closest to the \ac{gt} at that step,
 
 \begin{equation}
@@ -339,8 +320,7 @@ is regressed, and the probability of that mode is pushed up,
 \end{equation}
 
 where $\mathcal{V}_a$ is the set of \emph{valid future steps} of agent $a$ and $A$ the number of supervised agents.
-Regressing only the closest mode lets the modes specialise to different futures instead of collapsing onto
-their mean. Only tracks matched to an annotated agent with a valid future are supervised.
+Only tracks matched to an annotated agent with a valid future are supervised.
 
 
 % ============================================================================
@@ -479,22 +459,8 @@ the larger value is kept. The target heatmap is then
 
 evaluated within a window of $2\rho_n + 1$ cells around the centre. The radius $\rho_n$ is half the diagonal
 of the rectangle (measured in cells), so larger objects span more than smaller ones \cite{Law2018CornerNet}. The head is trained with the
-Gaussian focal loss of CornerNet \cite{Law2018CornerNet},
-
-\begin{equation}
-    \mathcal{L}_{\mathrm{hm}} = -\frac{1}{N_{\mathrm{pos}}} \sum_{k,i,j}
-    \begin{cases}
-        \left( 1 - \hat{P}_{k,i,j} \right)^{\alpha} \log \hat{P}_{k,i,j}, & Y_{k,i,j} = 1, \\[0.4em]
-        \left( 1 - Y_{k,i,j} \right)^{\beta} \hat{P}_{k,i,j}^{\,\alpha} \log\!\left( 1 - \hat{P}_{k,i,j} \right),
-        & \text{otherwise},
-    \end{cases}
-    \label{eq:design-hmloss}
-\end{equation}
-
-where $\hat{\mathbf{P}} = \sigma(\hat{\mathbf{Y}})$, $N_{\mathrm{pos}}$ is the number of cells with
-$Y_{k,i,j} = 1$, and $\alpha$ and $\beta$ are focusing exponents. The factor $(1 - Y)^{\beta}$ lowers the penalty on cells
-close to a centre, so the head is not punished for a peak that lands next to the centre cell. Normalising by
-$N_{\mathrm{pos}}$ makes the loss an average over objects for scenes with different numbers of objects.
+Gaussian focal loss of Eq.~\eqref{eq:design-hmloss} (Section~\ref{sec:rw-lidar}), with
+$\hat{\mathbf{P}} = \sigma(\hat{\mathbf{Y}})$.
 An example of the target and the predicted heatmap of one frame is shown in Figure~\ref{fig:heatmap-example1}.
 
 %figure: Visualisation of the heatmap on one frame: the BEV feature map, the predicted heatmap (maximum over
@@ -694,6 +660,20 @@ interpolation is differentiable with respect to the sampling position, the offse
 detection loss alone, and since each query reads a fixed number of points, the cost of the layer does not
 depend on the size of the \ac{bev} grid.
 
+The selection from the heatmap and subsequent sampling using the predicted offsets is visualized in the 
+following Figure~\ref{fig:design-heatmap-queries}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{assets/figures/design/heatmap-queries.png}
+    \caption{Sampling points of layer 0 on one frame. Left, the predicted heatmap with the reference points of
+    the 20 strongest queries. Right, four of these queries enlarged to $\pm 6$ \ac{bev} cells, with the points
+    moved by the predicted sampling offsets for each of the heads.}
+    \label{fig:design-heatmap-queries}
+\end{figure}
+
+
+
 \textbf{Single-point read} \\
 With the offsets disabled, all points coincide with the reference point, so $\mathbf{c}_i = \mathbf{v}_i$
 and, because both $A_{ihp}$ and the gate weights sum to one, the layer reduces to a single bilinear read,
@@ -719,12 +699,19 @@ feature map. A Gaussian centred on the projection of the reference point decides
 how much each position may contribute. It reads the pyramid level of the highest resolution (stride 8), whose map has
 $h \times w$ positions per camera.
 
-For each camera $m$, the reference point is projected into the image, which gives its position
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth, trim=0 129 0 105, clip]{assets/figures/design/projected-queries.png}
+    \caption{Sampling points of layer 0 projected into three of the six camera images. The cyan dots are the
+    reference points of the queries and the circles the points moved by the offsets of the heads.}
+    \label{fig:design-queries-projections}
+\end{figure}
+
+For each camera $m$, the reference point is projected into the image as shown in the Figure~\ref{fig:design-queries-projections}, which gives its position
 $(u_m, v_m)$ on the feature map, and a visibility flag $\chi_m$ that is set when the point lies in front of
 the camera and inside its image. The width of the Gaussian is inferred from the size of the box in the image. The centre of the box
 and the four points at half its width and half its length along the axes are projected, the extent they
 cover on the feature map is measured, and
-
 
 \begin{equation}
     \varsigma_m = \operatorname{clip}\!\left( \tfrac{1}{2} \sqrt{\Delta u_m^2 + \Delta v_m^2},\;
@@ -736,7 +723,7 @@ cover on the feature map is measured, and
 where $\Delta u_m$ and $\Delta v_m$ are the horizontal and vertical extent in feature-map positions,
 measured only with the points in front of the camera, and $\varsigma_{\min}$ and $\varsigma_{\max}$ bound
 the width. A nearby car
-covers many positions and receives a wide Gaussian, while a distant one receives a narrow one. The attention of each
+covers many positions and receives a wide Gaussian, while a distant one receives a narrow one. The  The attention of each
 head adds the logarithm of the Gaussian to the logits before the softmax,
 
 \begin{equation}
@@ -749,7 +736,8 @@ head adds the logarithm of the Gaussian to the logits before the softmax,
 where $\mathbf{Q}$ is projected from the queries, $\mathbf{K}_m$ and $\mathbf{V}_m$ from the features of
 camera $m$, and $d_h = D / H_{\mathrm{h}}$. The outputs are averaged
 over the cameras in which the query is visible, and added to the query together with an encoding of the three-dimensional reference point
-produced by a small \ac{mlp}. 
+produced by a small \ac{mlp}. The resulting Gaussian masks and attention maps are shown in Figure~\ref{fig:smca-example1}
+in Chapter~\ref{chapter:experiments-and-evaluation}.
 
 A \emph{query visible to no camera receives nothing from this layer}, since its whole output is replaced by the output of layer 0. 
 Objects outside the field of view of every camera are therefore described by the \ac{lidar} alone. The computation process is summarised in
@@ -871,7 +859,7 @@ a crowded frame does not outweigh a sparse frame.
 \label{subsec:design-schedule}
 
 % TODO: add described in cha:experiments and eval
-Training follows the two-stage recipe of TransFusion \cite{Bai2022TransFusion}. Since TransFusion is a single-frame detector,
+Training follows the two-stage recipe of TransFusion \cite{Bai2022TransFusion} described in Section~\ref{sec:rw-fusion}. Since TransFusion is a single-frame detector,
 the stages are adapted to the multi-frame model. The stages are summarised as follows:
 
 \begin{itemize}
