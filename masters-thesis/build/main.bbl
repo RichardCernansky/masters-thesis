@@ -2529,186 +2529,6 @@
       \field{pages}{659\bibrangedash 675}
       \range{pages}{17}
     \endentry
-    \entry{Bai2022TransFusion}{inproceedings}{}{}
-      \name{author}{7}{}{%
-        {{hash=0ccdeb59b7c444cd73f10d8d39089be9}{%
-           family={Bai},
-           familyi={B\bibinitperiod},
-           given={Xuyang},
-           giveni={X\bibinitperiod}}}%
-        {{hash=4b7df75131e4ce2f03e53455a6faa44d}{%
-           family={Hu},
-           familyi={H\bibinitperiod},
-           given={Zeyu},
-           giveni={Z\bibinitperiod}}}%
-        {{hash=8a3d3908175760eb251cc86f0117edc8}{%
-           family={Zhu},
-           familyi={Z\bibinitperiod},
-           given={Xinge},
-           giveni={X\bibinitperiod}}}%
-        {{hash=ca929eb9ca971b573fe56bdf1656712f}{%
-           family={Huang},
-           familyi={H\bibinitperiod},
-           given={Qingqiu},
-           giveni={Q\bibinitperiod}}}%
-        {{hash=bd84458f5489e7ae49f89747c2f56c03}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Yilun},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=8d1e028082ee746f233ba6b3ae403928}{%
-           family={Fu},
-           familyi={F\bibinitperiod},
-           given={Hongbo},
-           giveni={H\bibinitperiod}}}%
-        {{hash=06e6ae126b4c07ba340a5310c94dcab9}{%
-           family={Tai},
-           familyi={T\bibinitperiod},
-           given={Chiew-Lan},
-           giveni={C\bibinithyphendelim L\bibinitperiod}}}%
-      }
-      \strng{namehash}{6c286c716314f9dbb7be535d147998c2}
-      \strng{fullhash}{96bcf03130862701311aac53431ab64b}
-      \strng{fullhashraw}{96bcf03130862701311aac53431ab64b}
-      \strng{bibnamehash}{6c286c716314f9dbb7be535d147998c2}
-      \strng{authorbibnamehash}{6c286c716314f9dbb7be535d147998c2}
-      \strng{authornamehash}{6c286c716314f9dbb7be535d147998c2}
-      \strng{authorfullhash}{96bcf03130862701311aac53431ab64b}
-      \strng{authorfullhashraw}{96bcf03130862701311aac53431ab64b}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
-      \field{title}{Trans{F}usion: Robust {LiDAR}-Camera Fusion for {3D} Object Detection with Transformers}
-      \field{year}{2022}
-    \endentry
-    \entry{Gao2021SMCA}{inproceedings}{}{}
-      \name{author}{5}{}{%
-        {{hash=656b3ff4b37de857f99ac65a3f95c61b}{%
-           family={Gao},
-           familyi={G\bibinitperiod},
-           given={Peng},
-           giveni={P\bibinitperiod}}}%
-        {{hash=6a8ccc4a117636080bd1aca82892717c}{%
-           family={Zheng},
-           familyi={Z\bibinitperiod},
-           given={Minghang},
-           giveni={M\bibinitperiod}}}%
-        {{hash=e88500bd6ca50746707a22554761b61a}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Xiaogang},
-           giveni={X\bibinitperiod}}}%
-        {{hash=c80dbb87ee6058c0b81ab8ee017f1170}{%
-           family={Dai},
-           familyi={D\bibinitperiod},
-           given={Jifeng},
-           giveni={J\bibinitperiod}}}%
-        {{hash=c727733707a60b57a65c544b07a9825e}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Hongsheng},
-           giveni={H\bibinitperiod}}}%
-      }
-      \strng{namehash}{742989fed2c7a58b2b4f9f84e090fd08}
-      \strng{fullhash}{c548e266fe14343cf6da9d07678f7ba6}
-      \strng{fullhashraw}{c548e266fe14343cf6da9d07678f7ba6}
-      \strng{bibnamehash}{742989fed2c7a58b2b4f9f84e090fd08}
-      \strng{authorbibnamehash}{742989fed2c7a58b2b4f9f84e090fd08}
-      \strng{authornamehash}{742989fed2c7a58b2b4f9f84e090fd08}
-      \strng{authorfullhash}{c548e266fe14343cf6da9d07678f7ba6}
-      \strng{authorfullhashraw}{c548e266fe14343cf6da9d07678f7ba6}
-      \field{extraname}{2}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}
-      \field{title}{Fast Convergence of {DETR} with Spatially Modulated Co-Attention}
-      \field{year}{2021}
-      \field{pages}{3621\bibrangedash 3630}
-      \range{pages}{10}
-    \endentry
-    \entry{Halinkovic2025LiViP3D}{inproceedings}{}{}
-      \name{author}{3}{}{%
-        {{hash=a33460d8b40845ae79a40ef18a931161}{%
-           family={Halinkovic},
-           familyi={H\bibinitperiod},
-           given={Matej},
-           giveni={M\bibinitperiod}}}%
-        {{hash=b1eeb394d288bf38263096dba672703d}{%
-           family={Vinel},
-           familyi={V\bibinitperiod},
-           given={Alexey},
-           giveni={A\bibinitperiod}}}%
-        {{hash=b281d03a48d23d35c18d4d365ac0da67}{%
-           family={Benesova},
-           familyi={B\bibinitperiod},
-           given={Wanda},
-           giveni={W\bibinitperiod}}}%
-      }
-      \strng{namehash}{e06a1073ba2c266976c44f16ce134112}
-      \strng{fullhash}{e06a1073ba2c266976c44f16ce134112}
-      \strng{fullhashraw}{e06a1073ba2c266976c44f16ce134112}
-      \strng{bibnamehash}{e06a1073ba2c266976c44f16ce134112}
-      \strng{authorbibnamehash}{e06a1073ba2c266976c44f16ce134112}
-      \strng{authornamehash}{e06a1073ba2c266976c44f16ce134112}
-      \strng{authorfullhash}{e06a1073ba2c266976c44f16ce134112}
-      \strng{authorfullhashraw}{e06a1073ba2c266976c44f16ce134112}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{2025 IEEE International Automated Vehicle Validation Conference (IAVVC)}
-      \field{title}{Li-Vi{P}3{D}: Enhancing End-to-End Perception and Prediction with Camera-{LiDAR} Fusion}
-      \field{year}{2025}
-      \field{pages}{1\bibrangedash 6}
-      \range{pages}{6}
-    \endentry
-    \entry{Halinkovic2026LiViP3DPP}{misc}{}{}
-      \name{author}{4}{}{%
-        {{hash=a33460d8b40845ae79a40ef18a931161}{%
-           family={Halinkovic},
-           familyi={H\bibinitperiod},
-           given={Matej},
-           giveni={M\bibinitperiod}}}%
-        {{hash=f922e8a9250477ebfb1b3ec000a97abf}{%
-           family={Masarykova},
-           familyi={M\bibinitperiod},
-           given={Nina},
-           giveni={N\bibinitperiod}}}%
-        {{hash=b1eeb394d288bf38263096dba672703d}{%
-           family={Vinel},
-           familyi={V\bibinitperiod},
-           given={Alexey},
-           giveni={A\bibinitperiod}}}%
-        {{hash=4a4e0559a681b1abc11771d4d8f4a088}{%
-           family={Galinski},
-           familyi={G\bibinitperiod},
-           given={Marek},
-           giveni={M\bibinitperiod}}}%
-      }
-      \strng{namehash}{608c4e21fc480b883fcbc3db2257e406}
-      \strng{fullhash}{52591f4ce637f9d70fddafdf168f83e6}
-      \strng{fullhashraw}{52591f4ce637f9d70fddafdf168f83e6}
-      \strng{bibnamehash}{608c4e21fc480b883fcbc3db2257e406}
-      \strng{authorbibnamehash}{608c4e21fc480b883fcbc3db2257e406}
-      \strng{authornamehash}{608c4e21fc480b883fcbc3db2257e406}
-      \strng{authorfullhash}{52591f4ce637f9d70fddafdf168f83e6}
-      \strng{authorfullhashraw}{52591f4ce637f9d70fddafdf168f83e6}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{eprintclass}{cs.CV}
-      \field{eprinttype}{arXiv}
-      \field{title}{Li-Vi{P}3{D}++: Query-Gated Deformable Camera--{LiDAR} Fusion for End-to-End Perception and Trajectory Prediction}
-      \field{year}{2026}
-      \verb{eprint}
-      \verb 2601.20720
-      \endverb
-    \endentry
     \entry{He2016ResNet}{inproceedings}{}{}
       \name{author}{4}{}{%
         {{hash=6b4b60e909e78633945f3f9c9dc83e01}{%
@@ -2740,8 +2560,8 @@
       \strng{authornamehash}{6edb98fe38401d2fe4a026f5ce6e8451}
       \strng{authorfullhash}{42c4b52dc3a62cebabbc11c73e1afb53}
       \strng{authorfullhashraw}{42c4b52dc3a62cebabbc11c73e1afb53}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2782,8 +2602,8 @@
       \strng{authorfullhash}{a5dc3a1711694df5dec34fecb887d51a}
       \strng{authorfullhashraw}{a5dc3a1711694df5dec34fecb887d51a}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2834,8 +2654,8 @@
       \strng{authorfullhash}{407b643cc48d7ba78686be05e508bfa5}
       \strng{authorfullhashraw}{407b643cc48d7ba78686be05e508bfa5}
       \field{extraname}{1}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}
@@ -2881,8 +2701,8 @@
       \strng{authorfullhash}{4ccabcfdf9c34f3d9a88fdca5bb95dd5}
       \strng{authorfullhashraw}{4ccabcfdf9c34f3d9a88fdca5bb95dd5}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the IEEE International Conference on Computer Vision (ICCV)}
@@ -2907,8 +2727,8 @@
       \strng{authornamehash}{9ed32c5059c74c243ab6d851d2010faf}
       \strng{authorfullhash}{9ed32c5059c74c243ab6d851d2010faf}
       \strng{authorfullhashraw}{9ed32c5059c74c243ab6d851d2010faf}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Naval Research Logistics Quarterly}
@@ -2918,6 +2738,322 @@
       \field{year}{1955}
       \field{pages}{83\bibrangedash 97}
       \range{pages}{15}
+    \endentry
+    \entry{Law2018CornerNet}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=fe271953d70ffe5e20ef219f89e618a6}{%
+           family={Law},
+           familyi={L\bibinitperiod},
+           given={Hei},
+           giveni={H\bibinitperiod}}}%
+        {{hash=0ae7fdc13773f928525f673b05f37149}{%
+           family={Deng},
+           familyi={D\bibinitperiod},
+           given={Jia},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{fullhash}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{fullhashraw}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{bibnamehash}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{authorbibnamehash}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{authornamehash}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{authorfullhash}{e30e24571f98cb5a17753612d70e5d1d}
+      \strng{authorfullhashraw}{e30e24571f98cb5a17753612d70e5d1d}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{European Conference on Computer Vision (ECCV)}
+      \field{title}{{CornerNet}: Detecting Objects as Paired Keypoints}
+      \field{year}{2018}
+      \field{pages}{734\bibrangedash 750}
+      \range{pages}{17}
+    \endentry
+    \entry{Bai2022TransFusion}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=0ccdeb59b7c444cd73f10d8d39089be9}{%
+           family={Bai},
+           familyi={B\bibinitperiod},
+           given={Xuyang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=4b7df75131e4ce2f03e53455a6faa44d}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Zeyu},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=8a3d3908175760eb251cc86f0117edc8}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xinge},
+           giveni={X\bibinitperiod}}}%
+        {{hash=ca929eb9ca971b573fe56bdf1656712f}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Qingqiu},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=bd84458f5489e7ae49f89747c2f56c03}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Yilun},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=8d1e028082ee746f233ba6b3ae403928}{%
+           family={Fu},
+           familyi={F\bibinitperiod},
+           given={Hongbo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=06e6ae126b4c07ba340a5310c94dcab9}{%
+           family={Tai},
+           familyi={T\bibinitperiod},
+           given={Chiew-Lan},
+           giveni={C\bibinithyphendelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{6c286c716314f9dbb7be535d147998c2}
+      \strng{fullhash}{96bcf03130862701311aac53431ab64b}
+      \strng{fullhashraw}{96bcf03130862701311aac53431ab64b}
+      \strng{bibnamehash}{6c286c716314f9dbb7be535d147998c2}
+      \strng{authorbibnamehash}{6c286c716314f9dbb7be535d147998c2}
+      \strng{authornamehash}{6c286c716314f9dbb7be535d147998c2}
+      \strng{authorfullhash}{96bcf03130862701311aac53431ab64b}
+      \strng{authorfullhashraw}{96bcf03130862701311aac53431ab64b}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{Trans{F}usion: Robust {LiDAR}-Camera Fusion for {3D} Object Detection with Transformers}
+      \field{year}{2022}
+    \endentry
+    \entry{Gao2021SMCA}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=656b3ff4b37de857f99ac65a3f95c61b}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod}}}%
+        {{hash=6a8ccc4a117636080bd1aca82892717c}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Minghang},
+           giveni={M\bibinitperiod}}}%
+        {{hash=e88500bd6ca50746707a22554761b61a}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xiaogang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c80dbb87ee6058c0b81ab8ee017f1170}{%
+           family={Dai},
+           familyi={D\bibinitperiod},
+           given={Jifeng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=c727733707a60b57a65c544b07a9825e}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Hongsheng},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{742989fed2c7a58b2b4f9f84e090fd08}
+      \strng{fullhash}{c548e266fe14343cf6da9d07678f7ba6}
+      \strng{fullhashraw}{c548e266fe14343cf6da9d07678f7ba6}
+      \strng{bibnamehash}{742989fed2c7a58b2b4f9f84e090fd08}
+      \strng{authorbibnamehash}{742989fed2c7a58b2b4f9f84e090fd08}
+      \strng{authornamehash}{742989fed2c7a58b2b4f9f84e090fd08}
+      \strng{authorfullhash}{c548e266fe14343cf6da9d07678f7ba6}
+      \strng{authorfullhashraw}{c548e266fe14343cf6da9d07678f7ba6}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}
+      \field{title}{Fast Convergence of {DETR} with Spatially Modulated Co-Attention}
+      \field{year}{2021}
+      \field{pages}{3621\bibrangedash 3630}
+      \range{pages}{10}
+    \endentry
+    \entry{Hu2023UniAD}{inproceedings}{}{}
+      \name{author}{16}{}{%
+        {{hash=0d028ffa53b61bc9fd8e36f36332a975}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Yihan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=6e949fc414352f5a5b19e1aa233f861c}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Jiazhi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=685d97480ebafb5a158e7c3dfdcb69a8}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=2de5fa5434944b1c2b5b8781746603fb}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Keyu},
+           giveni={K\bibinitperiod}}}%
+        {{hash=2c6a658dc102c4fb1503bcaa214f8a1e}{%
+           family={Sima},
+           familyi={S\bibinitperiod},
+           given={Chonghao},
+           giveni={C\bibinitperiod}}}%
+        {{hash=19309053ea27cb5af23921c399ac27f8}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xizhou},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c0fc8d39be6d5ba59b41c2aef8947eff}{%
+           family={Chai},
+           familyi={C\bibinitperiod},
+           given={Siqi},
+           giveni={S\bibinitperiod}}}%
+        {{hash=96000cfc5eb31cb917cf96205058781e}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Senyao},
+           giveni={S\bibinitperiod}}}%
+        {{hash=389ddab7ddd2acfc886e3b36408d8c77}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Tianwei},
+           giveni={T\bibinitperiod}}}%
+        {{hash=7a01b04c92b0592fe6e559a4e4678ce2}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Wenhai},
+           giveni={W\bibinitperiod}}}%
+        {{hash=1d33474fafd3bc29d4e8af08cf36e8d4}{%
+           family={Lu},
+           familyi={L\bibinitperiod},
+           given={Lewei},
+           giveni={L\bibinitperiod}}}%
+        {{hash=4121036b73957fab3c6f283bb9f27874}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Xiaosong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=e8c0010ab32e4255b70bd8d9fefdf5cd}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=c80dbb87ee6058c0b81ab8ee017f1170}{%
+           family={Dai},
+           familyi={D\bibinitperiod},
+           given={Jifeng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2addc56ce0ea3a8fc05ff9b0995f74f4}{%
+           family={Qiao},
+           familyi={Q\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=5012ff87ce2ac6ff494ff1b58dad6975}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Hongyang},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{49c2673ecb2a397b29c6e11d4e6980f2}
+      \strng{fullhash}{669baa1df8d7f54ad618c3ac256e00c5}
+      \strng{fullhashraw}{669baa1df8d7f54ad618c3ac256e00c5}
+      \strng{bibnamehash}{49c2673ecb2a397b29c6e11d4e6980f2}
+      \strng{authorbibnamehash}{49c2673ecb2a397b29c6e11d4e6980f2}
+      \strng{authornamehash}{49c2673ecb2a397b29c6e11d4e6980f2}
+      \strng{authorfullhash}{669baa1df8d7f54ad618c3ac256e00c5}
+      \strng{authorfullhashraw}{669baa1df8d7f54ad618c3ac256e00c5}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+      \field{title}{Planning-Oriented Autonomous Driving}
+      \field{year}{2023}
+      \field{pages}{17853\bibrangedash 17862}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/CVPR52729.2023.01712
+      \endverb
+    \endentry
+    \entry{Halinkovic2025LiViP3D}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=a33460d8b40845ae79a40ef18a931161}{%
+           family={Halinkovic},
+           familyi={H\bibinitperiod},
+           given={Matej},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b1eeb394d288bf38263096dba672703d}{%
+           family={Vinel},
+           familyi={V\bibinitperiod},
+           given={Alexey},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b281d03a48d23d35c18d4d365ac0da67}{%
+           family={Benesova},
+           familyi={B\bibinitperiod},
+           given={Wanda},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{e06a1073ba2c266976c44f16ce134112}
+      \strng{fullhash}{e06a1073ba2c266976c44f16ce134112}
+      \strng{fullhashraw}{e06a1073ba2c266976c44f16ce134112}
+      \strng{bibnamehash}{e06a1073ba2c266976c44f16ce134112}
+      \strng{authorbibnamehash}{e06a1073ba2c266976c44f16ce134112}
+      \strng{authornamehash}{e06a1073ba2c266976c44f16ce134112}
+      \strng{authorfullhash}{e06a1073ba2c266976c44f16ce134112}
+      \strng{authorfullhashraw}{e06a1073ba2c266976c44f16ce134112}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2025 IEEE International Automated Vehicle Validation Conference (IAVVC)}
+      \field{title}{Li-Vi{P}3{D}: Enhancing End-to-End Perception and Prediction with Camera-{LiDAR} Fusion}
+      \field{year}{2025}
+      \field{pages}{1\bibrangedash 6}
+      \range{pages}{6}
+    \endentry
+    \entry{Halinkovic2026LiViP3DPP}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=a33460d8b40845ae79a40ef18a931161}{%
+           family={Halinkovic},
+           familyi={H\bibinitperiod},
+           given={Matej},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f922e8a9250477ebfb1b3ec000a97abf}{%
+           family={Masarykova},
+           familyi={M\bibinitperiod},
+           given={Nina},
+           giveni={N\bibinitperiod}}}%
+        {{hash=b1eeb394d288bf38263096dba672703d}{%
+           family={Vinel},
+           familyi={V\bibinitperiod},
+           given={Alexey},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4a4e0559a681b1abc11771d4d8f4a088}{%
+           family={Galinski},
+           familyi={G\bibinitperiod},
+           given={Marek},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{608c4e21fc480b883fcbc3db2257e406}
+      \strng{fullhash}{52591f4ce637f9d70fddafdf168f83e6}
+      \strng{fullhashraw}{52591f4ce637f9d70fddafdf168f83e6}
+      \strng{bibnamehash}{608c4e21fc480b883fcbc3db2257e406}
+      \strng{authorbibnamehash}{608c4e21fc480b883fcbc3db2257e406}
+      \strng{authornamehash}{608c4e21fc480b883fcbc3db2257e406}
+      \strng{authorfullhash}{52591f4ce637f9d70fddafdf168f83e6}
+      \strng{authorfullhashraw}{52591f4ce637f9d70fddafdf168f83e6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CV}
+      \field{eprinttype}{arXiv}
+      \field{title}{Li-Vi{P}3{D}++: Query-Gated Deformable Camera--{LiDAR} Fusion for End-to-End Perception and Trajectory Prediction}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2601.20720
+      \endverb
     \endentry
     \entry{Qi2017PointNet}{inproceedings}{}{}
       \name{author}{4}{}{%
@@ -2960,37 +3096,6 @@
       \field{year}{2017}
       \field{pages}{652\bibrangedash 660}
       \range{pages}{9}
-    \endentry
-    \entry{Law2018CornerNet}{inproceedings}{}{}
-      \name{author}{2}{}{%
-        {{hash=fe271953d70ffe5e20ef219f89e618a6}{%
-           family={Law},
-           familyi={L\bibinitperiod},
-           given={Hei},
-           giveni={H\bibinitperiod}}}%
-        {{hash=0ae7fdc13773f928525f673b05f37149}{%
-           family={Deng},
-           familyi={D\bibinitperiod},
-           given={Jia},
-           giveni={J\bibinitperiod}}}%
-      }
-      \strng{namehash}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{fullhash}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{fullhashraw}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{bibnamehash}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{authorbibnamehash}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{authornamehash}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{authorfullhash}{e30e24571f98cb5a17753612d70e5d1d}
-      \strng{authorfullhashraw}{e30e24571f98cb5a17753612d70e5d1d}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{European Conference on Computer Vision (ECCV)}
-      \field{title}{{CornerNet}: Detecting Objects as Paired Keypoints}
-      \field{year}{2018}
-      \field{pages}{734\bibrangedash 750}
-      \range{pages}{17}
     \endentry
     \entry{MMDetection3D2020}{misc}{}{}
       \name{author}{1}{}{%
