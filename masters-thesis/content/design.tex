@@ -123,12 +123,9 @@ can never leave it.
 \subsection{Camera Feature Extraction}
 \label{subsec:design-camera}
 
-Each of the $N_{\mathrm{cam}}$ images is encoded by a ResNet-50 \cite{He2016ResNet}, whose last two stages
-use deformable convolutions \cite{Zhu2019DCNv2}, followed by an \ac{fpn} \cite{Lin2017FPN} that produces four
-feature maps of $D$ channels at strides 8, 16, 32 and 64 of the input image. Before the decoder reads them,
-each map receives a sine positional encoding of its pixel coordinates, a learned embedding of its pyramid
-level and a learned embedding of its camera, so that every feature carries where and in which image it was
-computed.
+Each of the $N_{\mathrm{cam}}$ images is encoded by the image branch of ViP3D described in
+Section~\ref{sec:rw-vip3d}, which gives four feature maps of $D$ channels at strides 8, 16, 32 and 64 of the
+input image.
 
 \subsection{Prediction Branches for Detection}
 \label{subsec:design-branches}
@@ -148,8 +145,8 @@ The centre is predicted as an offset from the reference point in inverse-sigmoid
 $\hat{\tilde{c}}_x = \sigma(\Delta c_x + r_x)$ and likewise for $y$ and $z$, and is then scaled back to
 metres. The size (width, length, height as w, l, h) is predicted as an offset in logarithmic space and added to the size carried by the slot,
 $\hat{\vec{\mathbf{z}}} = \vec{\mathbf{z}} + \Delta \vec{\mathbf{z}}$. The class score of a slot is the maximum sigmoid
-probability over the classes, $s_i = \max_k \sigma(\hat{y}_{i,k})$, taken from the \emph{last decoder layer}. Every
-layer is supervised separately, so that each layer learns to produce a usable prediction.
+probability over the classes, $s_i = \max_k \sigma(\hat{y}_{i,k})$, taken from the \emph{last decoder layer}. As in DETR (Section~\ref{sec:rw-detection}), every
+layer is supervised separately.
 
 The predictions of layer $l$ in frame $t$ are supervised by the detection loss
 
@@ -474,11 +471,9 @@ The empty slots of a frame are filled by Algorithm~\ref{alg:design-init}. The he
 first detached from the computation graph, since the selection of a cell is a discrete choice through which
 no gradient can pass. Cells around every active track are then set to zero within a window of
 $(2r_{\mathrm{s}} + 1) \times (2r_{\mathrm{s}} + 1)$ cells, so that a new query cannot be born on an object
-that a track already follows. A max-pooling with a small window keeps only the local maxima of every class, which acts as a cheap
-non-maximum suppression. It is skipped for bicycles and pedestrians, whose footprints are smaller than the
-pooling window and which often stand closer to each other than one window, where suppression could remove
-real objects. The strongest cells are finally selected jointly over all classes and all positions, so that all
-the classes compete for the slots according to their scores.
+that a track already follows. As in TransFusion (Section~\ref{sec:rw-lidar}), a max-pooling then keeps only the local maxima of every
+class, here except for bicycles and pedestrians, and the strongest cells are selected jointly over all classes
+and all positions.
 
 A selected cell $(i, j)$ of class $k$ becomes a query in two steps. Its reference point is the metric centre
 of the cell,
@@ -602,8 +597,8 @@ each followed by a residual connection and layer normalisation, with multi-head 
 \paragraph{Layer 0, reading the \ac{bev} map}
 \label{subsec:design-layer0}
 
-The cross-attention of the first layer has the form of multi-head deformable attention
-\cite{Zhu2021DeformableDETR}. Instead of attending to every cell of the \ac{bev} map, each query $i$ reads the
+The cross-attention of the first layer has the form of the multi-head deformable attention
+\cite{Zhu2021DeformableDETR} described in Section~\ref{sec:rw-detection}. Each query $i$ reads the \ac{bev}
 map at a few sampling points around its reference point $\tilde{\mathbf{r}}_i$. The map is first projected to
 the embedding width,
 
@@ -655,10 +650,8 @@ feature $\mathbf{c}_i = [\mathbf{c}_{i1}, \dots, \mathbf{c}_{iH_{\mathrm{h}}}]$,
     \label{eq:design-layer0}
 \end{equation}
 
-where $\mathbf{W}_o$ is an output projection. The output is added to the query as a residual. Since bilinear
-interpolation is differentiable with respect to the sampling position, the offsets are learned from the
-detection loss alone, and since each query reads a fixed number of points, the cost of the layer does not
-depend on the size of the \ac{bev} grid.
+where $\mathbf{W}_o$ is an output projection. The output is added to the query as a residual. As in deformable attention, the offsets are learned from the
+detection loss alone, and the cost of the layer does not depend on the size of the \ac{bev} grid.
 
 The selection from the heatmap and subsequent sampling using the predicted offsets is visualized in the 
 following Figure~\ref{fig:design-heatmap-queries}.
@@ -692,9 +685,9 @@ evidence in a sparse map. Both the \emph{single-point read} and the \emph{multi-
 \paragraph{Layer 1, spatially modulated camera attention}
 \label{subsec:design-layer1}
 
-The second layer reintroduces the camera through \ac{smca} \cite{Gao2021SMCA}, as proposed in Starting
-point~2. It is a multi-head attention with $H_{\mathrm{h}}$ heads, each attending with its own $D/H_{\mathrm{h}}$ channels. Unlike the
-projective cross-attention of ViP3D, which reads one point per camera, it attends to every position of a camera
+The second layer reintroduces the camera through \ac{smca} \cite{Gao2021SMCA} (Section~\ref{sec:rw-fusion}),
+as proposed in Starting point~2. It is a multi-head attention with $H_{\mathrm{h}}$ heads, each attending with its own $D/H_{\mathrm{h}}$ channels. Unlike the
+projective cross-attention of ViP3D (Section~\ref{sec:rw-detection}), which reads one point per camera, it attends to every position of a camera
 feature map. A Gaussian centred on the projection of the reference point decides
 how much each position may contribute. It reads the pyramid level of the highest resolution (stride 8), whose map has
 $h \times w$ positions per camera.

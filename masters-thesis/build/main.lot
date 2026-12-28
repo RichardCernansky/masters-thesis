@@ -6,7 +6,7 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {5.1}{\ignorespaces Symbols used in this chapter.}}{26}{table.5.1}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces The decoder of ViP3D compared with the decoder of our model\xspace .}}{41}{table.5.2}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces The decoder of ViP3D compared with the decoder of our model\xspace .}}{42}{table.5.2}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {6.1}{\ignorespaces Entries of the dictionary that the dataset returns for one clip of $T_h$ frames. The lower part is the data for the trajectory predictor. $N_t$ is the number of points and $M_t$ the number of annotated boxes in frame $t$, and $V$ is the number of lane vectors.}}{48}{table.6.1}%
 \addvspace {10\p@ }
